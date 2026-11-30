@@ -18,3 +18,6 @@ python3 scripts/build-cms.py
 O deploy deve executar o Worker gerado, com o bucket `BUCKET` e os cabeçalhos de identidade confiáveis da plataforma. Não exponha este Worker diretamente em um host que aceite cabeçalhos de identidade enviados por visitantes sem validação. O frontend estático sozinho não oferece o painel persistente.
 
 Os HTMLs salvos pelo painel substituem os modelos de `public/` em tempo de execução e não alteram o GitHub. Mudanças de conteúdo feitas pelo painel continuam em R2 após novos deploys. Para exportar o conteúdo atual, use “Baixar HTML atual” em cada página. Currículos e orçamento continuam usando preparação de e-mail.
+
+## Danilô
+O widget é incluído automaticamente nas páginas públicas pelo Worker. Sem `OPENAI_API_KEY`, responde com busca por termos em uma base editorial de informações da DCAS (modo guia), com retorno para o comercial quando não há informação. A rota tem integração opcional com a Responses API, habilitada somente quando a chave estiver configurada como segredo do servidor; `OPENAI_MODEL` pode selecionar o modelo. A conversa não é persistida. A base está em `worker/index.js`; `worker/danilo.js` é a cópia de referência da implementação inicial. Mantenha a base do Worker atualizada quando serviços e informações mudarem.
