@@ -2,14 +2,12 @@ const menu=document.querySelector('#menu'),nav=document.querySelector('#nav');me
 
 // Hero slideshow. Keep photo, counter and controls in sync.
 const slides=[...document.querySelectorAll('.hero-slide')];
-const slideDots=[...document.querySelectorAll('[data-slide]')];
-const captions=['Cuidado em cada detalhe','Pessoas que fazem a diferença','Apoio à sua operação','Cuidado com os espaços','Presença no dia a dia'];
 const motionQuery=window.matchMedia('(prefers-reduced-motion: reduce)');
-let slideIndex=0,slideTimer=null,slidePaused=motionQuery.matches;
-const pauseButton=document.querySelector('#slide-pause');
-function displaySlide(index){slideIndex=(index+slides.length)%slides.length;slides.forEach((slide,i)=>{slide.classList.toggle('is-active',i===slideIndex);slide.setAttribute('aria-hidden',String(i!==slideIndex))});slideDots.forEach((dot,i)=>{dot.classList.toggle('selected',i===slideIndex);if(i===slideIndex)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current')});document.querySelector('#slide-current').textContent=String(slideIndex+1).padStart(2,'0');void 0}
-function scheduleSlides(){clearInterval(slideTimer);slideTimer=null;if(!slidePaused&&!document.hidden)slideTimer=setInterval(()=>displaySlide(slideIndex+1),6000);pauseButton.setAttribute('aria-pressed',String(slidePaused));pauseButton.setAttribute('aria-label',slidePaused?'Retomar troca de fotos':'Pausar troca de fotos');pauseButton.textContent=slidePaused?'▶':'Ⅱ'}
-document.querySelector('#slide-prev').addEventListener('click',()=>{displaySlide(slideIndex-1);scheduleSlides()});document.querySelector('#slide-next').addEventListener('click',()=>{displaySlide(slideIndex+1);scheduleSlides()});slideDots.forEach((dot,i)=>dot.addEventListener('click',()=>{displaySlide(i);scheduleSlides()}));pauseButton.addEventListener('click',()=>{slidePaused=!slidePaused;scheduleSlides()});document.addEventListener('visibilitychange',scheduleSlides);motionQuery.addEventListener('change',e=>{slidePaused=e.matches;scheduleSlides()});document.querySelector('.cinematic').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){displaySlide(slideIndex-1);scheduleSlides()}if(e.key==='ArrowRight'){displaySlide(slideIndex+1);scheduleSlides()}});displaySlide(0);scheduleSlides();
+let slideIndex=0,slideTimer=null;
+document.querySelectorAll('.slide-bottom,.slide-progress').forEach(el=>el.remove());
+function displaySlide(index){if(!slides.length)return;slideIndex=(index+slides.length)%slides.length;slides.forEach((slide,i)=>{slide.classList.toggle('is-active',i===slideIndex);slide.setAttribute('aria-hidden',String(i!==slideIndex))})}
+function scheduleSlides(){clearInterval(slideTimer);slideTimer=null;if(slides.length>1&&!motionQuery.matches&&!document.hidden)slideTimer=setInterval(()=>displaySlide(slideIndex+1),6000)}
+document.addEventListener('visibilitychange',scheduleSlides);motionQuery.addEventListener('change',scheduleSlides);displaySlide(0);scheduleSlides();
 
 const kilnCards=[...document.querySelectorAll('.kiln-card')];kilnCards.forEach(card=>card.querySelector('.kiln-toggle').addEventListener('click',()=>{kilnCards.forEach(c=>{const active=c===card;c.classList.toggle('expanded',active);c.querySelector('.kiln-toggle').setAttribute('aria-expanded',String(active));c.querySelector('.kiln-toggle b').textContent=active?'−':'+';c.querySelector('.kiln-description').inert=!active})}));
 
