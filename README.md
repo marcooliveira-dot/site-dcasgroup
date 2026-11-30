@@ -1,37 +1,20 @@
-# DCAS Group — site institucional
+# DCAS Group — site e painel administrativo
 
-Site estático em HTML, CSS e JavaScript, sem instalação de dependências.
+## Painel
+Acesse `/admin` na versão hospedada. Acesso restrito à conta `marco.oliveira@dcasgroup.com` via identidade do ChatGPT Sites. O painel permite editar as duas páginas, textos, links, imagens, HTML, cards e seções. As mudanças publicadas são persistidas em R2; a versão anterior pode ser restaurada. Não há senha no código do navegador.
 
-## Rodar no computador
+## Estrutura
+- `public/`: HTML, CSS, JavaScript e imagens iniciais.
+- `worker/index.js`: autorização, upload e persistência.
+- `scripts/build-cms.py`: gera `dist/server/index.js`, incorporando os assets.
+- `.openai/hosting.json`: configuração da hospedagem Sites e binding R2 `BUCKET`.
 
+## Verificação e build
 ```sh
-git clone https://github.com/marcooliveira-dot/site-dcasgroup.git
-cd site-dcasgroup
-python3 -m http.server 8000
+node scripts/check-cms.mjs
+python3 scripts/build-cms.py
 ```
 
-Abra http://localhost:8000.
+O deploy deve executar o Worker gerado, com o bucket `BUCKET` e os cabeçalhos de identidade confiáveis da plataforma. Não exponha este Worker diretamente em um host que aceite cabeçalhos de identidade enviados por visitantes sem validação. O frontend estático sozinho não oferece o painel persistente.
 
-## Arquivos
-
-- `index.html`: conteúdo e estrutura.
-- `style.css`: visual e adaptação para celular.
-- `app.js`: menu, categorias e formulário.
-- `assets/`: imagens.
-
-## Colaborar
-
-Crie uma branch, edite os arquivos e abra um pull request para `main`.
-
-```sh
-git checkout -b minha-alteracao
-git add .
-git commit -m "Descreve a alteração"
-git push -u origin minha-alteracao
-```
-
-O formulário abre o aplicativo de e-mail do visitante; não há backend de envio. Algumas páginas, como talentos e portal do cliente, apontam para o site original.
-
-## Publicação
-
-Publique a raiz do repositório em um serviço de hospedagem estática. Este repositório não possui publicação automática para a prévia do ChatGPT Sites nem para dcasgroup.com.
+Os HTMLs salvos pelo painel substituem os modelos de `public/` em tempo de execução e não alteram o GitHub. Mudanças de conteúdo feitas pelo painel continuam em R2 após novos deploys. Para exportar o conteúdo atual, use “Baixar HTML atual” em cada página. Currículos e orçamento continuam usando preparação de e-mail.
