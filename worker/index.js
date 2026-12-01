@@ -4,7 +4,13 @@ const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:
 
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function readPages(env){const records=[...builtinPages];if(!env.BUCKET)return records;let cursor;do{const listing=await env.BUCKET.list({prefix:'pages/',include:['customMetadata'],limit:100,cursor});for(const obj of listing.objects){const name=obj.key.slice(6);if(builtinPages.some(p=>p.name===name))continue;records.push({name,title:obj.customMetadata?.title||name.replace('.html',''),published:obj.customMetadata?.published==='1',showInMenu:obj.customMetadata?.showInMenu==='1'})}cursor=listing.truncated?listing.cursor:undefined}while(cursor);return records}
-function upgradeCoverage(html){if(html.includes('data-dcas-map="1"'))return html;const start=html.search(/<div\b[^>]*class="[^"]*\bcoverage\b[^"]*"[^>]*>/i);if(start<0)return html;const tags=/<\/?div\b[^>]*>/gi;tags.lastIndex=start;let depth=0,tag;while((tag=tags.exec(html))){depth+=tag[0].startsWith('</')?-1:1;if(depth===0){const old=html.slice(start,tags.lastIndex);let component=COVERAGE_MAP;const heading=old.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/i);const description=old.match(/<p\b[^>]*>([\s\S]*?)<\/p>/i);if(heading)component=component.replace(/(<h2 id="coverage-map-heading">)[\s\S]*?(<\/h2>)/,(_,open,close)=>open+heading[1]+close);if(description)component=component.replace('<p>Atuação em 108 cidades, conforme nossa apresentação comercial.</p>',()=>'<p>'+description[1]+'</p>');return html.slice(0,start)+component+html.slice(tags.lastIndex)}}return html}
+function upgradeCoverage(html){
+ if(html.includes('data-dcas-map="2"'))return html;
+ const previous=/<section\b[^>]*data-dcas-map="1"[^>]*>/i.exec(html);const start=previous?previous.index:html.search(/<div\b[^>]*class="[^"]*\bcoverage\b[^"]*"[^>]*>/i);if(start<0)return html;
+ const tagName=previous?'section':'div';const tags=new RegExp('<\\/?'+tagName+'\\b[^>]*>','gi');tags.lastIndex=start;let depth=0,tag;
+ while((tag=tags.exec(html))){depth+=tag[0].startsWith('</')?-1:1;if(depth===0){const old=html.slice(start,tags.lastIndex);let component=COVERAGE_MAP;const heading=old.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/i);const description=old.match(/<p\b[^>]*>([\s\S]*?)<\/p>/i);if(heading)component=component.replace(/(<h2 id="coverage-map-heading">)[\s\S]*?(<\/h2>)/,(_,open,close)=>open+heading[1]+close);if(description&&!previous)component=component.replace(/(<div class="coverage-map-header">[\s\S]*?<p>)[\s\S]*?(<\/p>)/,(_,open,close)=>open+description[1]+close);return html.slice(0,start)+component+html.slice(tags.lastIndex)}}return html;
+}
+
 function stripMenu(html){html=html.replace(/<link rel="stylesheet" href="\/coverage-map.css(?:\?[^"<>]*)?">/g,'').replace(/<script src="\/coverage-map.js(?:\?[^"<>]*)?" defer><\/script>/g,'');html=html.replace(/<details data-cms-portal="1"[\s\S]*?<\/details>/g,'').replace(/<script src="\/portal-menu.js(?:\?[^"<>]*)?" defer><\/script>/g,'');html=html.replace(/<link rel="stylesheet" href="\/danilo.css(?:\?[^"<>]*)?">/g,'').replace(/<script src="\/danilo.js(?:\?[^"<>]*)?" defer><\/script>/g,'');return html.replace(/<a data-cms-page="[^"]*"[^>]*>[\s\S]*?<\/a>/g,'')}
 function withMenu(html,records){
  const portalNames=['assinatura-digital.html','sistemas-dcas.html','registro-ponto.html'];const visible=records.filter(p=>p.published&&p.showInMenu);
@@ -12,7 +18,7 @@ function withMenu(html,records){
  const children=visible.filter(p=>portalNames.includes(p.name));
  const portal=children.length?`<details data-cms-portal="1" class="client-portal"><summary>Portal do cliente</summary><div class="portal-submenu">${children.map(link).join('')}</div></details>`:'';
  const links=portal+visible.filter(p=>!portalNames.includes(p.name)).map(link).join('');
- const content=upgradeCoverage(stripMenu(html));const mapAssets=content.includes('data-dcas-map="1"')?'<link rel="stylesheet" href="/coverage-map.css?v=map2"><script src="/coverage-map.js?v=map2" defer></script>':'';
+ const content=upgradeCoverage(stripMenu(html));const mapAssets=/data-dcas-map="[12]"/.test(content)?'<link rel="stylesheet" href="/coverage-map.css?v=bases3"><script src="/coverage-map.js?v=bases3" defer></script>':'';
  return content.replace(/src="\/?app\.js(?:\?[^"<>]*)?"/g,'src="/app.js?v=heroauto2"').replace(/href="\/?home\.css(?:\?[^"<>]*)?"/g,'href="/home.css?v=portal1"').replace('</nav>',links+'</nav>').replace('</body>',mapAssets+'<script src="/portal-menu.js?v=portal1" defer></script><link rel="stylesheet" href="/danilo.css?v=rocket7"><script src="/danilo.js?v=chat8" defer></script></body>');
 }
 

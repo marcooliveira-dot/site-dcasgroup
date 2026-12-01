@@ -1,0 +1,893 @@
+[
+  {
+    "id": "base-001",
+    "name": "CAMIL APARECIDA DE GOIANIA MAB",
+    "originalName": "CAMIL APARECIDA DE GOIANIA MAB",
+    "group": "Camil",
+    "uf": "GO",
+    "cityId": "5201405",
+    "locationStatus": "municipality",
+    "city": "Aparecida de Goiânia"
+  },
+  {
+    "id": "base-002",
+    "name": "CAMIL AP DE GOIANIA/GOIAS",
+    "originalName": "CAMIL AP DE GOIANIA/GOIAS",
+    "group": "Camil",
+    "uf": "GO",
+    "cityId": "5201405",
+    "locationStatus": "municipality",
+    "city": "Aparecida de Goiânia"
+  },
+  {
+    "id": "base-003",
+    "name": "CAMIL BARRA BONITA/SP",
+    "originalName": "CAMIL BARRA BONITA/SP",
+    "group": "Camil",
+    "uf": "SP",
+    "cityId": "3505302",
+    "locationStatus": "municipality",
+    "city": "Barra Bonita"
+  },
+  {
+    "id": "base-004",
+    "name": "CAMIL BETIM/MG",
+    "originalName": "CAMIL BETIM/MG",
+    "group": "Camil",
+    "uf": "MG",
+    "cityId": "3106705",
+    "locationStatus": "municipality",
+    "city": "Betim"
+  },
+  {
+    "id": "base-005",
+    "name": "CAMIL CAMBAÍ/RS",
+    "originalName": "CAMIL CAMBAÍ/RS",
+    "group": "Camil",
+    "uf": "RS",
+    "cityId": "4310603",
+    "locationStatus": "municipality",
+    "city": "Itaqui"
+  },
+  {
+    "id": "base-006",
+    "name": "CAMIL CONTAGEM",
+    "originalName": "CAMIL CONTAGEM",
+    "group": "Camil",
+    "uf": "MG",
+    "cityId": "3118601",
+    "locationStatus": "municipality",
+    "city": "Contagem"
+  },
+  {
+    "id": "base-007",
+    "name": "CAMIL DOM PEDRITO/RS",
+    "originalName": "CAMIL DOM PEDRITO/RS",
+    "group": "Camil",
+    "uf": "RS",
+    "cityId": "4306601",
+    "locationStatus": "municipality",
+    "city": "Dom Pedrito"
+  },
+  {
+    "id": "base-008",
+    "name": "CAMIL ITAPEVI",
+    "originalName": "CAMIL ITAPEVI",
+    "group": "Camil",
+    "uf": "SP",
+    "cityId": "3522505",
+    "locationStatus": "municipality",
+    "city": "Itapevi"
+  },
+  {
+    "id": "base-009",
+    "name": "CAMIL ITAPORANGA DE AJUDA/SE",
+    "originalName": "CAMIL ITAPORANGA DE AJUDA/SE",
+    "group": "Camil",
+    "uf": "SE",
+    "cityId": "2803203",
+    "locationStatus": "municipality",
+    "city": "Itaporanga d'Ajuda"
+  },
+  {
+    "id": "base-010",
+    "name": "CAMIL ITAQUI",
+    "originalName": "CAMIL ITAQUI",
+    "group": "Camil",
+    "uf": "RS",
+    "cityId": "4310603",
+    "locationStatus": "municipality",
+    "city": "Itaqui"
+  },
+  {
+    "id": "base-011",
+    "name": "CAMIL MACHADO/MG",
+    "originalName": "CAMIL MACHADO/MG",
+    "group": "Camil",
+    "uf": "MG",
+    "cityId": "3139003",
+    "locationStatus": "municipality",
+    "city": "Machado"
+  },
+  {
+    "id": "base-012",
+    "name": "CAMIL NAVEGANTES/SC",
+    "originalName": "CAMIL NAVEGANTES/SC",
+    "group": "Camil",
+    "uf": "SC",
+    "cityId": "4211306",
+    "locationStatus": "municipality",
+    "city": "Navegantes"
+  },
+  {
+    "id": "base-013",
+    "name": "CAMIL OSASCO CASA DO SABOR/SP",
+    "originalName": "CAMIL OSASCO CASA DO SABOR/SP",
+    "group": "Camil",
+    "uf": "SP",
+    "cityId": "3534401",
+    "locationStatus": "municipality",
+    "city": "Osasco"
+  },
+  {
+    "id": "base-014",
+    "name": "CAMIL OSASCO/SP",
+    "originalName": "CAMIL OSASCO/SP",
+    "group": "Camil",
+    "uf": "SP",
+    "cityId": "3534401",
+    "locationStatus": "municipality",
+    "city": "Osasco"
+  },
+  {
+    "id": "base-015",
+    "name": "CAMIL SÃO GONÇALO",
+    "originalName": "CAMIL SÃO GONÇALO",
+    "group": "Camil",
+    "uf": "RJ",
+    "cityId": "3304904",
+    "locationStatus": "municipality",
+    "city": "São Gonçalo"
+  },
+  {
+    "id": "base-016",
+    "name": "CAMIL SÃO PAULO",
+    "originalName": "CAMIL SÃO PAULO",
+    "group": "Camil",
+    "uf": "SP",
+    "cityId": "3550308",
+    "locationStatus": "municipality",
+    "city": "São Paulo"
+  },
+  {
+    "id": "base-017",
+    "name": "CAMIL VARGINHA/MG",
+    "originalName": "CAMIL VARGINHA/MG",
+    "group": "Camil",
+    "uf": "MG",
+    "cityId": "3170701",
+    "locationStatus": "municipality",
+    "city": "Varginha"
+  },
+  {
+    "id": "base-018",
+    "name": "BATATA INGLESA BOTAFOGO",
+    "originalName": "BATATA INGLESA BOTAFOGO",
+    "group": "Batata Inglesa",
+    "uf": "RJ",
+    "cityId": "3304557",
+    "locationStatus": "municipality",
+    "city": "Rio de Janeiro"
+  },
+  {
+    "id": "base-019",
+    "name": "BATATA INGLESA GAVEA",
+    "originalName": "BATATA INGLESA GAVEA",
+    "group": "Batata Inglesa",
+    "uf": "RJ",
+    "cityId": "3304557",
+    "locationStatus": "municipality",
+    "city": "Rio de Janeiro"
+  },
+  {
+    "id": "base-020",
+    "name": "BATATA INGLESA RJ",
+    "originalName": "BATATA INGLESA RJ",
+    "group": "Batata Inglesa",
+    "uf": "RJ",
+    "cityId": null,
+    "locationStatus": "pending"
+  },
+  {
+    "id": "base-021",
+    "name": "FRANGO ASSADO APARECIDA",
+    "originalName": "FA APARECIDA",
+    "group": "Frango Assado",
+    "uf": "SP",
+    "cityId": "3502507",
+    "locationStatus": "municipality",
+    "city": "Aparecida"
+  },
+  {
+    "id": "base-022",
+    "name": "FRANGO ASSADO ATIBAIA 44",
+    "originalName": "FA ATIBAIA 44",
+    "group": "Frango Assado",
+    "uf": "SP",
+    "cityId": "3504107",
+    "locationStatus": "municipality",
+    "city": "Atibaia"
+  },
+  {
+    "id": "base-023",
+    "name": "FRANGO ASSADO CAIEIRAS",
+    "originalName": "FA CAIEIRAS",
+    "group": "Frango Assado",
+    "uf": "SP",
+    "cityId": "3509007",
+    "locationStatus": "municipality",
+    "city": "Caieiras"
+  },
+  {
+    "id": "base-024",
+    "name": "FRANGO ASSADO CAJAMAR",
+    "originalName": "FA CAJAMAR",
+    "group": "Frango Assado",
+    "uf": "SP",
+    "cityId": "3509205",
+    "locationStatus": "municipality",
+    "city": "Cajamar"
+  },
+  {
+    "id": "base-025",
+    "name": "FRANGO ASSADO CAMBUÍ",
+    "originalName": "FA CAMBUÍ",
+    "group": "Frango Assado",
+    "uf": "MG",
+    "cityId": "3110608",
+    "locationStatus": "municipality",
+    "city": "Cambuí"
+  },
+  {
+    "id": "base-026",
+    "name": "FRANGO ASSADO CAMPINAS PLANET",
+    "originalName": "FA CAMPINAS PLANET",
+    "group": "Frango Assado",
+    "uf": "SP",
+    "cityId": "3509502",
+    "locationStatus": "municipality",
+    "city": "Campinas"
+  },
+  {
+    "id": "base-027",
+    "name": "FRANGO ASSADO CARVALHO PINTO",
+    "originalName": "FA CARVALHO PINTO",
+    "group": "Frango Assado",
+    "uf": "SP",
+    "cityId": "3549904",
+    "locationStatus": "municipality",
+    "city": "São José dos Campos"
+  },
+  {
+    "id": "base-028",
+    "name": "FRANGO ASSADO CASTELO 73",
+    "originalName": "FA CASTELO 73",
+    "group": "Frango Assado",
+    "uf": "SP",
+    "cityId": "3523909",
+    "locationStatus": "municipality",
+    "city": "Itu"
+  },
+  {
+    "id": "base-029",
+    "name": "FRANGO ASSADO CESÁRIO LANGE",
+    "originalName": "FA CESÁRIO LANGE",
+    "group": "Frango Assado",
+    "uf": "SP",
+    "cityId": "3511607",
+    "locationStatus": "municipality",
+    "city": "Cesário Lange"
+  },
+  {
+    "id": "base-030",
+    "name": "FRANGO ASSADO CRAVINHOS",
+    "originalName": "FA CRAVINHOS",
+    "group": "Frango Assado",
+    "uf": "SP",
+    "cityId": "3513108",
+    "locationStatus": "municipality",
+    "city": "Cravinhos"
+  },
+  {
+    "id": "base-031",
+    "name": "FRANGO ASSADO CUBATÃO",
+    "originalName": "FA CUBATÃO",
+    "group": "Frango Assado",
+    "uf": "SP",
+    "cityId": "3513504",
+    "locationStatus": "municipality",
+    "city": "Cubatão"
+  },
+  {
+    "id": "base-032",
+    "name": "FRANGO ASSADO DIADEMA",
+    "originalName": "FA DIADEMA",
+    "group": "Frango Assado",
+    "uf": "SP",
+    "cityId": "3513801",
+    "locationStatus": "municipality",
+    "city": "Diadema"
+  },
+  {
+    "id": "base-033",
+    "name": "FRANGO ASSADO DOM PEDRO 66",
+    "originalName": "FA DOM PEDRO 66",
+    "group": "Frango Assado",
+    "uf": "SP",
+    "cityId": "3504107",
+    "locationStatus": "municipality",
+    "city": "Atibaia"
+  },
+  {
+    "id": "base-034",
+    "name": "FRANGO ASSADO ESPELHO 66",
+    "originalName": "FA ESPELHO 66",
+    "group": "Frango Assado",
+    "uf": "SP",
+    "cityId": "3504107",
+    "locationStatus": "municipality",
+    "city": "Atibaia"
+  },
+  {
+    "id": "base-035",
+    "name": "FRANGO ASSADO FERNÃO DIAS 29",
+    "originalName": "FA FERNÃO DIAS 29",
+    "group": "Frango Assado",
+    "uf": "SP",
+    "cityId": null,
+    "locationStatus": "pending"
+  },
+  {
+    "id": "base-036",
+    "name": "FRANGO ASSADO GUARÁ",
+    "originalName": "FA GUARÁ",
+    "group": "Frango Assado",
+    "uf": "SP",
+    "cityId": "3517703",
+    "locationStatus": "municipality",
+    "city": "Guará"
+  },
+  {
+    "id": "base-037",
+    "name": "FRANGO ASSADO GUARULHOS",
+    "originalName": "FA GUARULHOS",
+    "group": "Frango Assado",
+    "uf": "SP",
+    "cityId": "3518800",
+    "locationStatus": "municipality",
+    "city": "Guarulhos"
+  },
+  {
+    "id": "base-038",
+    "name": "FRANGO ASSADO ITAQUAQUECETUBA",
+    "originalName": "FA ITAQUAQUECETUBA",
+    "group": "Frango Assado",
+    "uf": "SP",
+    "cityId": "3523107",
+    "locationStatus": "municipality",
+    "city": "Itaquaquecetuba"
+  },
+  {
+    "id": "base-039",
+    "name": "FRANGO ASSADO JACAREÍ",
+    "originalName": "FA JACAREÍ",
+    "group": "Frango Assado",
+    "uf": "SP",
+    "cityId": "3524402",
+    "locationStatus": "municipality",
+    "city": "Jacareí"
+  },
+  {
+    "id": "base-040",
+    "name": "FRANGO ASSADO JAGUARIÚNA",
+    "originalName": "FA JAGUARIÚNA",
+    "group": "Frango Assado",
+    "uf": "SP",
+    "cityId": "3524709",
+    "locationStatus": "municipality",
+    "city": "Jaguariúna"
+  },
+  {
+    "id": "base-041",
+    "name": "FRANGO ASSADO LOUVEIRA",
+    "originalName": "FA LOUVEIRA",
+    "group": "Frango Assado",
+    "uf": "SP",
+    "cityId": "3527306",
+    "locationStatus": "municipality",
+    "city": "Louveira"
+  },
+  {
+    "id": "base-042",
+    "name": "FRANGO ASSADO MOGI GUAÇU",
+    "originalName": "FA MOGI GUAÇU",
+    "group": "Frango Assado",
+    "uf": "SP",
+    "cityId": "3530706",
+    "locationStatus": "municipality",
+    "city": "Mogi Guaçu"
+  },
+  {
+    "id": "base-043",
+    "name": "FRANGO ASSADO ROSEIRA",
+    "originalName": "FA ROSEIRA",
+    "group": "Frango Assado",
+    "uf": "SP",
+    "cityId": "3544301",
+    "locationStatus": "municipality",
+    "city": "Roseira"
+  },
+  {
+    "id": "base-044",
+    "name": "FRANGO ASSADO SBC",
+    "originalName": "FA SBC",
+    "group": "Frango Assado",
+    "uf": "SP",
+    "cityId": "3548708",
+    "locationStatus": "municipality",
+    "city": "São Bernardo do Campo"
+  },
+  {
+    "id": "base-045",
+    "name": "FRANGO ASSADO TAUBATÉ",
+    "originalName": "FA TAUBATÉ",
+    "group": "Frango Assado",
+    "uf": "SP",
+    "cityId": "3554102",
+    "locationStatus": "municipality",
+    "city": "Taubaté"
+  },
+  {
+    "id": "base-046",
+    "name": "IMC COZINHA CENTRAL LOUVEIRA",
+    "originalName": "IMC COZINHA CENTRAL LOUVEIRA",
+    "group": "IMC",
+    "uf": "SP",
+    "cityId": "3527306",
+    "locationStatus": "municipality",
+    "city": "Louveira"
+  },
+  {
+    "id": "base-047",
+    "name": "IMC HOSPITAIS",
+    "originalName": "IMC HOSPITAIS",
+    "group": "IMC",
+    "uf": "",
+    "cityId": null,
+    "locationStatus": "pending"
+  },
+  {
+    "id": "base-048",
+    "name": "IMC MANUTENÇÃO RJ",
+    "originalName": "IMC MANUTENÇÃO RJ",
+    "group": "IMC",
+    "uf": "RJ",
+    "cityId": null,
+    "locationStatus": "pending"
+  },
+  {
+    "id": "base-049",
+    "name": "IMC VILLA LOBOS",
+    "originalName": "IMC VILLA LOBOS",
+    "group": "IMC",
+    "uf": "SP",
+    "cityId": "3550308",
+    "locationStatus": "municipality",
+    "city": "São Paulo"
+  },
+  {
+    "id": "base-050",
+    "name": "RESTAURANTE VIENA CAFÉ",
+    "originalName": "RESTAURANTE VIENA CAFÉ",
+    "group": "Viena",
+    "uf": "",
+    "cityId": null,
+    "locationStatus": "pending"
+  },
+  {
+    "id": "base-051",
+    "name": "RESTAURANTE VIENA LAR CENTER",
+    "originalName": "RESTAURANTE VIENA LAR CENTER",
+    "group": "Viena",
+    "uf": "SP",
+    "cityId": "3550308",
+    "locationStatus": "municipality",
+    "city": "São Paulo"
+  },
+  {
+    "id": "base-052",
+    "name": "RESTAURANTE VIENA LEBLON",
+    "originalName": "RESTAURANTE VIENA LEBLON",
+    "group": "Viena",
+    "uf": "RJ",
+    "cityId": "3304557",
+    "locationStatus": "municipality",
+    "city": "Rio de Janeiro"
+  },
+  {
+    "id": "base-053",
+    "name": "RESTAURANTE VIENA PIER NORTE",
+    "originalName": "RESTAURANTE VIENA PIER NORTE",
+    "group": "Viena",
+    "uf": "",
+    "cityId": null,
+    "locationStatus": "pending"
+  },
+  {
+    "id": "base-054",
+    "name": "RESTAURANTE VIENA PIER SUL",
+    "originalName": "RESTAURANTE VIENA PIER SUL",
+    "group": "Viena",
+    "uf": "",
+    "cityId": null,
+    "locationStatus": "pending"
+  },
+  {
+    "id": "base-055",
+    "name": "RESTAURANTE VIENA PLAZA SUL",
+    "originalName": "RESTAURANTE VIENA PLAZA SUL",
+    "group": "Viena",
+    "uf": "SP",
+    "cityId": "3550308",
+    "locationStatus": "municipality",
+    "city": "São Paulo"
+  },
+  {
+    "id": "base-056",
+    "name": "RESTAURANTE VIENA SHOPPING GRANJA VIANA",
+    "originalName": "RESTAURANTE VIENA SHOPPING GRANJA VIANA",
+    "group": "Viena",
+    "uf": "SP",
+    "cityId": "3513009",
+    "locationStatus": "municipality",
+    "city": "Cotia"
+  },
+  {
+    "id": "base-057",
+    "name": "RESTAURANTE VIENA SHOPPING HIGIENÓPOLIS",
+    "originalName": "RESTAURANTE VIENA SHOPPING HIGIENÓPOLIS",
+    "group": "Viena",
+    "uf": "SP",
+    "cityId": "3550308",
+    "locationStatus": "municipality",
+    "city": "São Paulo"
+  },
+  {
+    "id": "base-058",
+    "name": "RESTAURANTE VIENA SHOPPING JK",
+    "originalName": "RESTAURANTE VIENA SHOPPING JK",
+    "group": "Viena",
+    "uf": "SP",
+    "cityId": "3550308",
+    "locationStatus": "municipality",
+    "city": "São Paulo"
+  },
+  {
+    "id": "base-059",
+    "name": "REST VIENA SHOPPING ELDORADO",
+    "originalName": "REST VIENA SHOPPING ELDORADO",
+    "group": "Viena",
+    "uf": "SP",
+    "cityId": "3550308",
+    "locationStatus": "municipality",
+    "city": "São Paulo"
+  },
+  {
+    "id": "base-060",
+    "name": "REST VIENA SHOPPING MORUMBI",
+    "originalName": "REST VIENA SHOPPING MORUMBI",
+    "group": "Viena",
+    "uf": "SP",
+    "cityId": "3550308",
+    "locationStatus": "municipality",
+    "city": "São Paulo"
+  },
+  {
+    "id": "base-061",
+    "name": "SHOPPING CERTER 3",
+    "originalName": "SHOPPING CERTER 3",
+    "group": "Shoppings",
+    "uf": "SP",
+    "cityId": "3550308",
+    "locationStatus": "municipality",
+    "city": "São Paulo"
+  },
+  {
+    "id": "base-062",
+    "name": "SHOPPING CIDADE SAO PAULO EXTRA",
+    "originalName": "SHOPPING CIDADE SAO PAULO EXTRA",
+    "group": "Shoppings",
+    "uf": "SP",
+    "cityId": "3550308",
+    "locationStatus": "municipality",
+    "city": "São Paulo"
+  },
+  {
+    "id": "base-063",
+    "name": "SHOPPING TOP CENTER",
+    "originalName": "SHOPPING TOP CENTER",
+    "group": "Shoppings",
+    "uf": "SP",
+    "cityId": "3550308",
+    "locationStatus": "municipality",
+    "city": "São Paulo"
+  },
+  {
+    "id": "base-064",
+    "name": "VIENA PATIO PAULISTA",
+    "originalName": "VIENA PATIO PAULISTA",
+    "group": "Viena",
+    "uf": "SP",
+    "cityId": "3550308",
+    "locationStatus": "municipality",
+    "city": "São Paulo"
+  },
+  {
+    "id": "base-065",
+    "name": "VIENA SANTA CRUZ",
+    "originalName": "VIENA SANTA CRUZ",
+    "group": "Viena",
+    "uf": "SP",
+    "cityId": "3550308",
+    "locationStatus": "municipality",
+    "city": "São Paulo"
+  },
+  {
+    "id": "base-066",
+    "name": "PRYSMIAN - JOINVILLE",
+    "originalName": "PRYSMIAN - JOINVILLE",
+    "group": "Prysmian",
+    "uf": "SC",
+    "cityId": "4209102",
+    "locationStatus": "municipality",
+    "city": "Joinville"
+  },
+  {
+    "id": "base-067",
+    "name": "PRYSMIAN - POCOS CALDAS",
+    "originalName": "PRYSMIAN - POCOS CALDAS",
+    "group": "Prysmian",
+    "uf": "MG",
+    "cityId": "3151800",
+    "locationStatus": "municipality",
+    "city": "Poços de Caldas"
+  },
+  {
+    "id": "base-068",
+    "name": "PRYSMIAN - SOROCABA",
+    "originalName": "PRYSMIAN - SOROCABA",
+    "group": "Prysmian",
+    "uf": "SP",
+    "cityId": "3552205",
+    "locationStatus": "municipality",
+    "city": "Sorocaba"
+  },
+  {
+    "id": "base-069",
+    "name": "SUPERGASBRAS - ALTO TIETE",
+    "originalName": "SUPERGASBRAS - ALTO TIETE",
+    "group": "Supergasbras",
+    "uf": "SP",
+    "cityId": null,
+    "locationStatus": "pending"
+  },
+  {
+    "id": "base-070",
+    "name": "SUPERGASBRAS-ARACATUBA-SP",
+    "originalName": "SUPERGASBRAS-ARACATUBA-SP",
+    "group": "Supergasbras",
+    "uf": "SP",
+    "cityId": "3502804",
+    "locationStatus": "municipality",
+    "city": "Araçatuba"
+  },
+  {
+    "id": "base-071",
+    "name": "SUPERGASBRAS-ARARUAMA-RJ",
+    "originalName": "SUPERGASBRAS-ARARUAMA-RJ",
+    "group": "Supergasbras",
+    "uf": "RJ",
+    "cityId": "3300209",
+    "locationStatus": "municipality",
+    "city": "Araruama"
+  },
+  {
+    "id": "base-072",
+    "name": "SUPERGASBRAS-BARRA MANSA-RJ",
+    "originalName": "SUPERGASBRAS-BARRA MANSA-RJ",
+    "group": "Supergasbras",
+    "uf": "RJ",
+    "cityId": "3300407",
+    "locationStatus": "municipality",
+    "city": "Barra Mansa"
+  },
+  {
+    "id": "base-073",
+    "name": "SUPERGASBRAS-BAURU-SP",
+    "originalName": "SUPERGASBRAS-BAURU-SP",
+    "group": "Supergasbras",
+    "uf": "SP",
+    "cityId": "3506003",
+    "locationStatus": "municipality",
+    "city": "Bauru"
+  },
+  {
+    "id": "base-074",
+    "name": "SUPERGASBRAS-BETIM-MG",
+    "originalName": "SUPERGASBRAS-BETIM-MG",
+    "group": "Supergasbras",
+    "uf": "MG",
+    "cityId": "3106705",
+    "locationStatus": "municipality",
+    "city": "Betim"
+  },
+  {
+    "id": "base-075",
+    "name": "SUPERGASBRAS-CAMPO GRANDE-RJ",
+    "originalName": "SUPERGASBRAS-CAMPO GRANDE-RJ",
+    "group": "Supergasbras",
+    "uf": "RJ",
+    "cityId": "3304557",
+    "locationStatus": "municipality",
+    "city": "Rio de Janeiro"
+  },
+  {
+    "id": "base-076",
+    "name": "SUPERGASBRAS-DIVINOPOLIS-MG",
+    "originalName": "SUPERGASBRAS-DIVINOPOLIS-MG",
+    "group": "Supergasbras",
+    "uf": "MG",
+    "cityId": "3122306",
+    "locationStatus": "municipality",
+    "city": "Divinópolis"
+  },
+  {
+    "id": "base-077",
+    "name": "SUPERGASBRAS-DUQUE DE CAXIAS",
+    "originalName": "SUPERGASBRAS-DUQUE DE CAXIAS",
+    "group": "Supergasbras",
+    "uf": "RJ",
+    "cityId": "3301702",
+    "locationStatus": "municipality",
+    "city": "Duque de Caxias"
+  },
+  {
+    "id": "base-078",
+    "name": "SUPERGASBRAS-ITABIRA-MG",
+    "originalName": "SUPERGASBRAS-ITABIRA-MG",
+    "group": "Supergasbras",
+    "uf": "MG",
+    "cityId": "3131703",
+    "locationStatus": "municipality",
+    "city": "Itabira"
+  },
+  {
+    "id": "base-079",
+    "name": "SUPERGASBRAS-ITAPEVI-SP",
+    "originalName": "SUPERGASBRAS-ITAPEVI-SP",
+    "group": "Supergasbras",
+    "uf": "SP",
+    "cityId": "3522505",
+    "locationStatus": "municipality",
+    "city": "Itapevi"
+  },
+  {
+    "id": "base-080",
+    "name": "SUPERGASBRAS-JUIZ DE FORA-MG",
+    "originalName": "SUPERGASBRAS-JUIZ DE FORA-MG",
+    "group": "Supergasbras",
+    "uf": "MG",
+    "cityId": "3136702",
+    "locationStatus": "municipality",
+    "city": "Juiz de Fora"
+  },
+  {
+    "id": "base-081",
+    "name": "SUPERGASBRAS-MONTES CLAROS-MG",
+    "originalName": "SUPERGASBRAS-MONTES CLAROS-MG",
+    "group": "Supergasbras",
+    "uf": "MG",
+    "cityId": "3143302",
+    "locationStatus": "municipality",
+    "city": "Montes Claros"
+  },
+  {
+    "id": "base-082",
+    "name": "SUPERGASBRAS-POUSO ALEGRE-MG",
+    "originalName": "SUPERGASBRAS-POUSO ALEGRE-MG",
+    "group": "Supergasbras",
+    "uf": "MG",
+    "cityId": "3152501",
+    "locationStatus": "municipality",
+    "city": "Pouso Alegre"
+  },
+  {
+    "id": "base-083",
+    "name": "SUPERGASBRAS-PRESIDENTE PRUDENTE-SP",
+    "originalName": "SUPERGASBRAS-PRESIDENTE PRUDENTE-SP",
+    "group": "Supergasbras",
+    "uf": "SP",
+    "cityId": "3541406",
+    "locationStatus": "municipality",
+    "city": "Presidente Prudente"
+  },
+  {
+    "id": "base-084",
+    "name": "SUPERGASBRAS-QUALIVAL-RJ",
+    "originalName": "SUPERGASBRAS-QUALIVAL-RJ",
+    "group": "Supergasbras",
+    "uf": "RJ",
+    "cityId": null,
+    "locationStatus": "pending"
+  },
+  {
+    "id": "base-085",
+    "name": "SUPERGASBRAS-RIBEIRAO PRETO",
+    "originalName": "SUPERGASBRAS-RIBEIRAO PRETO",
+    "group": "Supergasbras",
+    "uf": "SP",
+    "cityId": "3543402",
+    "locationStatus": "municipality",
+    "city": "Ribeirão Preto"
+  },
+  {
+    "id": "base-086",
+    "name": "SUPERGASBRAS-SAO GONCALO-RJ",
+    "originalName": "SUPERGASBRAS-SAO GONCALO-RJ",
+    "group": "Supergasbras",
+    "uf": "RJ",
+    "cityId": "3304904",
+    "locationStatus": "municipality",
+    "city": "São Gonçalo"
+  },
+  {
+    "id": "base-087",
+    "name": "SUPERGASBRAS-SAO JOSE DO RIO PRETO-SP",
+    "originalName": "SUPERGASBRAS-SAO JOSE DO RIO PRETO-SP",
+    "group": "Supergasbras",
+    "uf": "SP",
+    "cityId": "3549805",
+    "locationStatus": "municipality",
+    "city": "São José do Rio Preto"
+  },
+  {
+    "id": "base-088",
+    "name": "SUPERGASBRAS-SAO VICENTE-SP",
+    "originalName": "SUPERGASBRAS-SAO VICENTE-SP",
+    "group": "Supergasbras",
+    "uf": "SP",
+    "cityId": "3551009",
+    "locationStatus": "municipality",
+    "city": "São Vicente"
+  },
+  {
+    "id": "base-089",
+    "name": "SUPERGASBRAS-TIMOTEO-MG",
+    "originalName": "SUPERGASBRAS-TIMOTEO-MG",
+    "group": "Supergasbras",
+    "uf": "MG",
+    "cityId": "3168705",
+    "locationStatus": "municipality",
+    "city": "Timóteo"
+  },
+  {
+    "id": "base-090",
+    "name": "SUPERGASBRAS-UBERLANDIA-MG",
+    "originalName": "SUPERGASBRAS-UBERLANDIA-MG",
+    "group": "Supergasbras",
+    "uf": "MG",
+    "cityId": "3170206",
+    "locationStatus": "municipality",
+    "city": "Uberlândia"
+  }
+]

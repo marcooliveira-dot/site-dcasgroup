@@ -1,0 +1,15 @@
+{
+  "unitNamesAndRelationships": "Lista fornecida pelo usuário em 01/12/2026. FA significa Frango Assado, conforme esclarecimento do usuário.",
+  "municipalities": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios",
+  "municipalityGeometry": "https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?formato=application/vnd.geo%2Bjson&qualidade=minima&intrarregiao=municipio",
+  "coordinates": "Ponto representativo calculado dentro do maior polígono de cada município. Não é endereço nem coordenada da unidade.",
+  "clarifications": [
+    {"units": "Frango Assado Aparecida, Carvalho Pinto, Guará e demais municípios explicitados", "source": "https://redefrangoassado.com.br/"},
+    {"units": "Frango Assado Castelo 73: Itu/SP", "source": "https://frangoassado.harmo.me/restaurante-fa-castelo-73-sp-bbf", "note": "O site principal tem cidade conflitante no texto. O diretório da unidade identifica Itu."},
+    {"units": "Frango Assado Dom Pedro 66 e Espelho 66: Atibaia/SP", "source": "https://frangoassado.harmo.me/restaurante-fa-espelho-66-sp-050"},
+    {"units": "Camil Cambaí: Itaqui/RS", "source": "https://www.itaqui.rs.gov.br/noticias/2021/08/em-reuniao-com-o-prefeito-camil-anuncia-a-maior-fabrica-de-beneficiamento-de-graos-da-america-latina.html"},
+    {"units": "Shopping Granja Vianna: Cotia/SP", "source": "https://turismo.cotia.sp.gov.br/shopping-granja-vianna/"},
+    {"units": "Viena / shoppings com município identificável no nome", "source": "https://viena.com.br/enderecos/"}
+  ],
+  "pending": "Batata Inglesa RJ, Frango Assado Fernão Dias 29, IMC Hospitais, IMC Manutenção RJ, Viena Café, Viena Pier Norte, Viena Pier Sul, Supergasbras Alto Tietê, Supergasbras Qualival. Permanecem no cadastro sem cidade e sem ponto no mapa."
+}

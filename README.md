@@ -38,6 +38,8 @@ A configuração persiste no R2 em `assistant/config.json`, separada do conteúd
 
 ### Mapa de atuação
 
-O componente `worker/coverage.html` contém o mapa SVG e é incorporado por `scripts/build-cms.py`. As divisas de 27 UFs vêm da malha oficial IBGE simplificada, conforme `asset-provenance/brasil-ibge.json`. `public/assets/coverage-locations.json` define os estados de atuação e as três cidades inicialmente detalhadas (São Paulo, São Bernardo do Campo e Aracaju). As linhas são decorativas; pontos indicam localidades, sem endereços de bases. Atualize a lista somente com cidades confirmadas.
+O componente `worker/coverage.html` contém o mapa SVG e é incorporado por `scripts/build-cms.py`. As divisas de 27 UFs vêm da malha oficial IBGE simplificada, conforme `asset-provenance/brasil-ibge.json`. `public/assets/coverage-locations.json` define os estados de atuação e 90 bases informadas: 81 em 57 municípios de 7 estados e 9 com município pendente. As linhas são decorativas; pontos indicam localidades, sem endereços de bases. Atualize a lista somente com cidades confirmadas.
 
 O servidor adapta a antiga seção `.coverage` nas páginas já salvas, preservando título e apresentação. Não grava essa adaptação no R2 até o usuário publicar pelo Studio. O componente permanece editável como parte da Home. O mapa usa arquivos locais e não depende de chamadas ao IBGE em tempo de execução.
+
+A sigla FA significa Frango Assado. Os nomes originais estão em `data/operations-bases.tsv`, a classificação em `data/operations-bases.json` e as fontes em `data/location-sources.json`. O mapa oferece busca, filtro por grupo/UF e zoom nos agrupamentos. Bases pendentes continuam listadas sem ponto inventado. Gere os dados com `scripts/build-coverage-data.py` e verifique com `node scripts/check-coverage-data.mjs`.
