@@ -27,3 +27,7 @@ O widget é incluído automaticamente nas páginas públicas pelo Worker. Sem `O
 Abra `/admin` com a conta administradora e clique em **Danilô · Inteligência artificial**. A aba permite adicionar, editar, pausar e excluir até 100 respostas com título, palavras-chave, texto e link. Em Configurações, personalize a saudação, a resposta padrão e o modo de atendimento. O teste consulta a base já salva.
 
 A configuração persiste no R2 em `assistant/config.json`, separada do conteúdo das páginas. Alterações usam controle de versão por ETag, acesso de administrador e verificação de origem. Nenhuma chave de API é exposta ao navegador. O modo padrão usa palavras-chave; IA generativa só pode ser ativada quando `OPENAI_API_KEY` estiver configurada no servidor. Alterações de conteúdo feitas no Studio ficam no R2, não no Git.
+
+### Assinatura digital e sistemas DCAS
+
+`assinatura-digital.html` apresenta a ZapSign com orientações baseadas na Central de Ajuda oficial. `sistemas-dcas.html` reúne os acessos a Gestão de Estoque e Facilities QR Code publicados no Portal do cliente da DCAS. As duas páginas são registradas em `builtinPages`, aparecem no menu e podem ser editadas pelo Studio. Os links externos abrem em nova aba; o site não armazena credenciais nem realiza assinaturas.
