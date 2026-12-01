@@ -11,7 +11,7 @@ function withMenu(html,records){
  const children=visible.filter(p=>portalNames.includes(p.name));
  const portal=children.length?`<details data-cms-portal="1" class="client-portal"><summary>Portal do cliente</summary><div class="portal-submenu">${children.map(link).join('')}</div></details>`:'';
  const links=portal+visible.filter(p=>!portalNames.includes(p.name)).map(link).join('');
- return stripMenu(html).replace(/src="\/?app\.js(?:\?[^"<>]*)?"/g,'src="/app.js?v=heroauto2"').replace(/href="\/?home\.css(?:\?[^"<>]*)?"/g,'href="/home.css?v=portal1"').replace('</nav>',links+'</nav>').replace('</body>','<script src="/portal-menu.js?v=portal1" defer></script><link rel="stylesheet" href="/danilo.css?v=rocket7"><script src="/danilo.js?v=rocket7" defer></script></body>');
+ return stripMenu(html).replace(/src="\/?app\.js(?:\?[^"<>]*)?"/g,'src="/app.js?v=heroauto2"').replace(/href="\/?home\.css(?:\?[^"<>]*)?"/g,'href="/home.css?v=portal1"').replace('</nav>',links+'</nav>').replace('</body>','<script src="/portal-menu.js?v=portal1" defer></script><link rel="stylesheet" href="/danilo.css?v=rocket7"><script src="/danilo.js?v=chat8" defer></script></body>');
 }
 
 const DANILO_KNOWLEDGE=[
