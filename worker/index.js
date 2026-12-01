@@ -11,6 +11,7 @@ function upgradeCoverage(html){
  while((tag=tags.exec(html))){depth+=tag[0].startsWith('</')?-1:1;if(depth===0){const old=html.slice(start,tags.lastIndex);let component=COVERAGE_MAP;const heading=old.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/i);const description=old.match(/<p\b[^>]*>([\s\S]*?)<\/p>/i);if(heading)component=component.replace(/(<h2 id="coverage-map-heading">)[\s\S]*?(<\/h2>)/,(_,open,close)=>open+heading[1]+close);if(description&&!previous)component=component.replace(/(<div class="coverage-map-header">[\s\S]*?<p>)[\s\S]*?(<\/p>)/,(_,open,close)=>open+description[1]+close);return html.slice(0,start)+component+html.slice(tags.lastIndex)}}return html;
 }
 
+function upgradeSignature(html){return html.replace('Ilustração de um documento e das etapas de assinatura','Documento digital com selo ZapSign de compromisso com o planeta').replace(/(<div class="signature-seal">)<span aria-hidden="true">✓<\/span>/g,'$1<img src="/assets/zapsign-selo.jpg" alt="ZapSign by Truora — certificado de compromisso com o planeta" width="210" height="210">').replace(/href="\/?systems\.css(?:\?[^"<>]*)?"/g,'href="/systems.css?v=seal2"')}
 function stripMenu(html){html=html.replace(/<link rel="stylesheet" href="\/coverage-map.css(?:\?[^"<>]*)?">/g,'').replace(/<script src="\/coverage-map.js(?:\?[^"<>]*)?" defer><\/script>/g,'');html=html.replace(/<details data-cms-portal="1"[\s\S]*?<\/details>/g,'').replace(/<script src="\/portal-menu.js(?:\?[^"<>]*)?" defer><\/script>/g,'');html=html.replace(/<link rel="stylesheet" href="\/danilo.css(?:\?[^"<>]*)?">/g,'').replace(/<script src="\/danilo.js(?:\?[^"<>]*)?" defer><\/script>/g,'');return html.replace(/<a data-cms-page="[^"]*"[^>]*>[\s\S]*?<\/a>/g,'')}
 function withMenu(html,records){
  const portalNames=['assinatura-digital.html','sistemas-dcas.html','registro-ponto.html'];const visible=records.filter(p=>p.published&&p.showInMenu);
@@ -18,7 +19,7 @@ function withMenu(html,records){
  const children=visible.filter(p=>portalNames.includes(p.name));
  const portal=children.length?`<details data-cms-portal="1" class="client-portal"><summary>Portal do cliente</summary><div class="portal-submenu">${children.map(link).join('')}</div></details>`:'';
  const links=portal+visible.filter(p=>!portalNames.includes(p.name)).map(link).join('');
- const content=upgradeCoverage(stripMenu(html));const mapAssets=/data-dcas-map="[12]"/.test(content)?'<link rel="stylesheet" href="/coverage-map.css?v=dcas4"><script src="/coverage-map.js?v=bases3" defer></script>':'';
+ const content=upgradeSignature(upgradeCoverage(stripMenu(html)));const mapAssets=/data-dcas-map="[12]"/.test(content)?'<link rel="stylesheet" href="/coverage-map.css?v=dcas4"><script src="/coverage-map.js?v=bases3" defer></script>':'';
  return content.replace(/src="\/?app\.js(?:\?[^"<>]*)?"/g,'src="/app.js?v=heroauto2"').replace(/href="\/?home\.css(?:\?[^"<>]*)?"/g,'href="/home.css?v=portal1"').replace('</nav>',links+'</nav>').replace('</body>',mapAssets+'<script src="/portal-menu.js?v=portal1" defer></script><link rel="stylesheet" href="/danilo.css?v=rocket7"><script src="/danilo.js?v=chat8" defer></script></body>');
 }
 
