@@ -1,0 +1,9 @@
+{
+  "tool": "Built-in image_gen.imagegen",
+  "asset": "public/assets/danilo-foguete.png",
+  "references": [
+    "Danilô in upright rocket (generated variant)",
+    "public/assets/logo.jpg"
+  ],
+  "prompt": "Edit target: image 1, Danilô in an upright cute 3D rocket UI mascot. Supporting logo reference: image 2, official DCAS Group logo. Change ONLY these two aspects: dress Danilô in a white astronaut spacesuit with dark teal/orange details, astronaut collar and clear helmet that keeps her same recognizable face and blonde hair visible; replace the round orange button on the LOWER FRONT WHITE ROCKET HULL with the official DCAS Group logo from image 2, printed clearly on the hull (multicolor flame symbol and DCAS Group wordmark). Keep the rocket shape, pointing straight up, composition, cute polished 3D rendering, teal/orange/white palette, friendly face, full rocket including short flame. No background, retain real alpha transparency. Tight vertical isolated UI asset, no scenery, no extra characters, no watermark."
+}
