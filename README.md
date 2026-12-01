@@ -35,3 +35,9 @@ A configuração persiste no R2 em `assistant/config.json`, separada do conteúd
 ### Registro de ponto: acesso e instalação
 
 `registro-ponto.html` aparece no Portal do cliente e orienta a instalação do PWA já existente em `https://registro.dcasgroup.com.br/`. O site institucional não dispara a instalação de um PWA de outro domínio: os botões abrem o Registro e o usuário confirma a instalação no navegador de destino. Não há download de APK nem alteração no servidor do Registro.
+
+### Mapa de atuação
+
+O componente `worker/coverage.html` contém o mapa SVG e é incorporado por `scripts/build-cms.py`. As divisas de 27 UFs vêm da malha oficial IBGE simplificada, conforme `asset-provenance/brasil-ibge.json`. `public/assets/coverage-locations.json` define os estados de atuação e as três cidades inicialmente detalhadas (São Paulo, São Bernardo do Campo e Aracaju). As linhas são decorativas; pontos indicam localidades, sem endereços de bases. Atualize a lista somente com cidades confirmadas.
+
+O servidor adapta a antiga seção `.coverage` nas páginas já salvas, preservando título e apresentação. Não grava essa adaptação no R2 até o usuário publicar pelo Studio. O componente permanece editável como parte da Home. O mapa usa arquivos locais e não depende de chamadas ao IBGE em tempo de execução.

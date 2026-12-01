@@ -1,0 +1,7 @@
+{
+  "source": "IBGE",
+  "url": "https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?formato=application/vnd.geo%2Bjson&qualidade=minima&intrarregiao=UF",
+  "projection": "Web Mercator, fitted to 720 x 730 viewBox",
+  "features": 27,
+  "purpose": "Brazil UF boundaries for DCAS coverage map"
+}
