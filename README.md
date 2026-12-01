@@ -31,3 +31,7 @@ A configuração persiste no R2 em `assistant/config.json`, separada do conteúd
 ### Assinatura digital e sistemas DCAS
 
 `assinatura-digital.html` apresenta a ZapSign com orientações baseadas na Central de Ajuda oficial. `sistemas-dcas.html` reúne os acessos a Gestão de Estoque e Facilities QR Code publicados no Portal do cliente da DCAS. As duas páginas são registradas em `builtinPages`, aparecem no menu e podem ser editadas pelo Studio. Os links externos abrem em nova aba; o site não armazena credenciais nem realiza assinaturas.
+
+### Registro de ponto: acesso e instalação
+
+`registro-ponto.html` aparece no Portal do cliente e orienta a instalação do PWA já existente em `https://registro.dcasgroup.com.br/`. O site institucional não dispara a instalação de um PWA de outro domínio: os botões abrem o Registro e o usuário confirma a instalação no navegador de destino. Não há download de APK nem alteração no servidor do Registro.

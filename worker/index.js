@@ -1,12 +1,12 @@
 const ADMIN_EMAIL='marco.oliveira@dcasgroup.com';
-const builtinPages=[{name:'index.html',title:'Home',published:true},{name:'trabalhe-conosco.html',title:'Trabalhe conosco',published:true},{name:'assinatura-digital.html',title:'Assinatura digital',published:true,showInMenu:true},{name:'sistemas-dcas.html',title:'Sistemas DCAS',published:true,showInMenu:true}];
+const builtinPages=[{name:'index.html',title:'Home',published:true},{name:'trabalhe-conosco.html',title:'Trabalhe conosco',published:true},{name:'assinatura-digital.html',title:'Assinatura digital',published:true,showInMenu:true},{name:'sistemas-dcas.html',title:'Sistemas DCAS',published:true,showInMenu:true},{name:'registro-ponto.html',title:'Registro de ponto · aplicativo',published:true,showInMenu:true}];
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
 
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function readPages(env){const records=[...builtinPages];if(!env.BUCKET)return records;let cursor;do{const listing=await env.BUCKET.list({prefix:'pages/',include:['customMetadata'],limit:100,cursor});for(const obj of listing.objects){const name=obj.key.slice(6);if(builtinPages.some(p=>p.name===name))continue;records.push({name,title:obj.customMetadata?.title||name.replace('.html',''),published:obj.customMetadata?.published==='1',showInMenu:obj.customMetadata?.showInMenu==='1'})}cursor=listing.truncated?listing.cursor:undefined}while(cursor);return records}
 function stripMenu(html){html=html.replace(/<details data-cms-portal="1"[\s\S]*?<\/details>/g,'').replace(/<script src="\/portal-menu.js(?:\?[^"<>]*)?" defer><\/script>/g,'');html=html.replace(/<link rel="stylesheet" href="\/danilo.css(?:\?[^"<>]*)?">/g,'').replace(/<script src="\/danilo.js(?:\?[^"<>]*)?" defer><\/script>/g,'');return html.replace(/<a data-cms-page="[^"]*"[^>]*>[\s\S]*?<\/a>/g,'')}
 function withMenu(html,records){
- const portalNames=['assinatura-digital.html','sistemas-dcas.html'];const visible=records.filter(p=>p.published&&p.showInMenu);
+ const portalNames=['assinatura-digital.html','sistemas-dcas.html','registro-ponto.html'];const visible=records.filter(p=>p.published&&p.showInMenu);
  const link=p=>`<a data-cms-page="${esc(p.name)}" href="/${esc(p.name)}">${esc(p.title)}</a>`;
  const children=visible.filter(p=>portalNames.includes(p.name));
  const portal=children.length?`<details data-cms-portal="1" class="client-portal"><summary>Portal do cliente</summary><div class="portal-submenu">${children.map(link).join('')}</div></details>`:'';
