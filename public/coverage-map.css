@@ -32,3 +32,49 @@
 .city-dot{fill:#fff0e5}
 .map-cities text{fill:#fff0e5;stroke:var(--map-ink)}
 .map-cities g:hover .city-ring,.map-cities g:focus-visible .city-ring,.map-cities g.is-selected .city-ring{fill:#ffc498}
+
+/* White surfaces for segments and the national coverage map. */
+.kiln-section{background:#fff}
+.arc-carousel{background:#fff;color:var(--navy);border-top:1px solid #dbe2e4;border-bottom:1px solid #dbe2e4}
+.arc-toolbar>span{color:#526d77}
+.arc-toolbar button{background:#fff;color:var(--navy);border-color:#b8c9cd}
+.arc-toolbar button:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+.kiln-section>.coverage.dcas-coverage{margin:60px -6.82% 0;padding:38px 6.82% 22px;border-left:0;border-right:0;border-radius:0;background:#fff}
+.coverage.dcas-coverage{--map-ink:var(--navy);--map-accent:var(--orange);--map-muted:#526d77;color:var(--navy);background:#fff;border-top-color:#dbe2e4;border-bottom-color:#dbe2e4}
+.dcas-coverage .coverage-map-header p,.dcas-coverage .map-header-note{color:#526d77}
+.coverage-map-canvas{background:#fff;border-color:#d5e0e2;box-shadow:0 12px 32px #102e490b}
+.map-canvas-top>span{color:var(--navy)}
+.dcas-coverage .map-motion{background:#fff;color:var(--navy);border-color:#b8c9cd}
+#dcas-map-grid path{stroke:#dbe2e4}
+#dcas-map-dots circle{fill:var(--map-accent)}
+.map-state{fill:#eef3f2;stroke:#668695}
+.map-state.is-covered{fill:#ee974d26;stroke:var(--map-accent)}
+.map-state.is-covered:hover,.map-state.is-covered:focus-visible{fill:#ee974d75;stroke:#c86d2d}
+.map-state.is-selected{fill:#ee974d8a;stroke:var(--navy)}
+.map-connections{stroke:var(--map-accent)}
+.map-connections path.is-selected{stroke:#c86d2d}
+.city-halo{fill:#ee974d40}
+.city-ring{fill:var(--map-accent);stroke:#ffe0c9}
+.city-dot{fill:#fff}
+.map-cities text{fill:var(--navy);stroke:#fff}
+.map-cities g:hover .city-ring,.map-cities g:focus-visible .city-ring,.map-cities g.is-selected .city-ring{fill:#ffc498}
+.map-legend{background:#fffffff0;border:1px solid #dbe2e4}
+.map-legend>span{color:var(--navy)}
+.map-legend small{color:#526d77}
+.coverage-map-panel{background:#fff;border-color:#d5e0e2;box-shadow:0 12px 32px #102e4908}
+.map-tabs{background:#eef3f2;border-color:#d5e0e2}
+.dcas-coverage .map-tabs button{color:#46636d}
+.dcas-coverage .map-tabs button[aria-selected=true]{background:var(--map-accent);color:var(--map-ink)}
+.map-filters label{color:#335567}
+.map-filters input,.map-filters select{background:#fff;color:var(--navy);border-color:#c9d7d8}
+.map-filters input::placeholder{color:#6c807c}
+.dcas-coverage .map-filter-count{color:#526d77}
+.dcas-coverage .map-clear-filters{color:#bd6b31}
+.dcas-coverage .map-location-list button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.map-selection-type{color:#65797d}
+.dcas-coverage .map-selection-name,.map-base-list strong,.map-pending-list strong{color:var(--navy)}
+.dcas-coverage .map-selection-region,.dcas-coverage .map-selection-detail,.dcas-coverage .map-panel-note,.dcas-coverage .map-no-results,.map-base-list small,.map-pending-list span,.dcas-coverage .map-footnote p,.map-footnote>a{color:#526d77}
+.map-selection-line,.map-base-list li,.map-pending-details,.map-pending-list li{border-color:#d5e0e2;background-color:#d5e0e2}
+.dcas-coverage .map-selection-label,.map-pending-details>summary{color:#335567}
+.dcas-coverage .map-zoom button{background:#fff;color:var(--orange);border-color:#b8c9cd}
+.map-cities .map-cluster-count{fill:var(--navy)}
