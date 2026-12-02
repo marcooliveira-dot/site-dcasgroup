@@ -1,5 +1,5 @@
 const ADMIN_EMAIL='marco.oliveira@dcasgroup.com';
-const builtinPages=[{name:'index.html',title:'Home',published:true},{name:'trabalhe-conosco.html',title:'Trabalhe conosco',published:true},{name:'assinatura-digital.html',title:'Assinatura digital',published:true,showInMenu:true},{name:'sistemas-dcas.html',title:'Sistemas DCAS',published:true,showInMenu:true},{name:'registro-ponto.html',title:'Registro de ponto · aplicativo',published:true,showInMenu:true}];
+const builtinPages=[{name:'index.html',title:'Home',published:true},{name:'trabalhe-conosco.html',title:'Trabalhe conosco',published:true},{name:'assinatura-digital.html',title:'Assinatura digital',published:true,showInMenu:true},{name:'sistemas-dcas.html',title:'Sistemas DCAS',published:true,showInMenu:true},{name:'registro-ponto.html',title:'Registro de ponto · aplicativo',published:true,showInMenu:true},{name:'produtos-epi.html',title:'Produtos e EPI',published:true,showInMenu:true}];
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
 
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
