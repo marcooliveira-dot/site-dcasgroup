@@ -78,3 +78,11 @@
 .dcas-coverage .map-selection-label,.map-pending-details>summary{color:#335567}
 .dcas-coverage .map-zoom button{background:#fff;color:var(--orange);border-color:#b8c9cd}
 .map-cities .map-cluster-count{fill:var(--navy)}
+
+/* Static map: bases only, without controls or filters. */
+.dcas-coverage.map-static .coverage-map-layout{grid-template-columns:minmax(0,1fr)}
+.dcas-coverage.map-static .coverage-map-panel,.dcas-coverage.map-static .map-motion,.dcas-coverage.map-static .map-zoom{display:none!important}
+.dcas-coverage.map-static .coverage-map-canvas{min-height:clamp(420px,60vw,690px)}
+.dcas-coverage.map-static .map-state,.dcas-coverage.map-static .map-cities,.dcas-coverage.map-static .map-cities *{pointer-events:none;cursor:default}
+.dcas-coverage.map-static .city-halo,.dcas-coverage.map-static .map-connections path{animation:none!important}
+.dcas-coverage.map-static .map-legend{pointer-events:none}
