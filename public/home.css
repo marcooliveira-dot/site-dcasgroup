@@ -16,3 +16,5 @@
 /* Keep a clear separation between the DCAS wordmark and navigation. */
 @media(min-width:1201px){.new-header{column-gap:clamp(48px,5vw,80px)}.new-header nav{margin-left:auto;flex-shrink:0}.new-header .brand{margin-right:0}}
 @media(max-width:1200px){.new-header{column-gap:24px}.new-header #menu{margin-left:auto;flex-shrink:0}}
+/* Segments now begin the services section directly. */
+.kiln-section>.segments:first-child{padding-top:0}
