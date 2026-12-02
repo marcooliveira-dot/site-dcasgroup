@@ -12,3 +12,23 @@
 .dcas-coverage .map-zoom button{background:#14272eee;color:#f1a16a;border-color:#829895;border-radius:50%;width:42px;height:42px}.dcas-coverage .map-zoom button:last-child{border-radius:20px;font-size:12px}.city-halo{fill:#f1a16a45}.city-ring{fill:#ee974d;stroke:#ffe0c9}.city-dot{fill:#fff0e5;filter:none}.map-cities text{fill:#fff0e5;stroke:#14272e}.map-cities .map-cluster-count{fill:#14272e}.map-cities g:hover .city-ring,.map-cities g:focus-visible .city-ring,.map-cities g.is-selected .city-ring{fill:#ffc498}
 .map-pending-details{border-color:#ccd5d2;color:#526a6d}.map-pending-details>summary{color:#314f51;font-size:16px}.dcas-coverage .map-pending-details>p{color:#65797d;font-size:14px}.map-pending-list li{border-color:#ccd5d2}.map-pending-list strong{color:#14272e;font-size:14px}.map-pending-list span{color:#65797d;font-size:12px}.dcas-coverage .map-footnote p,.map-footnote>a{color:#65797d;font-size:12px}.dcas-coverage button:focus-visible,.dcas-coverage a:focus-visible,.dcas-coverage input:focus-visible,.dcas-coverage select:focus-visible{outline:3px solid #ec8b4a;outline-offset:3px}
 @media(max-width:760px){.coverage.dcas-coverage{padding:30px 0 0;border-radius:0}.coverage-map-panel{padding:20px}.coverage-map-canvas{border-radius:24px}.map-canvas-top>span{font-size:10px}.dcas-coverage .map-motion{font-size:12px}.map-legend>span{font-size:12px}.map-legend small{font-size:10px}.dcas-coverage .coverage-map-header p{font-size:14px}}
+
+/* Keep the coverage map aligned with the visual language of the public site. */
+.kiln-section > .section-heading{display:none}
+.kiln-section > .segments{padding-top:0}
+.coverage.dcas-coverage{--map-ink:var(--navy);--map-accent:var(--orange);--map-muted:#65797d;background:var(--cream);border-top-color:#ccd5d2}
+.coverage-map-canvas{background:radial-gradient(ellipse at 50% 45%,#204250 0%,var(--map-ink) 74%);border-color:#2c5560}
+#dcas-map-grid path{stroke:#6f9caf}
+#dcas-map-dots circle{fill:var(--map-accent)}
+.map-state{fill:#1b3c49;stroke:#78a0aa}
+.map-state.is-covered{fill:#ee974d26;stroke:var(--map-accent)}
+.map-state.is-covered:hover,.map-state.is-covered:focus-visible{fill:#ee974d80;stroke:#ffd1b3}
+.map-state.is-selected{fill:#ee974d95;stroke:#fff0e5}
+.map-connections{stroke:var(--map-accent)}
+.map-connections path.is-selected{stroke:#ffd4b4}
+.dcas-coverage .map-tabs button[aria-selected=true],.dcas-coverage .map-contact{background:var(--map-accent);color:var(--map-ink)}
+.city-halo{fill:#ee974d4d}
+.city-ring{fill:var(--map-accent);stroke:#ffe0c9}
+.city-dot{fill:#fff0e5}
+.map-cities text{fill:#fff0e5;stroke:var(--map-ink)}
+.map-cities g:hover .city-ring,.map-cities g:focus-visible .city-ring,.map-cities g.is-selected .city-ring{fill:#ffc498}
