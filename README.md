@@ -46,3 +46,6 @@ A sigla FA significa Frango Assado. Os nomes originais estão em `data/operation
 
 ## GitHub Pages
 O workflow `.github/workflows/pages.yml` publica automaticamente a branch `main`. Execute `python3 scripts/build-cms.py` e `node scripts/build-github-pages.mjs` para gerar `.pages-dist`. A versão estática inclui navegação, imagens, mapa e Danilô com respostas guiadas locais; o link de configurações abre o DCAS Studio na hospedagem com backend. O Pages usa os modelos versionados em `public/`; alterações feitas no Studio ficam em R2 e precisam ser exportadas para o repositório antes de aparecerem no Pages. Não há chave de IA ou API administrativa no export.
+
+### Visual WebGL2 da Danilô
+`public/danilo-neon.js` registra o componente nativo `<danilo-neon density="33000" speed="0.6" background="#081e28">Conteúdo sobreposto</danilo-neon>`. Não utiliza biblioteca 3D. Os mesmos valores são propriedades JavaScript (`density`, `speed`, `background`); os filhos entram pelo slot. O retrato abstrato é formado por pontos e linhas, com ruído no shader para cor, rotação lenta e transformação periódica em cubo. Respeita movimento reduzido, pausa fora da tela e libera recursos ao desmontar. Há fallback visual quando WebGL2 não está disponível. O visual não altera o modo de respostas: a versão Pages permanece na base guiada da DCAS.
