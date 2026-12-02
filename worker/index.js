@@ -20,7 +20,7 @@ function withMenu(html,records){
  const portal=children.length?`<details data-cms-portal="1" class="client-portal"><summary>Portal do cliente</summary><div class="portal-submenu">${children.map(link).join('')}</div></details>`:'';
  const links=portal+visible.filter(p=>!portalNames.includes(p.name)).map(link).join('');
  const content=upgradeSignature(upgradeCoverage(stripMenu(html)));const mapAssets=/data-dcas-map="[12]"/.test(content)?'<link rel="stylesheet" href="/coverage-map.css?v=dcas4"><script src="/coverage-map.js?v=bases3" defer></script>':'';
- return content.replace(/src="(\/?)assets\/logo\.jpg"/g,'src="$1assets/dcas-simbolo-transparente.png"').replace(/src="\/?app\.js(?:\?[^"<>]*)?"/g,'src="/app.js?v=heroauto2"').replace(/href="\/?home\.css(?:\?[^"<>]*)?"/g,'href="/home.css?v=brandspace3"').replace('</nav>',links+'</nav>').replace('</body>',mapAssets+'<link rel="stylesheet" href="/mop-menu.css?v=mop1"><script src="/mop-menu.js?v=mop1" defer></script><script src="/portal-menu.js?v=portal1" defer></script><link rel="stylesheet" href="/danilo.css?v=rocket7"><script src="/danilo.js?v=chat8" defer></script></body>');
+ return content.replace(/src="(\/?)assets\/logo\.jpg"/g,'src="$1assets/dcas-simbolo-transparente.png"').replace(/src="\/?app\.js(?:\?[^"<>]*)?"/g,'src="/app.js?v=heroauto2"').replace(/href="\/?home\.css(?:\?[^"<>]*)?"/g,'href="/home.css?v=brandspace3"').replace('</nav>',links+'</nav>').replace('</body>',mapAssets+'<link rel="stylesheet" href="/mop-menu.css?v=side2"><script src="/mop-menu.js?v=side2" defer></script><script src="/portal-menu.js?v=portal1" defer></script><link rel="stylesheet" href="/danilo.css?v=rocket7"><script src="/danilo.js?v=chat8" defer></script></body>');
 }
 
 const DANILO_KNOWLEDGE=[
