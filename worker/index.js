@@ -21,7 +21,7 @@ function withMenu(html,records){
  const portal=children.length?`<details data-cms-portal="1" class="client-portal"><summary>Portal do cliente</summary><div class="portal-submenu">${children.map(link).join('')}</div></details>`:'';
  const links=visible.filter(p=>!portalNames.includes(p.name)).map(link).join('');
  const content=upgradeSignature(upgradeCoverage(stripMenu(html)));const mapAssets=/data-dcas-map="[12]"/.test(content)?'<link rel="stylesheet" href="/coverage-map.css?v=dcas4"><script src="/coverage-map.js?v=bases3" defer></script>':'';
- const ordered=content.replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/i,n=>{const contact=/<a\b(?=[^>]*href="[^"]*#contato")[^>]*>/;return (contact.test(n)?n.replace(contact,match=>portal+match):n.replace('</nav>',portal+'</nav>')).replace('</nav>',links+'</nav>')});
+ const ordered=content.replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/i,n=>{const contact=/<a\b(?=[^>]*href="[^"]*#contato")[^>]*>/;return contact.test(n)?n.replace(contact,match=>portal+links+match):n.replace('</nav>',portal+links+'</nav>')});
  return ordered.replace(/src="(\/?)assets\/logo\.jpg"/g,'src="$1assets/dcas-simbolo-transparente.png"').replace(/src="\/?app\.js(?:\?[^"<>]*)?"/g,'src="/app.js?v=heroauto2"').replace(/href="\/?home\.css(?:\?[^"<>]*)?"/g,'href="/home.css?v=services4"').replace('</body>',mapAssets+'<link rel="stylesheet" href="/mop-menu.css?v=sweep5"><script src="/mop-menu.js?v=sweep5" defer></script><script src="/portal-menu.js?v=portal1" defer></script><link rel="stylesheet" href="/danilo.css?v=handoff11"><script src="/danilo.js?v=handoff12" defer></script></body>');
 }
 
