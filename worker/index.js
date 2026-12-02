@@ -18,9 +18,10 @@ function withMenu(html,records){
  const link=p=>`<a data-cms-page="${esc(p.name)}" href="/${esc(p.name)}">${esc(p.title)}</a>`;
  const children=visible.filter(p=>portalNames.includes(p.name));
  const portal=children.length?`<details data-cms-portal="1" class="client-portal"><summary>Portal do cliente</summary><div class="portal-submenu">${children.map(link).join('')}</div></details>`:'';
- const links=portal+visible.filter(p=>!portalNames.includes(p.name)).map(link).join('');
+ const links=visible.filter(p=>!portalNames.includes(p.name)).map(link).join('');
  const content=upgradeSignature(upgradeCoverage(stripMenu(html)));const mapAssets=/data-dcas-map="[12]"/.test(content)?'<link rel="stylesheet" href="/coverage-map.css?v=dcas4"><script src="/coverage-map.js?v=bases3" defer></script>':'';
- return content.replace(/src="(\/?)assets\/logo\.jpg"/g,'src="$1assets/dcas-simbolo-transparente.png"').replace(/src="\/?app\.js(?:\?[^"<>]*)?"/g,'src="/app.js?v=heroauto2"').replace(/href="\/?home\.css(?:\?[^"<>]*)?"/g,'href="/home.css?v=brandspace3"').replace('</nav>',links+'</nav>').replace('</body>',mapAssets+'<link rel="stylesheet" href="/mop-menu.css?v=sweep5"><script src="/mop-menu.js?v=sweep5" defer></script><script src="/portal-menu.js?v=portal1" defer></script><link rel="stylesheet" href="/danilo.css?v=rocket7"><script src="/danilo.js?v=chat8" defer></script></body>');
+ const ordered=content.replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/i,n=>{const contact=/<a\b(?=[^>]*href="[^"]*#contato")[^>]*>/;return (contact.test(n)?n.replace(contact,match=>portal+match):n.replace('</nav>',portal+'</nav>')).replace('</nav>',links+'</nav>')});
+ return ordered.replace(/src="(\/?)assets\/logo\.jpg"/g,'src="$1assets/dcas-simbolo-transparente.png"').replace(/src="\/?app\.js(?:\?[^"<>]*)?"/g,'src="/app.js?v=heroauto2"').replace(/href="\/?home\.css(?:\?[^"<>]*)?"/g,'href="/home.css?v=brandspace3"').replace('</body>',mapAssets+'<link rel="stylesheet" href="/mop-menu.css?v=sweep5"><script src="/mop-menu.js?v=sweep5" defer></script><script src="/portal-menu.js?v=portal1" defer></script><link rel="stylesheet" href="/danilo.css?v=rocket7"><script src="/danilo.js?v=chat8" defer></script></body>');
 }
 
 const DANILO_KNOWLEDGE=[
