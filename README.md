@@ -75,3 +75,7 @@ O mapa de presença usa azul escuro, laranja e superfícies claras da identidade
 
 ## Interação no mapa
 Os estados e os marcadores são acionáveis por clique, toque, Enter ou espaço. A seleção abre as cidades e unidades do estado; escolher uma cidade filtra as bases e aproxima a região. Agrupamentos de municípios ampliam o mapa. Há controles +/−, retorno ao Brasil e arraste quando ampliado. A lista de estados/cidades oferece uma alternativa aos alvos do SVG e as unidades sem município confirmado permanecem disponíveis em Localidades a confirmar. O desenho geográfico e os dados fornecidos não foram alterados.
+
+### Seção compartilhada Plano em ação
+
+As alterações de Vitor em `public/index.html`, `public/home.css` e `public/app.js` são publicadas no GitHub Pages. No Sites, uma Home salva no Studio pode substituir o HTML do repositório. O build extrai a seção `plano-em-acao` do HTML de origem e o Worker a inclui antes de `sobre` em Homes antigas que ainda não a têm, preservando os demais textos e imagens. Se a seção já existir ou tiver sido personalizada no Studio, ela é mantida sem duplicação. O HTML original salvo no R2 não é sobrescrito. O script da Home recebe versão de cache `actionplan3`.
