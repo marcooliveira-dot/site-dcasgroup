@@ -34,7 +34,7 @@ jobs:
         uses: actions/github-script@v8
         with:
           script: |
-            const name = `github-pages-${context.runAttempt}`;
+            const name = `github-pages-${process.env.GITHUB_RUN_ATTEMPT}`;
             for (let attempt = 0; attempt < 18; attempt++) {
               const { data } = await github.rest.actions.listWorkflowRunArtifacts({
                 ...context.repo, run_id: context.runId, name
