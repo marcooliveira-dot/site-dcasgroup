@@ -59,3 +59,6 @@ As páginas públicas oferecem Português, English e Español pelas bandeiras �
 
 ## Aviso de privacidade
 O aviso “Privacidade · LGPD” aparece no primeiro acesso, sem escolha anterior válida, e aponta à política publicada pela DCAS. Permite recusar ou autorizar a preferência de idioma; traduzir o site não depende dessa autorização. A decisão (`dcas-privacy-choice`, versão e data) fica no navegador por até 180 dias. `dcas-language` só é lido/salvo quando preferências são permitidas e é removido na recusa. O botão Privacidade permite rever a escolha. O aviso descreve o armazenamento implementado e não representa certificação de conformidade jurídica nem controle sobre sistemas externos.
+
+## Mapa DCAS
+O mapa estático de presença usa azul escuro, laranja e superfícies claras da identidade do site. Mostra 57 municípios como referências geográficas, os 7 estados informados, o total de 90 bases e o resumo por estado. O quadro informa 81 bases localizadas e 9 com município a confirmar. O carregamento não depende de controles/filtros e foi corrigida a referência a `zoomTools` inexistente que interrompia o desenho. Os dados originais e a malha do IBGE foram preservados.
