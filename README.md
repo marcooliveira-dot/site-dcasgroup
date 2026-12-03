@@ -20,7 +20,17 @@ O deploy deve executar o Worker gerado, com o bucket `BUCKET` e os cabeçalhos d
 Os HTMLs salvos pelo painel substituem os modelos de `public/` em tempo de execução e não alteram o GitHub. Mudanças de conteúdo feitas pelo painel continuam em R2 após novos deploys. Para exportar o conteúdo atual, use “Baixar HTML atual” em cada página. Currículos e orçamento continuam usando preparação de e-mail.
 
 ## Danilô
-O widget é incluído automaticamente nas páginas públicas pelo Worker. Sem `OPENAI_API_KEY`, responde com busca por termos em uma base editorial de informações da DCAS (modo guia), com retorno para o comercial quando não há informação. A rota tem integração opcional com a Responses API, habilitada somente quando a chave estiver configurada como segredo do servidor; `OPENAI_MODEL` pode selecionar o modelo. A conversa não é persistida. A base está em `worker/index.js`; `worker/danilo.js` é a cópia de referência da implementação inicial. Mantenha a base do Worker atualizada quando serviços e informações mudarem.
+O widget é incluído automaticamente nas páginas públicas pelo Worker. Sem `OPENAI_API_KEY`, responde com busca por termos em uma base editorial de informações da DCAS (modo guia), com retorno para o comercial quando não há informação. A rota tem integração opcional com a Responses API, habilitada somente quando a chave estiver configurada como segredo do servidor; `OPENAI_MODEL` pode selecionar o modelo. A conversa não é persistida. A base está em `worker/index.js` e `worker/knowledge-documents.json`; `worker/danilo.js` é a cópia de referência da implementação inicial. Mantenha a base do Worker atualizada quando serviços e informações mudarem.
+
+### Documentos incorporados em 03/12/2026
+
+A importação editorial em `worker/knowledge-documents.json` adiciona 32 respostas extraídas de BASE DE CONHECIMENTO, ESTRUTURA DE SETORES e Organograma completo. Cada resposta mantém sua referência de documento/página, exibida no editor. Os PDFs originais e os arquivos de OCR não são publicados.
+
+O proprietário confirmou que gerência administrativa, liderança de DP, desligamento e ponto devem permanecer com responsáveis pendentes em razão de divergências. Outras vinculações não confirmadas no documento de setores também não são apresentadas como fatos. TI: André (líder), Marco e Vitor. Exemplos de vagas, cadastros e cálculos dos PDFs são propostas futuras, não dados reais ou integrações ativas.
+
+Configurações existentes recebem apenas respostas documentais ausentes quando sua versão é anterior a `20261203`, preservando respostas personalizadas, saudação e modo. Ao salvar no Studio, a versão é persistida; exclusões e pausas posteriores são respeitadas. O limite continua sendo 100 respostas. A exportação para GitHub Pages inclui a base editorial padrão; alterações posteriores no Studio permanecem no servidor.
+
+Validação: `python3 scripts/build-cms.py`, `node scripts/check-cms.mjs`, `node scripts/check-danilo-documents.mjs` e `node scripts/build-github-pages.mjs`.
 
 ### Configurações da Danilô no Studio
 

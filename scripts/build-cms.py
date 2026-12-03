@@ -2,7 +2,7 @@ from pathlib import Path
 import json,base64,mimetypes
 root=Path(__file__).resolve().parent.parent
 assets={str(f.relative_to(root/'public')):{'data':base64.b64encode(f.read_bytes()).decode(),'type':mimetypes.guess_type(f.name)[0] or 'application/octet-stream'} for f in (root/'public').rglob('*') if f.is_file()}
-code='const COVERAGE_MAP='+json.dumps((root/'worker/coverage.html').read_text(),ensure_ascii=False)+';\nconst ASSETS='+json.dumps(assets,separators=(',',':'))+';\nfunction assetBytes(key){return Uint8Array.from(atob(ASSETS[key].data),c=>c.charCodeAt(0))}\n'+(root/'worker/index.js').read_text()
+code='const DOCUMENT_KNOWLEDGE='+json.dumps(json.loads((root/'worker/knowledge-documents.json').read_text()),ensure_ascii=False,separators=(',',':'))+';\nconst COVERAGE_MAP='+json.dumps((root/'worker/coverage.html').read_text(),ensure_ascii=False)+';\nconst ASSETS='+json.dumps(assets,separators=(',',':'))+';\nfunction assetBytes(key){return Uint8Array.from(atob(ASSETS[key].data),c=>c.charCodeAt(0))}\n'+(root/'worker/index.js').read_text()
 (root/'dist/server').mkdir(parents=True,exist_ok=True)
 (root/'dist/server/index.js').write_text(code)
 print('Worker e arquivos do painel gerados.')

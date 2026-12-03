@@ -1,0 +1,512 @@
+{
+  "version": 20261203,
+  "reviewedAt": "2026-12-03",
+  "notes": "Conteúdo editorial extraído dos três PDFs enviados pelo proprietário. Exemplos de vagas e módulos futuros não são dados operacionais. Por confirmação do proprietário, gerência administrativa, liderança de DP, responsáveis por desligamento e ponto permanecem pendentes em razão de divergências entre documentos.",
+  "answers": [
+    {
+      "id": "doc-institucional",
+      "title": "Números institucionais",
+      "keys": [
+        "numeros institucionais",
+        "quantos clientes",
+        "quantos colaboradores",
+        "backoffice",
+        "capacidade de admissao",
+        "contratacoes anuais",
+        "quantos municipios"
+      ],
+      "answer": "O material institucional da DCAS informa mais de 108 municípios atendidos, mais de 218 clientes, aproximadamente 2.800 colaboradores ativos, mais de 50 profissionais de backoffice e capacidade de admissão superior a 200 profissionais por mês. São números da apresentação, sem consulta em tempo real. O mapa do site representa a relação de bases cadastrada, não o total histórico da empresa.",
+      "source": "BASE DE CONHECIMENTO, páginas 3–4; ESTRUTURA DE SETORES, página 1."
+    },
+    {
+      "id": "doc-modelo",
+      "title": "Modelo de terceirização",
+      "keys": [
+        "modelo de terceirizacao",
+        "gestao preventiva",
+        "como funciona a terceirizacao",
+        "vantagens",
+        "gestao de pessoas"
+      ],
+      "answer": "A DCAS trabalha com soluções personalizadas de facilities e terceirização. Sua proposta inclui gestão preventiva, recrutamento, treinamento, supervisão, apoio operacional e gestão das equipes, conforme o escopo contratado. O objetivo é reduzir a sobrecarga operacional do cliente e estruturar a entrega dos serviços.",
+      "source": "BASE DE CONHECIMENTO, páginas 2, 4–5."
+    },
+    {
+      "id": "doc-processo",
+      "title": "Processo de trabalho",
+      "keys": [
+        "processo de trabalho",
+        "processo operacional",
+        "etapas",
+        "integracao",
+        "mobilizacao"
+      ],
+      "answer": "O fluxo institucional apresentado pela DCAS é: definição do escopo, recrutamento, admissão, integração e apoio operacional. As condições de cada operação são definidas conforme a necessidade do cliente.",
+      "source": "BASE DE CONHECIMENTO, página 6; ESTRUTURA DE SETORES, página 14."
+    },
+    {
+      "id": "doc-treinamento",
+      "title": "Treinamento e supervisão",
+      "keys": [
+        "treinamento",
+        "treinamentos",
+        "supervisao",
+        "treinamento comportamental",
+        "treinamento tecnico",
+        "capacitacao"
+      ],
+      "answer": "Os profissionais recebem treinamento voltado às funções que vão exercer. O material da DCAS também descreve treinamento técnico e comportamental contínuo e acompanhamento das operações por supervisores de Facilities, conforme os padrões acordados para cada contrato.",
+      "source": "BASE DE CONHECIMENTO, página 5."
+    },
+    {
+      "id": "doc-suporte",
+      "title": "Portaria, recepção e serviços de suporte",
+      "keys": [
+        "portaria",
+        "controle de acesso",
+        "recepcao",
+        "recepcionista",
+        "recepcionista bilingue",
+        "copeiragem",
+        "zeladoria",
+        "atendimento presencial"
+      ],
+      "answer": "O material institucional apresenta portaria e controle de acesso, recepção e atendimento, recepcionistas bilíngues, copeiragem e zeladoria entre os serviços de suporte da DCAS. O comercial confirma disponibilidade, equipe e escopo para cada operação.",
+      "source": "BASE DE CONHECIMENTO, páginas 2, 7–8."
+    },
+    {
+      "id": "doc-manutencao",
+      "title": "Manutenção predial",
+      "keys": [
+        "manutencao",
+        "manutencao predial",
+        "reparos",
+        "conservacao predial"
+      ],
+      "answer": "A manutenção predial consta entre os serviços apresentados nos documentos da DCAS. Para saber quais atividades estão incluídas na sua unidade, consulte o escopo do contrato ou o responsável operacional; para uma nova contratação, fale com o comercial.",
+      "source": "BASE DE CONHECIMENTO, página 2; ESTRUTURA DE SETORES, página 12."
+    },
+    {
+      "id": "doc-seguranca",
+      "title": "Segurança e requisitos da operação",
+      "keys": [
+        "epi",
+        "epis",
+        "nr",
+        "normas regulamentadoras",
+        "tecnico de seguranca",
+        "seguranca do trabalho",
+        "convencao coletiva"
+      ],
+      "answer": "Os documentos mencionam EPIs, Normas Regulamentadoras, técnicos de segurança e carregadores com NR. Os requisitos variam conforme a função e a operação. Não há nesta base uma relação completa de EPIs, treinamentos ou regras de cada contrato; confirme com Segurança do Trabalho ou com o responsável operacional.",
+      "source": "BASE DE CONHECIMENTO, páginas 6–7."
+    },
+    {
+      "id": "doc-tecnologia",
+      "title": "Tecnologia e checklists",
+      "keys": [
+        "checklist",
+        "checklists",
+        "qr code",
+        "inspecao",
+        "validacao do ambiente",
+        "materiais e produtos"
+      ],
+      "answer": "O material descreve processos com leitura de QR Code, validação do ambiente, definição do tipo de serviço e checklists de atividades, inspeção, materiais e produtos. A aplicação de cada processo depende da operação. A Danilô não consulta nem altera esses registros nesta versão.",
+      "source": "ESTRUTURA DE SETORES, página 15."
+    },
+    {
+      "id": "doc-frota",
+      "title": "Gestão de frota",
+      "keys": [
+        "frota",
+        "veiculos",
+        "gestao de frota"
+      ],
+      "answer": "A DCAS informa possuir frota 100% identificada no material institucional. A área de Gestão de Frota consta na estrutura da empresa. O responsável nominal permanece pendente de confirmação devido a divergências entre os documentos; solicite o contato atualizado ao atendimento.",
+      "source": "ESTRUTURA DE SETORES, páginas 6, 15; Organograma completo, página 1. Vinculação nominal divergente."
+    },
+    {
+      "id": "doc-direcao",
+      "title": "Direção da DCAS",
+      "keys": [
+        "ceo",
+        "daniela lozano",
+        "direcao",
+        "presidencia",
+        "presidente",
+        "quem dirige"
+      ],
+      "answer": "Daniela Lozano é identificada como CEO da DCAS Group nos documentos fornecidos. Não há telefone direto da direção cadastrado nesta base. Para encaminhar um assunto à direção ou à secretaria, utilize os canais institucionais.",
+      "source": "ESTRUTURA DE SETORES, página 1; Organograma completo, página 1."
+    },
+    {
+      "id": "doc-setores",
+      "title": "Setores da empresa",
+      "keys": [
+        "setores",
+        "departamentos",
+        "organograma",
+        "estrutura administrativa",
+        "estrutura da empresa",
+        "backoffice setores"
+      ],
+      "answer": "A estrutura apresentada inclui Direção, Secretaria da CEO, Gerência Administrativa, FP&A, Jurídico, Qualidade, Compras, Expedição, Benefícios, Contratos, Folha e TRCT, Financeiro, Departamento Pessoal, Ponto, Recrutamento e Seleção, TI, Operações e Gestão de Frota. Alguns responsáveis ainda aguardam confirmação. Diga o assunto da sua dúvida para eu indicar a área.",
+      "source": "ESTRUTURA DE SETORES, páginas 1–2; Organograma completo, página 1."
+    },
+    {
+      "id": "doc-ti",
+      "title": "Equipe de TI",
+      "keys": [
+        "ti",
+        "tecnologia da informacao",
+        "suporte de ti",
+        "suporte tecnico",
+        "andre",
+        "marco",
+        "vitor",
+        "informatica",
+        "problema de acesso",
+        "senha"
+      ],
+      "answer": "A estrutura confirmada da TI é André como líder, com Marco e Vitor na equipe. Esses profissionais pertencem à TI. Para suporte de acesso ou sistemas, solicite o encaminhamento à TI pelo atendimento ou ao responsável da sua unidade. Os telefones diretos da equipe não foram cadastrados. Não envie senhas no chat.",
+      "source": "ESTRUTURA DE SETORES, páginas 2–3, 12, 16; Organograma completo, página 1."
+    },
+    {
+      "id": "doc-operacoes",
+      "title": "Gestão de Operações",
+      "keys": [
+        "operacoes",
+        "operacao",
+        "head de operacoes",
+        "gerente de operacoes",
+        "joao",
+        "mauricio",
+        "gestao operacional",
+        "supervisor",
+        "supervisores"
+      ],
+      "answer": "A estrutura fornecida identifica João como Head de Operações e Maurício como Gerente de Operações. Para confirmar o supervisor, o escopo ou o contato responsável por uma unidade específica, consulte o atendimento. As vinculações por unidade precisam de cadastro operacional atualizado.",
+      "source": "ESTRUTURA DE SETORES, páginas 3, 16–18; Organograma completo, página 1."
+    },
+    {
+      "id": "doc-administrativo",
+      "title": "Gerência Administrativa",
+      "keys": [
+        "administrativo",
+        "administrativa",
+        "gerente adm",
+        "gerencia administrativa",
+        "thayna",
+        "maiara"
+      ],
+      "answer": "A Gerência Administrativa integra a estrutura da DCAS. O nome do responsável está pendente de confirmação, pois há divergência entre os documentos recebidos. O atendimento pode encaminhar sua dúvida à área correta.",
+      "source": "ESTRUTURA DE SETORES, páginas 3, 9; Organograma completo, página 1. Proprietário confirmou manter o responsável pendente em 03/12/2026."
+    },
+    {
+      "id": "doc-dp",
+      "title": "Departamento Pessoal",
+      "keys": [
+        "dp",
+        "departamento pessoal",
+        "rh",
+        "recursos humanos",
+        "lider de dp",
+        "lidi"
+      ],
+      "answer": "O Departamento Pessoal atende assuntos relacionados a admissão, desligamento, documentação, folha, TRCT, ponto e benefícios, conforme a estrutura fornecida. A liderança nominal de DP permanece pendente de confirmação por divergência entre documentos. Diga qual é o assunto ou peça ao atendimento o encaminhamento para a equipe responsável.",
+      "source": "ESTRUTURA DE SETORES, páginas 3–4; Organograma completo, página 1. Liderança pendente por confirmação do proprietário."
+    },
+    {
+      "id": "doc-admissao",
+      "title": "Admissão",
+      "keys": [
+        "admissao",
+        "admissional",
+        "admitido",
+        "camila",
+        "pollyana",
+        "documentos para admissao"
+      ],
+      "answer": "A admissão é uma das etapas do processo da DCAS e possui equipe no Departamento Pessoal. Camila aparece vinculada à admissão nos documentos. A lista de documentos exigidos e os prazos da sua contratação não estão cadastrados aqui; confirme com a equipe responsável antes de enviar documentos pessoais.",
+      "source": "ESTRUTURA DE SETORES, páginas 4, 9; Organograma completo, página 1."
+    },
+    {
+      "id": "doc-desligamento",
+      "title": "Desligamento e TRCT",
+      "keys": [
+        "desligamento",
+        "demissao",
+        "demitido",
+        "rescisao",
+        "trct",
+        "thais",
+        "maria luiza",
+        "aviso previo"
+      ],
+      "answer": "Assuntos de desligamento e TRCT devem ser encaminhados ao Departamento Pessoal. Os responsáveis nominais pelo desligamento estão pendentes de confirmação por divergência entre documentos. Não tenho acesso à sua rescisão, a prazos individuais ou a valores; peça atendimento para consultar o seu caso.",
+      "source": "BASE DE CONHECIMENTO, páginas 13–16; ESTRUTURA DE SETORES, páginas 3, 9; Organograma completo, página 1. Responsáveis pendentes por confirmação do proprietário."
+    },
+    {
+      "id": "doc-ponto-equipe",
+      "title": "Dúvidas sobre ponto e jornada",
+      "keys": [
+        "ponto",
+        "jornada",
+        "bater ponto",
+        "corrigir ponto",
+        "esqueci o ponto",
+        "espelho de ponto",
+        "giovanna",
+        "laryssa",
+        "responsavel pelo ponto",
+        "equipe de ponto",
+        "setor de ponto"
+      ],
+      "answer": "Para registrar o ponto, acesse registro.dcasgroup.com.br pelo Portal do colaborador. Dúvidas sobre registros e correções devem ser encaminhadas à área de Ponto ou ao responsável pela unidade. Os responsáveis nominais da área permanecem pendentes de confirmação por divergência entre documentos. A Danilô não consulta nem altera a jornada individual.",
+      "link": "/portal-colaborador.html#ponto",
+      "source": "ESTRUTURA DE SETORES, páginas 4, 9; Organograma completo, página 1; acesso já cadastrado no site. Responsáveis pendentes por confirmação do proprietário."
+    },
+    {
+      "id": "doc-beneficios",
+      "title": "Benefícios, VT, VA e VR",
+      "keys": [
+        "beneficio",
+        "beneficios",
+        "vale transporte",
+        "vale alimentacao",
+        "vale refeicao",
+        "vt",
+        "va",
+        "vr",
+        "ellen",
+        "laissa"
+      ],
+      "answer": "Dúvidas sobre vale-transporte, vale-alimentação, vale-refeição e outros benefícios devem ser encaminhadas à Gestão de Benefícios/Departamento Pessoal. Não há contato direto confirmado para esse setor nem valores individuais cadastrados. Informe ao atendente apenas o assunto e a unidade; dados pessoais devem ser tratados no canal autorizado da empresa.",
+      "source": "BASE DE CONHECIMENTO, páginas 9, 14–16, 24; ESTRUTURA DE SETORES, página 5. Responsáveis de Benefícios aguardam confirmação no documento de setores."
+    },
+    {
+      "id": "doc-folha",
+      "title": "Folha de pagamento e holerite",
+      "keys": [
+        "folha",
+        "folha de pagamento",
+        "holerite",
+        "contracheque",
+        "salario",
+        "salarios",
+        "pagamento",
+        "pagamentos",
+        "desconto",
+        "descontos",
+        "ferias",
+        "atestado"
+      ],
+      "answer": "Dúvidas sobre folha, holerite, salário, descontos, férias ou atestado devem ser encaminhadas ao Departamento Pessoal. Esta base não contém valores, datas de pagamento ou procedimentos individuais confirmados. A Danilô pode orientar o encaminhamento, mas não consulta dados de folha nem calcula verbas trabalhistas.",
+      "source": "BASE DE CONHECIMENTO, páginas 13–16, 20–21; ESTRUTURA DE SETORES, páginas 2–4."
+    },
+    {
+      "id": "doc-financeiro",
+      "title": "Financeiro",
+      "keys": [
+        "financeiro",
+        "financeira",
+        "contas a pagar",
+        "contas a receber",
+        "gislene"
+      ],
+      "answer": "O Financeiro integra a estrutura administrativa da DCAS. Ana e Gislene aparecem associadas à área no documento de setores; seus cargos e a hierarquia detalhada ainda precisam de confirmação. André, Marco e Vitor são da TI. Não há telefone direto do Financeiro cadastrado nesta base.",
+      "source": "ESTRUTURA DE SETORES, páginas 4–5, 9; Organograma completo, página 1."
+    },
+    {
+      "id": "doc-recrutamento",
+      "title": "Recrutamento e Seleção",
+      "keys": [
+        "recrutamento",
+        "selecao",
+        "recrutadora",
+        "recrutadoras",
+        "recrutador",
+        "tatiane",
+        "processo seletivo",
+        "candidatar"
+      ],
+      "answer": "Recrutamento e Seleção é a área responsável pela seleção e mobilização de profissionais. O processo considera currículo, competências comportamentais, histórico profissional e o perfil da função. Tatiane aparece como líder de Recrutamento e Seleção no organograma. O contato da recrutadora de cada unidade precisa ser confirmado pelo atendimento; não há uma lista de vagas atualizada integrada à Danilô.",
+      "link": "/trabalhe-conosco.html",
+      "source": "BASE DE CONHECIMENTO, páginas 6–7; ESTRUTURA DE SETORES, páginas 4, 8, 18; Organograma completo, página 1."
+    },
+    {
+      "id": "doc-juridico",
+      "title": "Jurídico",
+      "keys": [
+        "juridico",
+        "juridica",
+        "assunto juridico",
+        "advogado",
+        "advogada",
+        "vanessa",
+        "francoise"
+      ],
+      "answer": "O Jurídico integra a estrutura administrativa da DCAS. O documento de setores deixa o responsável nominal pendente de confirmação. Não há contato direto cadastrado; solicite ao atendimento o encaminhamento da sua questão. A Danilô não emite pareceres nem substitui a orientação do setor.",
+      "source": "ESTRUTURA DE SETORES, página 5; Organograma completo, página 1."
+    },
+    {
+      "id": "doc-qualidade",
+      "title": "Qualidade",
+      "keys": [
+        "qualidade",
+        "padroes de qualidade",
+        "controle de qualidade",
+        "reclamacao"
+      ],
+      "answer": "A área de Qualidade aparece na estrutura da DCAS e o material descreve acompanhamento dos padrões acordados nas operações. O responsável nominal e o contato direto da área não estão confirmados no documento de setores. Para relatar uma ocorrência, solicite o encaminhamento ao atendimento e informe a unidade e o assunto.",
+      "source": "BASE DE CONHECIMENTO, página 5; ESTRUTURA DE SETORES, página 5; Organograma completo, página 1."
+    },
+    {
+      "id": "doc-compras",
+      "title": "Compras, Expedição e FP&A",
+      "keys": [
+        "compras",
+        "expedicao",
+        "fp a",
+        "fpa",
+        "fp&a",
+        "patricia",
+        "lilian",
+        "cintia",
+        "leonardo"
+      ],
+      "answer": "Compras, Expedição e FP&A constam na estrutura da DCAS. Patrícia aparece vinculada à estrutura de Compras/Expedição no documento de setores e como gerente de FP&A no organograma. A vinculação detalhada e os contatos precisam de confirmação; peça ao atendimento o encaminhamento de compras, materiais ou expedição.",
+      "source": "ESTRUTURA DE SETORES, página 6; Organograma completo, página 1."
+    },
+    {
+      "id": "doc-contabilidade",
+      "title": "Contabilidade",
+      "keys": [
+        "contabilidade",
+        "contabil",
+        "contador",
+        "contadora",
+        "nota fiscal",
+        "fiscal"
+      ],
+      "answer": "Contabilidade é uma das áreas administrativas citadas no material institucional. Não há responsável nominal nem contato direto confirmado nos documentos recebidos. Solicite ao atendimento o encaminhamento para o setor.",
+      "source": "BASE DE CONHECIMENTO, páginas 8–9; ESTRUTURA DE SETORES, página 2."
+    },
+    {
+      "id": "doc-secretaria",
+      "title": "Secretaria da CEO",
+      "keys": [
+        "secretaria",
+        "secretaria da ceo",
+        "bianca",
+        "agenda da direcao"
+      ],
+      "answer": "A Secretaria da CEO consta na estrutura organizacional. O documento de setores não confirma o responsável nominal. Para encaminhar assuntos ou solicitar contato com a direção, utilize os canais institucionais; não há agenda nem contato direto disponíveis neste chat.",
+      "source": "ESTRUTURA DE SETORES, página 6; Organograma completo, página 1."
+    },
+    {
+      "id": "doc-vagas",
+      "title": "Consulta de vagas atuais",
+      "keys": [
+        "vagas abertas",
+        "vagas disponiveis",
+        "quantas vagas",
+        "vaga aberta",
+        "vagas hoje",
+        "cargos disponiveis",
+        "salario da vaga",
+        "vaga em caieiras"
+      ],
+      "answer": "Ainda não há uma base de vagas atualizada integrada à Danilô. As quantidades, salários e escalas citados como exemplos nos documentos não são vagas abertas confirmadas. Consulte Recrutamento e Seleção ou apresente seu perfil em Trabalhe conosco para obter informações atuais.",
+      "link": "/trabalhe-conosco.html",
+      "source": "BASE DE CONHECIMENTO, páginas 10–12, 24; ESTRUTURA DE SETORES, páginas 10–11."
+    },
+    {
+      "id": "doc-escopos",
+      "title": "Escopo e responsável por unidade",
+      "keys": [
+        "escopo",
+        "escopos",
+        "responsavel pela unidade",
+        "responsavel da unidade",
+        "supervisor da unidade",
+        "recrutadora da unidade",
+        "responsavel pelo frango assado",
+        "quem cuida do frango assado",
+        "quantos colaboradores na unidade"
+      ],
+      "answer": "O escopo de cada unidade deve informar cargos, equipe prevista, escala, horários, atividades, requisitos e responsáveis. Os documentos fornecem o modelo desse cadastro, mas não uma relação atualizada e confirmada de escopos, vagas e responsáveis por unidade. Para a sua operação, solicite confirmação ao atendimento; não vou atribuir um supervisor ou uma recrutadora sem esse cadastro.",
+      "source": "BASE DE CONHECIMENTO, páginas 17–19; ESTRUTURA DE SETORES, páginas 9–11, 18."
+    },
+    {
+      "id": "doc-clientes",
+      "title": "Operações citadas nos documentos",
+      "keys": [
+        "clientes",
+        "frango assado",
+        "camil",
+        "prysmian",
+        "supergasbras",
+        "batata inglesa",
+        "viena",
+        "krispy kreme",
+        "aerovip",
+        "asap",
+        "kfc",
+        "imc",
+        "infracommerce",
+        "emb raer",
+        "embraer",
+        "atech",
+        "oticas carol",
+        "spot",
+        "sni"
+      ],
+      "answer": "Os documentos citam operações como Frango Assado (FA), Camil, Supergasbrás, Prysmian, IMC, Batata Inglesa, Vienas, Krispy Kreme, KFC, Óticas Carol, Infracommerce, Embraer/ATECH, Marinha Brasileira, ASAP, Aerovip e SPOT Jardinagem. A presença nessa relação não confirma vagas, escopo ou status atual de um contrato. Consulte o atendimento para informações atuais de uma unidade específica.",
+      "source": "ESTRUTURA DE SETORES, páginas 7–8; Organograma completo, página 1; FA confirmado como Frango Assado pelo proprietário."
+    },
+    {
+      "id": "doc-calculos",
+      "title": "Cálculos e dados individuais",
+      "keys": [
+        "calcular",
+        "calcule",
+        "calculo",
+        "calculos",
+        "simulacao",
+        "simular",
+        "rescisao calculo",
+        "quanto devo pagar",
+        "meus dados",
+        "dados pessoais",
+        "cpf",
+        "matricula",
+        "simulacao de rescisao",
+        "calcular rescisao",
+        "calcular vt",
+        "calcular va",
+        "calcular vale transporte",
+        "calcular vale alimentacao",
+        "calcule minha rescisao"
+      ],
+      "answer": "Os PDFs propõem módulos futuros de cálculos de rescisão/TRCT, vale-transporte e vale-alimentação e consultas de colaboradores. Esses módulos não estão ativos na Danilô. Não há integração com folha ou cadastro individual nem parâmetros aprovados para calcular valores. Para seu caso, solicite atendimento ao DP ou à Gestão de Benefícios. Não envie CPF, documentos, senhas ou dados financeiros neste chat.",
+      "source": "BASE DE CONHECIMENTO, páginas 13–21, 25–26; ESTRUTURA DE SETORES, páginas 15–18."
+    },
+    {
+      "id": "doc-contatos-setores",
+      "title": "Contatos dos setores",
+      "keys": [
+        "telefone do setor",
+        "whatsapp do setor",
+        "contato do responsavel",
+        "telefone do responsavel",
+        "contato da equipe",
+        "ramal",
+        "horario de atendimento"
+      ],
+      "answer": "Os documentos não trazem telefones diretos, ramais, e-mails ou horários confirmados dos setores. O contato institucional cadastrado é (11) 5200-1878 e comercial@dcasgroup.com. Para o setor ou a unidade desejada, peça encaminhamento ao atendimento. Os dois WhatsApps de atendimento disponíveis no chat foram cadastrados pela administração.",
+      "source": "BASE DE CONHECIMENTO, páginas 9–10, 22; ESTRUTURA DE SETORES, páginas 11–12, 16; contatos de atendimento já cadastrados pelo proprietário."
+    }
+  ]
+}
