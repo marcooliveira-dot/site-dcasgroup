@@ -13,3 +13,9 @@
 
 /* Sweep the horizontal options toward the cart at the right end. */
 .new-header.mop-menu-closing #nav[data-mop-nav]{clip-path:inset(0 0 0 100% round 36px);transition:clip-path .85s linear}.mop-menu-wipe{clip-path:inset(-110px -50px -40px);overflow:visible}.mop-menu-wipe>svg{top:calc(50% - 120px);bottom:auto;left:-60px;width:70px;height:140px;transform:rotate(-12deg);transform-origin:50% 90%}.mop-menu-closing .mop-menu-wipe>svg{animation:dcas-broom-to-cart .9s linear both}@keyframes dcas-broom-to-cart{0%{left:-60px;transform:rotate(-15deg);opacity:0}8%{opacity:1}25%{transform:rotate(10deg)}50%{transform:rotate(-12deg)}75%{transform:rotate(8deg);opacity:1}100%{left:calc(100% - 35px);transform:rotate(-8deg);opacity:0}}
+/* Text-only navigation over the page image. */
+.new-header #nav[data-mop-nav],.new-header #nav[data-mop-nav].open{background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.new-header #nav[data-mop-nav]>a,.new-header #nav[data-mop-nav]>.button,.new-header #nav[data-mop-nav]>a:hover,.new-header #nav[data-mop-nav]>.button:hover{background:transparent;border:0;box-shadow:none;border-radius:0;color:#fff;text-shadow:0 1px 8px #04111699}
+.new-header #nav[data-mop-nav]>.button{padding:11px 12px}
+.new-header #nav[data-mop-nav]>a:hover,.new-header #nav[data-mop-nav]>a:focus-visible{color:#f1a16a}
+.new-header #nav[data-mop-nav]{scrollbar-width:none;gap:0}.new-header #nav[data-mop-nav]::-webkit-scrollbar{display:none}.new-header #nav[data-mop-nav]>a,.new-header #nav[data-mop-nav]>.button{font-size:13px;padding:11px 9px;gap:8px}@media(min-width:1101px){.new-header.has-language-flags nav#nav[data-mop-nav]{max-width:calc(100% - 650px)}}
