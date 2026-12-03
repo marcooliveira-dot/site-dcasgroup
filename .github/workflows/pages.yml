@@ -28,7 +28,23 @@ jobs:
           node scripts/build-github-pages.mjs
       - uses: actions/upload-pages-artifact@v4
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: .pages-dist
+      - name: Aguardar disponibilidade do artefato
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const name = `github-pages-${context.runAttempt}`;
+            for (let attempt = 0; attempt < 18; attempt++) {
+              const { data } = await github.rest.actions.listWorkflowRunArtifacts({
+                ...context.repo, run_id: context.runId, name
+              });
+              if (data.artifacts.some(artifact => artifact.name === name && !artifact.expired)) return;
+              await new Promise(resolve => setTimeout(resolve, 5000));
+            }
+            core.setFailed('O artefato ainda não está disponível para publicação.');
       - name: Publicar
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
