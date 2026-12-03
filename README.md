@@ -79,3 +79,9 @@ Os estados e os marcadores são acionáveis por clique, toque, Enter ou espaço.
 ### Seção compartilhada Plano em ação
 
 As alterações de Vitor em `public/index.html`, `public/home.css` e `public/app.js` são publicadas no GitHub Pages. No Sites, uma Home salva no Studio pode substituir o HTML do repositório. O build extrai a seção `plano-em-acao` do HTML de origem e o Worker a inclui antes de `sobre` em Homes antigas que ainda não a têm, preservando os demais textos e imagens. Se a seção já existir ou tiver sido personalizada no Studio, ela é mantida sem duplicação. O HTML original salvo no R2 não é sobrescrito. O script da Home recebe versão de cache `actionplan3`.
+
+### Dashboard interno da Danilô
+
+No Studio, abra Danilô → Dashboard interno. O painel mostra os últimos 30 dias no horário de Brasília, consultas por assunto, itens sem resposta e a quantidade de respostas ativas/pausadas. Estatísticas ficam em `assistant/analytics/AAAA-MM-DD.json` no R2, com gravação condicional e repetição em caso de concorrência. Só são registrados assunto cadastrado, contagem diária e indicação de ausência de resposta; nenhuma mensagem, IP ou identificador de visitante é salvo. Saudação não conta como pergunta. Dados começam após a publicação desta versão, sem histórico retroativo. Testes feitos no Studio entram na contagem.
+
+A consulta das métricas usa `/api/editor/danilo-analytics`, restrita à conta administradora. O chat público não mostra nem retorna contagem da base. O GitHub Pages é uma exportação estática e não envia métricas para a hospedagem privada do Studio; essa limitação aparece no painel.
