@@ -35,17 +35,28 @@ if(actionPlan){
   actionPlanMotion.addEventListener('change',event=>{stopActionPlan();if(event.matches){actionPlan.classList.add('is-visible');setActionPlanStep(0)}else startActionPlan()});
 }
 
-/* Diferenciais DCAS Group */
+/* Diferenciais DCAS Group — navegação visual */
 const dcasDifferentials=document.querySelector('[data-dcas-differentials]');
 if(dcasDifferentials){
+  const differentialOptions=[...dcasDifferentials.querySelectorAll('[data-differential]')];
+  const differentialPanels=[...dcasDifferentials.querySelectorAll('[data-differential-panel]')];
+  const differentialCount=dcasDifferentials.querySelector('.dcas-showcase__count b');
   const differentialMotion=matchMedia('(prefers-reduced-motion: reduce)');
-  const showDifferentials=()=>dcasDifferentials.classList.add('is-visible');
-  if(differentialMotion.matches||!('IntersectionObserver' in window))showDifferentials();
-  else{
-    const differentialObserver=new IntersectionObserver(entries=>{
-      entries.forEach(entry=>{if(entry.isIntersecting){showDifferentials();differentialObserver.unobserve(entry.target)}})
-    },{threshold:.22});
-    differentialObserver.observe(dcasDifferentials);
-  }
-  differentialMotion.addEventListener('change',event=>{if(event.matches)showDifferentials()});
+  let differentialIndex=0,differentialTimer;
+  const selectDifferential=index=>{
+    differentialIndex=(index+differentialOptions.length)%differentialOptions.length;
+    const name=differentialOptions[differentialIndex].dataset.differential;
+    differentialOptions.forEach((option,i)=>{const active=i===differentialIndex;option.classList.toggle('is-active',active);option.setAttribute('aria-pressed',String(active))});
+    differentialPanels.forEach(panel=>{const active=panel.dataset.differentialPanel===name;panel.classList.toggle('is-active',active);panel.setAttribute('aria-hidden',String(!active))});
+    if(differentialCount)differentialCount.textContent=String(differentialIndex+1).padStart(2,'0');
+  };
+  const stopDifferentials=()=>{if(differentialTimer){clearInterval(differentialTimer);differentialTimer=undefined}};
+  const startDifferentials=()=>{if(differentialMotion.matches||differentialTimer)return;differentialTimer=setInterval(()=>selectDifferential(differentialIndex+1),4800)};
+  differentialOptions.forEach((option,index)=>option.addEventListener('click',()=>{selectDifferential(index);stopDifferentials();startDifferentials()}));
+  dcasDifferentials.addEventListener('mouseenter',stopDifferentials);
+  dcasDifferentials.addEventListener('mouseleave',startDifferentials);
+  dcasDifferentials.addEventListener('focusin',stopDifferentials);
+  dcasDifferentials.addEventListener('focusout',event=>{if(!dcasDifferentials.contains(event.relatedTarget))startDifferentials()});
+  selectDifferential(0);startDifferentials();
+  differentialMotion.addEventListener('change',event=>{stopDifferentials();if(!event.matches)startDifferentials()});
 }
