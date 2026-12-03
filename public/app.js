@@ -34,3 +34,18 @@ if(actionPlan){
   if(actionPlanMotion.matches){actionPlan.classList.add('is-visible')}else new IntersectionObserver(entries=>entries.forEach(revealActionPlan),{threshold:.34}).observe(actionPlan);
   actionPlanMotion.addEventListener('change',event=>{stopActionPlan();if(event.matches){actionPlan.classList.add('is-visible');setActionPlanStep(0)}else startActionPlan()});
 }
+
+/* Diferenciais DCAS Group */
+const dcasDifferentials=document.querySelector('[data-dcas-differentials]');
+if(dcasDifferentials){
+  const differentialMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  const showDifferentials=()=>dcasDifferentials.classList.add('is-visible');
+  if(differentialMotion.matches||!('IntersectionObserver' in window))showDifferentials();
+  else{
+    const differentialObserver=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{if(entry.isIntersecting){showDifferentials();differentialObserver.unobserve(entry.target)}})
+    },{threshold:.22});
+    differentialObserver.observe(dcasDifferentials);
+  }
+  differentialMotion.addEventListener('change',event=>{if(event.matches)showDifferentials()});
+}
