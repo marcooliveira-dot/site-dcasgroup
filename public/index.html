@@ -43,32 +43,42 @@
   <div class="dcas-differentials__heading">
     <div>
       <div class="eyebrow">DIFERENCIAIS DCAS GROUP</div>
-      <h2 id="diferenciais-dcas-title">O cuidado que<br>mantém a operação<br>em movimento.</h2>
+      <h2 id="diferenciais-dcas-title">O que faz a DCAS<br>agir diferente.</h2>
     </div>
-    <p>Quando a DCAS entra na sua rotina, une presença próxima, tecnologia e uma gestão organizada dos materiais que fazem a operação acontecer.</p>
+    <p>Conheça os recursos que acompanham a sua operação de perto, do time na base aos materiais que chegam no momento certo.</p>
   </div>
-  <div class="dcas-differentials__stage" data-dcas-differentials>
-    <div class="dcas-differentials__route" aria-hidden="true"><span></span></div>
-    <article class="dcas-differentials__card dcas-differentials__card--supervision" style="--diferencial-delay:0ms">
-      <div class="dcas-differentials__card-top"><span class="dcas-differentials__number">01</span><span class="dcas-differentials__pulse" aria-hidden="true"></span></div>
-      <div class="dcas-differentials__icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="15" r="7" stroke="currentColor" stroke-width="2.5"/><path d="M11 39c1.8-8.2 7.2-12.3 13-12.3S35.2 30.8 37 39M6 16h5m26 0h5M24 5v4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div>
-      <h3>Supervisão na base.</h3>
-      <p>Apoio dos supervisores perto das equipes, acompanhando a rotina e as necessidades da operação.</p>
-      <span class="dcas-differentials__tag">Presença que orienta</span>
-    </article>
-    <article class="dcas-differentials__card dcas-differentials__card--technology" style="--diferencial-delay:150ms">
-      <div class="dcas-differentials__card-top"><span class="dcas-differentials__number">02</span><span class="dcas-differentials__pulse" aria-hidden="true"></span></div>
-      <div class="dcas-differentials__icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><rect x="7" y="9" width="34" height="25" rx="3" stroke="currentColor" stroke-width="2.5"/><path d="M17 24l5-5 5 4 8-8M17 40h14m-7-6v6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="15" r="2" fill="currentColor"/></svg></div>
-      <h3>Tecnologia na operação.</h3>
-      <p>Sistemas tecnológicos que auxiliam a organização, a comunicação e a visibilidade do trabalho.</p>
-      <span class="dcas-differentials__tag">Informação que apoia</span>
-    </article>
-    <article class="dcas-differentials__card dcas-differentials__card--stock" style="--diferencial-delay:300ms">
-      <div class="dcas-differentials__card-top"><span class="dcas-differentials__number">03</span><span class="dcas-differentials__pulse" aria-hidden="true"></span></div>
-      <div class="dcas-differentials__icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M8 16 24 8l16 8-16 8-16-8Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 16v16l16 8 16-8V16M24 24v16M15 20.5v7m18-7v7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <h3>Estoque e entregas sob gestão.</h3>
-      <p>EPIs e produtos químicos com estoque e entregas coordenados diretamente pela gestão DCAS.</p>
-      <span class="dcas-differentials__tag">Materiais em fluxo</span>
-    </article>
+  <div class="dcas-showcase" data-dcas-differentials>
+    <div class="dcas-showcase__navigation" aria-label="Diferenciais da DCAS">
+      <span class="dcas-showcase__label">DIFERENCIAIS</span>
+      <div class="dcas-showcase__options">
+        <button class="dcas-showcase__option is-active" type="button" data-differential="supervisao" aria-pressed="true">
+          <span class="dcas-showcase__title">Supervisão na base</span>
+          <span class="dcas-showcase__description">Supervisores presentes para apoiar as equipes e acompanhar as necessidades do dia a dia.</span>
+        </button>
+        <button class="dcas-showcase__option" type="button" data-differential="tecnologia" aria-pressed="false">
+          <span class="dcas-showcase__title">Sistemas tecnológicos</span>
+          <span class="dcas-showcase__description">Tecnologia que organiza informações, facilita a comunicação e auxilia a operação.</span>
+        </button>
+        <button class="dcas-showcase__option" type="button" data-differential="estoque" aria-pressed="false">
+          <span class="dcas-showcase__title">Estoque e entregas</span>
+          <span class="dcas-showcase__description">Gestão de EPIs e produtos químicos, com estoque e entregas coordenados pela DCAS.</span>
+        </button>
+      </div>
+      <span class="dcas-showcase__count" aria-hidden="true"><b>01</b> / 03</span>
+    </div>
+    <div class="dcas-showcase__visual" aria-live="polite">
+      <article class="dcas-showcase__panel is-active" data-differential-panel="supervisao">
+        <img src="assets/slide-equipe.jpg" alt="Equipe DCAS Group reunida em operação" loading="lazy">
+        <div class="dcas-showcase__caption"><span>SUPERVISÃO PRÓXIMA</span><strong>Presença para orientar<br>cada rotina.</strong></div>
+      </article>
+      <article class="dcas-showcase__panel" data-differential-panel="tecnologia" aria-hidden="true">
+        <img src="assets/slide-fachada.jpg" alt="Operação DCAS em ambiente corporativo" loading="lazy">
+        <div class="dcas-showcase__caption"><span>TECNOLOGIA OPERACIONAL</span><strong>Informação que ajuda<br>a operação a fluir.</strong></div>
+      </article>
+      <article class="dcas-showcase__panel" data-differential-panel="estoque" aria-hidden="true">
+        <img src="assets/slide-frota.jpg" alt="Frota da DCAS em apoio à operação" loading="lazy">
+        <div class="dcas-showcase__caption"><span>GESTÃO DE MATERIAIS</span><strong>Estoque e entregas<br>sob acompanhamento.</strong></div>
+      </article>
+    </div>
   </div>
 </section><section class="contact section" id="contato"><div><div class="eyebrow">VAMOS CONVERSAR?</div><h2>Mais cuidado na operação.<br><em>Mais espaço para crescer.</em></h2><p>Conte o que sua empresa precisa. Vamos preparar<br>uma proposta de serviço para a sua realidade.</p><a href="tel:+551152001878" class="contact-phone">(11) 5200-1878 ↗</a><a href="mailto:comercial@dcasgroup.com" class="contact-email">comercial@dcasgroup.com</a><span class="locations">São Paulo · São Bernardo do Campo</span></div><form id="proposal"><h3>Vamos dar o primeiro passo.</h3><label>Seu nome<input name="nome" placeholder="Como podemos chamar você?" required autocomplete="name"></label><label>E-mail profissional<input type="email" name="email" placeholder="voce@empresa.com.br" required autocomplete="email"></label><label>Qual serviço você procura?<select name="servico" id="service-select" required><option value="">Selecione um serviço</option><option>Limpeza e conservação</option><option>Portaria e recepção</option><option>Manutenção e jardinagem</option><option>Apoio à operação</option><option>Projeto personalizado</option></select></label><label>Conte um pouco sobre a sua necessidade<textarea name="mensagem" rows="3" placeholder="Empresa, local e o que você precisa…" required></textarea></label><button class="button" type="submit">Preparar solicitação por e-mail <span>↗</span></button><small>Seu aplicativo de e-mail será aberto com os dados preenchidos. O envio é feito por você.</small><p id="form-status" role="status"></p></form></section><section class="career"><div><span>FAÇA PARTE DA NOSSA EQUIPE</span><h3>Seu talento também pode fazer a diferença.</h3></div><a class="text-link" href="trabalhe-conosco.html" target="_blank" rel="noopener">Conheça o espaço de talentos ↗</a></section></main><footer><div class="footer-top"><a class="footer-brand" href="#inicio">DCAS<span>GROUP</span><small>SERVIÇOS TERCEIRIZADOS</small></a><p>Pessoas que cuidam.<br>Parcerias que fazem a diferença.</p><div><a href="https://www.instagram.com/dcasgroup/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://br.linkedin.com/company/dcas-group-servi%C3%A7os" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://dcasgroup.com/Publicacao.aspx?id=641041" target="_blank" rel="noopener">Portal do cliente ↗</a></div></div><div class="footer-bottom"><span>© <span id="year">2026</span> DCAS Group. Todos os direitos reservados.</span><a href="https://dcasgroup.com/Publicacao.aspx?id=660628" target="_blank" rel="noopener">Política de privacidade ↗</a><a href="#inicio">Voltar ao topo ↑</a></div><p style="text-align:center;font-size:11px;padding:12px"><a href="/admin">Configurações do site ↗</a></p></footer><script src="app.js"></script></body></html>
