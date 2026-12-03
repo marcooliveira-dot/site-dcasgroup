@@ -19,3 +19,18 @@ function arcRender(){const gap=window.innerWidth<761?250:300;arcCards.forEach((c
 function arcSetPaused(){if(!arcPause)return;arcPause.textContent=arcUserPaused?'▶':'Ⅱ';arcPause.setAttribute('aria-pressed',String(arcUserPaused));arcPause.setAttribute('aria-label',arcUserPaused?'Retomar segmentos':'Pausar segmentos')}
 function arcFrame(now){const dt=arcLast?Math.min(now-arcLast,60):0;arcLast=now;if(!arcUserPaused&&!arcHovered&&!arcDragging&&arcVisible&&!document.hidden)arcOffset=(arcOffset+dt*.00012)%arcCards.length;arcRender();requestAnimationFrame(arcFrame)}
 arcStage.addEventListener('pointerdown',e=>{if(e.button!==0)return;arcDragging=true;arcStart=e.clientX;arcStage.setPointerCapture(e.pointerId)});arcStage.addEventListener('pointermove',e=>{if(!arcDragging)return;arcOffset-=(e.clientX-arcStart)/(window.innerWidth<761?250:300);arcStart=e.clientX;arcRender()});['pointerup','pointercancel','lostpointercapture'].forEach(name=>arcStage.addEventListener(name,()=>arcDragging=false));arcStage.addEventListener('mouseenter',()=>arcHovered=true);arcStage.addEventListener('mouseleave',()=>arcHovered=false);arcStage.addEventListener('focusin',()=>arcHovered=true);arcStage.addEventListener('focusout',()=>arcHovered=false);function arcMove(n){arcOffset=Math.round(arcOffset)+n;arcRender()}document.querySelector('#arc-prev')?.addEventListener('click',()=>arcMove(-1));document.querySelector('#arc-next')?.addEventListener('click',()=>arcMove(1));arcPause?.addEventListener('click',()=>{arcUserPaused=!arcUserPaused;arcSetPaused()});arcStage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();arcMove(e.key==='ArrowRight'?1:-1)}});motionQuery.addEventListener('change',e=>{arcUserPaused=e.matches;arcSetPaused()});new IntersectionObserver(entries=>arcVisible=entries[0].isIntersecting).observe(arcStage);arcSetPaused();arcRender();requestAnimationFrame(arcFrame);
+
+/* Plano em ação */
+const actionPlan=document.querySelector('[data-action-plan]');
+if(actionPlan){
+  const actionPlanSteps=[...actionPlan.querySelectorAll('.action-plan-step')];
+  const actionPlanMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  let actionPlanIndex=0,actionPlanTimer;
+  const setActionPlanStep=index=>actionPlanSteps.forEach((step,i)=>step.classList.toggle('is-active',i===index));
+  const stopActionPlan=()=>{if(actionPlanTimer){clearInterval(actionPlanTimer);actionPlanTimer=undefined}};
+  const startActionPlan=()=>{if(actionPlanMotion.matches||actionPlanTimer)return;actionPlanTimer=setInterval(()=>{actionPlanIndex=(actionPlanIndex+1)%actionPlanSteps.length;setActionPlanStep(actionPlanIndex)},2200)};
+  const revealActionPlan=entry=>{if(entry.isIntersecting){actionPlan.classList.add('is-visible');startActionPlan()}else stopActionPlan()};
+  setActionPlanStep(0);
+  if(actionPlanMotion.matches){actionPlan.classList.add('is-visible')}else new IntersectionObserver(entries=>entries.forEach(revealActionPlan),{threshold:.34}).observe(actionPlan);
+  actionPlanMotion.addEventListener('change',event=>{stopActionPlan();if(event.matches){actionPlan.classList.add('is-visible');setActionPlanStep(0)}else startActionPlan()});
+}
