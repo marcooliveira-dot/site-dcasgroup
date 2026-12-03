@@ -77,7 +77,7 @@ function guidedDanilo(question,config){
  // Individual financial records are not connected to the public assistant.
  if(/\b(meu|minha|meus|minhas|recebo|receber|vou receber)\b/.test(q)&&/\b(salario|salarios|holerite|contracheque|rescisao|ferias|pagamento|saldo|cpf)\b/.test(q))return {answer:config.fallback,title:'Atendimento individual',link:'',handoff:true};
  const tokens=new Set(q.split(' ')),generic=new Set(['quem','onde','dcas','sobre','empresa','contato','telefone','email','falar','whatsapp','valor','valores','quanto']);
- const ranked=config.answers.filter(k=>k.enabled).map(k=>({k,score:k.keys.reduce((sum,word)=>sum+(word.includes(' ')?(' '+q+' ').includes(' '+word+' ')?4+word.split(' ').length:0:tokens.has(word)?generic.has(word)?.25:2:0),0)})).sort((a,b)=>(b.score-a.score)||(Number(['servicos','empresa','contato','orcamento'].includes(a.k.id))-Number(['servicos','empresa','contato','orcamento'].includes(b.k.id))));
+ const ranked=config.answers.filter(k=>k.enabled).map(k=>({k,score:k.keys.reduce((sum,word)=>sum+(word.includes(' ')?(' '+q+' ').includes(' '+word+' ')?4+word.split(' ').length:0:tokens.has(word)?generic.has(word)?word==='quem'?0:.25:2:0),0)})).sort((a,b)=>(b.score-a.score)||(Number(['servicos','empresa','contato','orcamento'].includes(a.k.id))-Number(['servicos','empresa','contato','orcamento'].includes(b.k.id))));
  if(ranked[0]?.score)return ranked[0].k;
  return {answer:config.fallback,title:'Fale com a DCAS',link:'/#contato',handoff:true};
 }

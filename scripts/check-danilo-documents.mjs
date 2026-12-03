@@ -26,6 +26,8 @@ for(const [question,id,pattern] of [
  assert.equal(result.id,id,question);assert.match(result.answer,pattern,question);
 }
 assert.equal(server.guidedDanilo('Qual meu salário?',config).handoff,true);
+assert.equal(server.guidedDanilo('Quem é Rogério?',config).handoff,true);
+assert.equal(server.guidedDanilo('Quem é uma pessoa não cadastrada?',config).handoff,true);
 // Upgrade existing Studio settings without replacing editorial answers, then keep
 // deletion/pause decisions when the owner saves the upgraded version.
 let saved={...config,knowledgeVersion:0,answers:config.answers.slice(0,13)};
