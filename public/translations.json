@@ -1686,5 +1686,57 @@
   "As localidades são referências dos municípios, sem representar os endereços das unidades. As linhas mostram conexões visuais entre regiões.": [
     "Locations are municipality references, not unit addresses. Lines show visual connections between regions.",
     "Las localidades son referencias de municipios, no direcciones de las unidades. Las líneas muestran conexiones visuales entre regiones."
+  ],
+  "Explorar bases da DCAS": [
+    "Explore DCAS sites",
+    "Explorar bases de DCAS"
+  ],
+  "Escolha um estado ou uma cidade.": [
+    "Choose a state or a city.",
+    "Elija un estado o una ciudad."
+  ],
+  "← Todos os estados": [
+    "← All states",
+    "← Todos los estados"
+  ],
+  "Clique nos estados ou nos pontos para conhecer nossas bases.": [
+    "Click states or points to explore our sites.",
+    "Pulse los estados o los puntos para conocer nuestras bases."
+  ],
+  "Explore pelo mapa ou pela lista abaixo.": [
+    "Explore using the map or the list below.",
+    "Explore desde el mapa o la lista de abajo."
+  ],
+  "Ver localidades a confirmar": [
+    "View locations awaiting confirmation",
+    "Ver localidades por confirmar"
+  ],
+  "Localidades a confirmar": [
+    "Locations awaiting confirmation",
+    "Localidades por confirmar"
+  ],
+  "Cidades deste estado": [
+    "Cities in this state",
+    "Ciudades de este estado"
+  ],
+  "Selecionar cidade": [
+    "Select city",
+    "Seleccionar ciudad"
+  ],
+  "Todas as cidades": [
+    "All cities",
+    "Todas las ciudades"
+  ],
+  "Clique nos estados ou nas cidades": [
+    "Click states or cities",
+    "Pulse los estados o las ciudades"
+  ],
+  "Use + e − para ampliar o mapa": [
+    "Use + and − to zoom the map",
+    "Use + y − para ampliar el mapa"
+  ],
+  "Brasil": [
+    "Brazil",
+    "Brasil"
   ]
 }
