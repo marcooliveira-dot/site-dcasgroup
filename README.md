@@ -1,7 +1,7 @@
 # DCAS Group — site e painel administrativo
 
 ## Painel
-Acesse `/admin` na versão hospedada. Acesso restrito às contas `marco.oliveira@dcasgroup.com` e `vitor.oliveira@dcasgroup.com` via identidade do ChatGPT Sites. As duas também precisam estar na lista de acesso do Site. O painel permite editar as duas páginas, textos, links, imagens, HTML, cards e seções. As mudanças publicadas são persistidas em R2; a versão anterior pode ser restaurada. Não há senha no código do navegador.
+Acesse `/admin` na versão hospedada. Acesso restrito às contas `marco.oliveira@dcasgroup.com` e `vitor.oliveira020191@gmail.com` via identidade do ChatGPT Sites. As duas também precisam estar na lista de acesso do Site. O painel permite editar as duas páginas, textos, links, imagens, HTML, cards e seções. As mudanças publicadas são persistidas em R2; a versão anterior pode ser restaurada. Não há senha no código do navegador.
 
 ## Estrutura
 - `public/`: HTML, CSS, JavaScript e imagens iniciais.

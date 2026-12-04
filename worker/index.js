@@ -1,4 +1,4 @@
-const ADMIN_EMAILS=new Set(['marco.oliveira@dcasgroup.com','vitor.oliveira@dcasgroup.com']);
+const ADMIN_EMAILS=new Set(['marco.oliveira@dcasgroup.com','vitor.oliveira020191@gmail.com']);
 const legacyPortalRoutes={'assinatura-digital.html':'assinatura','sistemas-dcas.html':'nossos-sistemas','registro-ponto.html':'ponto'};
 const builtinPages=[{name:'index.html',title:'Home',published:true},{name:'trabalhe-conosco.html',title:'Trabalhe conosco',published:true},{name:'portal-colaborador.html',title:'Portal do colaborador',published:true,showInMenu:true}];
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
