@@ -61,14 +61,13 @@ if(dcasDifferentials){
   differentialMotion.addEventListener('change',event=>{stopDifferentials();if(!event.matches)startDifferentials()});
 }
 
-/* Vídeo de estoque e entregas distribuído em partes para carregamento confiável. */
-const stockDeliveryVideo=document.querySelector('[data-stock-video]');
-if(stockDeliveryVideo){
-  const stockParts=Number(stockDeliveryVideo.dataset.stockParts||0);
-  if(stockParts>0){
-    const paths=Array.from({length:stockParts},(_,index)=>'/assets/estoque-e-entregas.part'+String(index).padStart(2,'0'));
-    Promise.all(paths.map(path=>fetch(path).then(response=>{if(!response.ok)throw new Error('Vídeo indisponível');return response.arrayBuffer()})))
-      .then(parts=>{stockDeliveryVideo.src=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));return stockDeliveryVideo.play()})
-      .catch(()=>{});
-  }
-}
+/* Vídeos distribuídos em partes para carregamento confiável. */
+document.querySelectorAll('[data-video-parts]').forEach(video=>{
+  const partCount=Number(video.dataset.videoParts||0);
+  const prefix=video.dataset.videoPrefix||'';
+  if(partCount<1||!prefix)return;
+  const paths=Array.from({length:partCount},(_,index)=>'/assets/'+prefix+String(index).padStart(2,'0'));
+  Promise.all(paths.map(path=>fetch(path).then(response=>{if(!response.ok)throw new Error('Vídeo indisponível');return response.arrayBuffer()})))
+    .then(parts=>{video.src=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));return video.play()})
+    .catch(()=>{});
+});
