@@ -1,7 +1,7 @@
 # DCAS Group — site e painel administrativo
 
 ## Painel
-Acesse `/admin` na versão hospedada. Acesso restrito à conta `marco.oliveira@dcasgroup.com` via identidade do ChatGPT Sites. O painel permite editar as duas páginas, textos, links, imagens, HTML, cards e seções. As mudanças publicadas são persistidas em R2; a versão anterior pode ser restaurada. Não há senha no código do navegador.
+Acesse `/admin` na versão hospedada. Acesso restrito às contas `marco.oliveira@dcasgroup.com` e `vitor.oliveira@dcasgroup.com` via identidade do ChatGPT Sites. As duas também precisam estar na lista de acesso do Site. O painel permite editar as duas páginas, textos, links, imagens, HTML, cards e seções. As mudanças publicadas são persistidas em R2; a versão anterior pode ser restaurada. Não há senha no código do navegador.
 
 ## Estrutura
 - `public/`: HTML, CSS, JavaScript e imagens iniciais.
@@ -58,7 +58,7 @@ A sigla FA significa Frango Assado. Os nomes originais estão em `data/operation
 O workflow `.github/workflows/pages.yml` publica automaticamente a branch `main`. Execute `python3 scripts/build-cms.py` e `node scripts/build-github-pages.mjs` para gerar `.pages-dist`. A versão estática inclui navegação, imagens, mapa e Danilô com respostas guiadas locais; o link de configurações abre o DCAS Studio na hospedagem com backend. O Pages usa os modelos versionados em `public/`; alterações feitas no Studio ficam em R2 e precisam ser exportadas para o repositório antes de aparecerem no Pages. Não há chave de IA ou API administrativa no export.
 
 ## Administração e atendimento humano
-`/admin` abre a central administrativa; `/studio` mantém o editor visual. Ambos e as APIs de configuração exigem a conta administradora autenticada. O painel permite cadastrar, pausar e remover até 20 atendentes de WhatsApp e mudar a mensagem de encaminhamento. Quando a base não encontra uma resposta (incluindo orientações de RH sem procedimento confirmado), o chat oferece os contatos ativos. O link abre o WhatsApp com a pergunta; o visitante confirma o envio. Não há disparo automático, fila de mensagens ou integração com WhatsApp Business API.
+`/admin` abre a central administrativa; `/studio` mantém o editor visual. Ambos e as APIs de configuração exigem uma das contas administradoras autorizadas e autenticadas. O painel permite cadastrar, pausar e remover até 20 atendentes de WhatsApp e mudar a mensagem de encaminhamento. Quando a base não encontra uma resposta (incluindo orientações de RH sem procedimento confirmado), o chat oferece os contatos ativos. O link abre o WhatsApp com a pergunta; o visitante confirma o envio. Não há disparo automático, fila de mensagens ou integração com WhatsApp Business API.
 As configurações ficam em R2, com validação e proteção contra edições concorrentes. O export para Pages inclui os contatos padrão e tenta carregar a configuração atual do backend. Se o backend privado exigir login ou estiver indisponível, o Pages usa os contatos versionados: alterações no painel exigem exportação/publicação para refletir nesse fallback estático.
 
 ## Portal do colaborador
@@ -84,4 +84,4 @@ As alterações de Vitor em `public/index.html`, `public/home.css` e `public/app
 
 No Studio, abra Danilô → Dashboard interno. O painel mostra os últimos 30 dias no horário de Brasília, consultas por assunto, itens sem resposta e a quantidade de respostas ativas/pausadas. Estatísticas ficam em `assistant/analytics/AAAA-MM-DD.json` no R2, com gravação condicional e repetição em caso de concorrência. Só são registrados assunto cadastrado, contagem diária e indicação de ausência de resposta; nenhuma mensagem, IP ou identificador de visitante é salvo. Saudação não conta como pergunta. Dados começam após a publicação desta versão, sem histórico retroativo. Testes feitos no Studio entram na contagem.
 
-A consulta das métricas usa `/api/editor/danilo-analytics`, restrita à conta administradora. O chat público não mostra nem retorna contagem da base. O GitHub Pages é uma exportação estática e não envia métricas para a hospedagem privada do Studio; essa limitação aparece no painel.
+A consulta das métricas usa `/api/editor/danilo-analytics`, restrita às contas administradoras autorizadas. O chat público não mostra nem retorna contagem da base. O GitHub Pages é uma exportação estática e não envia métricas para a hospedagem privada do Studio; essa limitação aparece no painel.
