@@ -1,0 +1,17 @@
+.clients-section{background:#f7f9f9;color:#163039;padding:58px 0 34px;overflow:hidden;border-block:1px solid #dfe7e6}
+.clients-heading{max-width:1440px;margin:0 auto 30px;padding:0 6%;display:flex;align-items:end;justify-content:space-between;gap:24px}
+.clients-heading .eyebrow{color:#57716e;font-size:.75rem;letter-spacing:.15em;margin:0 0 12px}
+.clients-heading h2{font-family:Manrope,sans-serif;font-size:clamp(1.4rem,2.6vw,2.2rem);line-height:1.25;letter-spacing:-.045em;margin:0;font-weight:500}
+.clients-pause{display:flex;align-items:center;gap:9px;border:1px solid #c9d5d2;border-radius:24px;background:transparent;color:#23413f;padding:10px 16px;font:inherit;font-size:.875rem;cursor:pointer;white-space:nowrap;min-height:44px}
+.clients-pause:hover{background:#e9f0ed}.clients-pause:focus-visible{outline:3px solid #dd874c;outline-offset:4px}
+.clients-window{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);padding:12px 0}
+.clients-track{display:flex;width:max-content;animation:dcas-clients-scroll 150s linear infinite;will-change:transform}
+.clients-group{display:flex;align-items:center;gap:48px;list-style:none;margin:0;padding:0 48px 0 0;flex-shrink:0}
+.client-logo{flex:0 0 164px;width:164px;height:80px;list-style:none}
+.client-logo-frame{display:block;position:relative;width:164px;height:80px;overflow:hidden;mix-blend-mode:multiply}
+.client-logo img{position:absolute;max-width:none!important;max-height:none!important;object-fit:fill;filter:grayscale(1) brightness(1.12) contrast(1.3);opacity:.64;transition:filter .25s,opacity .25s}
+.client-logo:hover img{filter:none;opacity:1}
+.clients-section[data-paused] .clients-track,.clients-window:hover .clients-track{animation-play-state:paused}
+@keyframes dcas-clients-scroll{to{transform:translateX(-50%)}}
+@media(max-width:600px){.clients-section{padding-top:34px;padding-bottom:22px}.clients-heading{align-items:center;gap:12px;margin-bottom:20px}.clients-heading .eyebrow{font-size:.6875rem;letter-spacing:.1em}.clients-pause{padding:10px 12px}.clients-group{gap:20px;padding-right:20px}}
+@media(prefers-reduced-motion:reduce){.clients-track{animation:none;will-change:auto;width:100%}.clients-window{overflow:visible;mask-image:none;padding:0 5%}.clients-group{flex-wrap:wrap;justify-content:center;gap:12px;padding:0;width:100%}.clients-group[aria-hidden]{display:none}.clients-pause{display:none}.client-logo img{transition:none}}
