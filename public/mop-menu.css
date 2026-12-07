@@ -32,3 +32,9 @@
 
 /* Keep the plain Menu label available even on compact screens. */
 @media(max-width:360px){.new-header .mop-menu-label{display:inline!important}}
+
+/* Compact hamburger trigger: three plain lines, no cart, text or frame. */
+header.new-header #menu[data-mop-menu]{width:42px!important;height:38px!important;min-height:38px!important;margin-left:auto!important;padding:0!important;justify-content:center!important;isolation:auto!important}
+header.new-header #menu[data-mop-menu]::before{content:none!important;display:none!important}
+header.new-header #menu[data-mop-menu]::after{content:""!important;display:block!important;width:26px!important;height:2px!important;border-radius:999px!important;background:#fff!important;box-shadow:0 -8px #fff,0 8px #fff!important}
+header.new-header #menu[data-mop-menu] .mop-menu-label{display:none!important}
