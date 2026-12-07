@@ -14,7 +14,10 @@ function upgradeCoverage(html){
 
 function upgradeClients(html){
  if(!/id=["']inicio["']/.test(html))return html;
- if(!/data-dcas-clients=["']1["']/.test(html))html=html.replace(/<section\b(?=[^>]*\bid=["']sobre["'])[^>]*>/i,section=>CLIENT_LOGOS+section);
+ if(!/data-dcas-clients=["']1["']/.test(html)){
+  const anchor=/<section\b(?=[^>]*\bid=["'](?:sobre|diferenciais|contato)["'])[^>]*>/i;
+  html=anchor.test(html)?html.replace(anchor,section=>CLIENT_LOGOS+section):html.replace('</main>',CLIENT_LOGOS+'</main>');
+ }
  if(!html.includes('clients.css'))html=html.replace('</head>','<link rel="stylesheet" href="/clients.css?v=1"></head>');
  if(!html.includes('clients.js'))html=html.replace('</body>','<script src="/clients.js?v=1" defer></script></body>');
  return html;
@@ -37,10 +40,8 @@ function withMenu(html,records){
  const links=visible.filter(p=>p.name!=='portal-colaborador.html').map(link).join('');
  const content=upgradeClients(upgradeActionPlan(upgradeSignature(upgradeCoverage(stripMenu(html)))));const mapAssets=/data-dcas-map="[12]"/.test(content)?'<link rel="stylesheet" href="/coverage-map-static.css?v=interactive3"><script src="/coverage-map-static.js?v=interactive3" defer></script>':'';
  const portalContent=content.replace(/Portal do cliente/gi,'Portal do colaborador').replace(/https:\/\/dcasgroup\.com\/Publicacao\.aspx\?id=641041/g,'/portal-colaborador.html');
- const hamburgerIconStyle='<style id="dcas-menu-icon-style">header.new-header #menu[data-mop-menu]{width:42px!important;height:38px!important;min-height:38px!important;margin-left:auto!important;padding:0!important;justify-content:center!important;isolation:auto!important}header.new-header #menu[data-mop-menu]::before{content:none!important;display:none!important}header.new-header #menu[data-mop-menu]::after{content:""!important;display:block!important;width:26px!important;height:2px!important;border-radius:999px!important;background:#fff!important;box-shadow:0 -8px #fff,0 8px #fff!important}header.new-header #menu[data-mop-menu] .mop-menu-label{display:none!important}</style>';
- const ordered=portalContent.replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/i,n=>{const contact=/<a\b(?=[^>]*href="[^"]*#contato")[^>]*>/;return (contact.test(n)?n.replace(contact,match=>portal+match):n.replace('</nav>',portal+'</nav>')).replace('</nav>',links+'</nav>')}).replace('</head>',hamburgerIconStyle+'</head>');
- const pageAssets=mapAssets+'<link rel="stylesheet" href="/mop-menu.css?v=hamburger2"><script src="/mop-menu.js?v=hamburger2" defer></script><link rel="stylesheet" href="/danilo.css?v=internal14"><script src="/danilo.js?v=internal14" defer></script><link rel="stylesheet" href="/privacy.css?v=footer3"><script src="/privacy.js?v=footer2" defer></script><link rel="stylesheet" href="/i18n.css?v=after-menu3"><script src="/i18n.js?v=interactive7" defer></script>';
- return ordered.replace(/src="(\/?)assets\/logo\.jpg"/g,'src="$1assets/dcas-simbolo-transparente.png"').replace(/src="\/?app\.js(?:\?[^"<>]*)?"/g,'src="/app.js?v=media5"').replace(/href="\/?home\.css(?:\?[^"<>]*)?"/g,'href="/home.css?v=showcase2"').replace('</body>',pageAssets+'</body>');
+ const ordered=portalContent.replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/i,n=>{const contact=/<a\b(?=[^>]*href="[^"]*#contato")[^>]*>/;return (contact.test(n)?n.replace(contact,match=>portal+match):n.replace('</nav>',portal+'</nav>')).replace('</nav>',links+'</nav>')});
+ return ordered.replace(/src="(\/?)assets\/logo\.jpg"/g,'src="$1assets/dcas-simbolo-transparente.png"').replace(/src="\/?app\.js(?:\?[^"<>]*)?"/g,'src="/app.js?v=media5"').replace(/href="\/?home\.css(?:\?[^"<>]*)?"/g,'href="/home.css?v=showcase2"').replace('</body>',mapAssets+'<link rel="stylesheet" href="/mop-menu.css?v=frame1"><script src="/mop-menu.js?v=sweep5" defer></script><link rel="stylesheet" href="/danilo.css?v=internal14"><script src="/danilo.js?v=internal14" defer></script><link rel="stylesheet" href="/privacy.css?v=footer3"><script src="/privacy.js?v=footer2" defer></script><link rel="stylesheet" href="/i18n.css?v=after-menu3"><script src="/i18n.js?v=interactive7" defer></script></body>');
 }
 
 const DANILO_KNOWLEDGE=[
