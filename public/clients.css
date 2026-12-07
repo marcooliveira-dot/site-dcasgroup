@@ -15,3 +15,6 @@
 @keyframes dcas-clients-scroll{to{transform:translateX(-50%)}}
 @media(max-width:600px){.clients-section{padding-top:34px;padding-bottom:22px}.clients-heading{align-items:center;gap:12px;margin-bottom:20px}.clients-heading .eyebrow{font-size:.6875rem;letter-spacing:.1em}.clients-pause{padding:10px 12px}.clients-group{gap:20px;padding-right:20px}}
 @media(prefers-reduced-motion:reduce){.clients-track{animation:none;will-change:auto;width:100%}.clients-window{overflow:visible;mask-image:none;padding:0 5%}.clients-group{flex-wrap:wrap;justify-content:center;gap:12px;padding:0;width:100%}.clients-group[aria-hidden]{display:none}.clients-pause{display:none}.client-logo img{transition:none}}
+
+/* Faixa de clientes alinhada à nova identidade azul-petróleo. */
+.clients-section{background:#dce9e5;color:#12313b;border-color:#bfd3ce}.clients-heading .eyebrow{color:#347575}.clients-pause{border-color:#a9c6c0;color:#173e47}.clients-pause:hover{background:#c8ddd7}.clients-pause:focus-visible{outline-color:#f1a16a}

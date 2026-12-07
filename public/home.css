@@ -67,3 +67,19 @@
 @media(max-width:860px){.dcas-differentials__heading{grid-template-columns:1fr;gap:20px}.dcas-differentials__heading p{max-width:630px}.dcas-showcase{grid-template-columns:1fr;gap:24px}.dcas-showcase__navigation{padding:8px 5px 0}.dcas-showcase__options{margin-top:25px}.dcas-showcase__count{display:none}.dcas-showcase__visual{min-height:430px}.dcas-showcase__option{padding:12px 14px}.dcas-showcase__option.is-active{padding:17px 14px}}
 @media(max-width:620px){.dcas-differentials{padding-block:68px}.dcas-differentials__heading{margin-bottom:30px}.dcas-differentials__heading h2{font-size:42px}.dcas-differentials__heading p{font-size:16px}.dcas-showcase{padding:12px;border-radius:24px}.dcas-showcase__navigation{padding:11px 9px 0}.dcas-showcase__label{font-size:9px}.dcas-showcase__options{gap:5px}.dcas-showcase__title{font-size:23px}.dcas-showcase__description{font-size:13px}.dcas-showcase__visual{min-height:315px;border-radius:17px}.dcas-showcase__caption{left:22px;bottom:21px}.dcas-showcase__caption strong{font-size:28px}}
 @media(prefers-reduced-motion:reduce){.dcas-showcase__option,.dcas-showcase__description,.dcas-showcase__panel,.dcas-showcase__caption{transition:none}}
+
+/* Paleta DCAS: contraste institucional, logo em evidência e menos branco puro. */
+:root{--navy:#12313b;--blue:#2f7f83;--orange:#f1a16a;--cream:#eef3f1;--line:#c9d8d5}
+body{background:#e7efec;color:var(--navy)}
+.new-header{background:linear-gradient(90deg,rgba(8,31,39,.99),rgba(14,48,58,.97) 62%,rgba(14,48,58,.91));border-bottom-color:#ffffff2c;box-shadow:0 8px 28px #061a2152;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.new-header .brand{min-height:72px;padding:8px 0 8px 15px;border-left:3px solid var(--orange)}
+.new-header .brand img{filter:drop-shadow(0 4px 10px #00000070)}
+.new-header .brand>span{color:#fff}.new-header .brand small{color:#b9d3d0}
+.cinematic{background:#0b252e}.hero-shade{background:linear-gradient(90deg,rgba(5,27,35,.9) 0%,rgba(5,27,35,.64) 42%,rgba(5,27,35,.18) 76%),linear-gradient(0deg,rgba(5,27,35,.88),transparent 45%,rgba(5,27,35,.35))}
+.service-ribbon{background:linear-gradient(90deg,#102f39,#17454d)}
+.kiln-section,.services,.about{background:#e4eeeb}.service{background:#f4f8f7;border-color:#d7e2df}.service:hover{border-color:var(--blue)}.service.active{background:#133b44}
+.action-plan{background:#dce9e5;border-color:#bfd3ce}.action-plan-dot{border-color:#dce9e5}.action-plan-rail{background:#a9cfca}
+.dcas-differentials{background:#e8f1ef}.dcas-differentials::before{background:radial-gradient(circle at 88% 0,#cfe2de 0,transparent 34%)}
+.dcas-showcase{background:linear-gradient(135deg,#f7faf9,#e7f0ed);border-color:#cbdcd8;box-shadow:0 24px 65px #12313b16}.dcas-showcase__option:hover,.dcas-showcase__option:focus-visible{background:#dce9e5}.dcas-showcase__option.is-active{background:linear-gradient(135deg,#dce9e5,#c5d9d4)}
+.contact{background:linear-gradient(135deg,#102f39,#164550)}.career{background:#ccddd8}
+footer{background:#0d2932;color:#fff}footer .footer-top p,footer .footer-bottom{color:#bfd4cf}footer .footer-bottom{border-color:#ffffff24}footer a:hover{color:var(--orange)}
