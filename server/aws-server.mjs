@@ -1,15 +1,16 @@
 import http from 'node:http';
-import fs from 'node:fs/promises';
+import fs from 'node:fs';
+import fsp from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import crypto from 'node:crypto';
 import { execFile, spawn } from 'node:child_process';
 import { promisify } from 'node:util';
-import { pathToFileURL } from 'node:url';
 
 const execFileAsync = promisify(execFile);
 
 const ROOT = path.resolve(import.meta.dirname, '..');
+const PUBLIC_DIR = path.join(ROOT, 'public');
 const HOST = process.env.HOST || '127.0.0.1';
 const PORT = Number(process.env.PORT || 3000);
 const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(ROOT, '.local-data'));
@@ -19,6 +20,28 @@ const DEPLOY_WEBHOOK_SECRET = process.env.DEPLOY_WEBHOOK_SECRET || '';
 const COOKIE_NAME = 'dcas_session';
 const MAX_BODY_BYTES = 10 * 1024 * 1024; // 10 MB (uploads allow up to 8 MB)
 const SESSION_TTL_SECONDS = 12 * 60 * 60; // 12 hours
+
+const MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.gif': 'image/gif',
+  '.ico': 'image/x-icon',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2',
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
+  '.pdf': 'application/pdf',
+  '.mp4': 'video/mp4',
+  '.webm': 'video/webm'
+};
 
 // CLI helper: node server/aws-server.mjs --hash-password "SuaSenhaForte"
 if (process.argv[2] === '--hash-password') {
@@ -119,6 +142,59 @@ function recordLoginFailure(ip) {
   }
 }
 
+// Load worker/index.js reading public/ directly from disk (no 21 MB base64 bundle in RAM).
+async function loadWorkerDirect() {
+  const assets = {};
+  async function scanPublic(dir, relBase) {
+    const entries = await fsp.readdir(dir, { withFileTypes: true });
+    for (const entry of entries) {
+      const full = path.join(dir, entry.name);
+      const rel = relBase ? `${relBase}/${entry.name}` : entry.name;
+      if (entry.isDirectory()) {
+        await scanPublic(full, rel);
+      } else if (entry.isFile()) {
+        const ext = path.extname(entry.name).toLowerCase();
+        assets[rel] = { type: MIME_TYPES[ext] || 'application/octet-stream' };
+      }
+    }
+  }
+  await scanPublic(PUBLIC_DIR, '');
+
+  globalThis.__DCAS_ASSET_BYTES__ = key => {
+    if (!Object.prototype.hasOwnProperty.call(assets, key)) {
+      throw new Error(`Asset not found: ${key}`);
+    }
+    const buf = fs.readFileSync(path.join(PUBLIC_DIR, key));
+    return new Uint8Array(buf.buffer, buf.byteOffset, buf.byteLength);
+  };
+
+  const [analyticsJs, knowledgeJson, coverageHtml, indexHtml, workerJs, clientsHtml] = await Promise.all([
+    fsp.readFile(path.join(ROOT, 'worker', 'analytics.js'), 'utf8'),
+    fsp.readFile(path.join(ROOT, 'worker', 'knowledge-documents.json'), 'utf8'),
+    fsp.readFile(path.join(ROOT, 'worker', 'coverage.html'), 'utf8'),
+    fsp.readFile(path.join(PUBLIC_DIR, 'index.html'), 'utf8'),
+    fsp.readFile(path.join(ROOT, 'worker', 'index.js'), 'utf8'),
+    fsp.readFile(path.join(ROOT, 'worker', 'clients.html'), 'utf8')
+  ]);
+
+  const actionPlanMatch = indexHtml.match(/<!-- Plano em ação -->\s*(<section\b[\s\S]*?<\/section>)/);
+  const actionPlan = actionPlanMatch ? actionPlanMatch[1] : '';
+
+  const source = [
+    analyticsJs,
+    `const CLIENT_LOGOS=${JSON.stringify(clientsHtml)};`,
+    `const ACTION_PLAN=${JSON.stringify(actionPlan)};`,
+    `const DOCUMENT_KNOWLEDGE=${JSON.stringify(JSON.parse(knowledgeJson))};`,
+    `const COVERAGE_MAP=${JSON.stringify(coverageHtml)};`,
+    `const ASSETS=${JSON.stringify(assets)};`,
+    'function assetBytes(key){return globalThis.__DCAS_ASSET_BYTES__(key);}',
+    workerJs
+  ].join('\n');
+
+  const mod = await import('data:text/javascript;base64,' + Buffer.from(source, 'utf8').toString('base64'));
+  return { worker: mod.default, assets };
+}
+
 function createFsBucket(baseDir) {
   const objectsDir = path.join(baseDir, 'objects');
   const metaDir = path.join(baseDir, 'meta');
@@ -147,7 +223,7 @@ function createFsBucket(baseDir) {
 
   async function readMeta(rel) {
     try {
-      const raw = await fs.readFile(path.join(metaDir, rel + '.json'), 'utf8');
+      const raw = await fsp.readFile(path.join(metaDir, rel + '.json'), 'utf8');
       return JSON.parse(raw);
     } catch (err) {
       if (err?.code === 'ENOENT') return null;
@@ -161,7 +237,7 @@ function createFsBucket(baseDir) {
       const meta = await readMeta(rel);
       if (!meta) return null;
       try {
-        const buf = await fs.readFile(path.join(objectsDir, rel));
+        const buf = await fsp.readFile(path.join(objectsDir, rel));
         return {
           body: new Uint8Array(buf),
           etag: meta.etag,
@@ -204,15 +280,15 @@ function createFsBucket(baseDir) {
 
         const objPath = path.join(objectsDir, rel);
         const metaPath = path.join(metaDir, rel + '.json');
-        await fs.mkdir(path.dirname(objPath), { recursive: true });
-        await fs.mkdir(path.dirname(metaPath), { recursive: true });
+        await fsp.mkdir(path.dirname(objPath), { recursive: true });
+        await fsp.mkdir(path.dirname(metaPath), { recursive: true });
 
         const tmpObj = `${objPath}.${crypto.randomBytes(6).toString('hex')}.tmp`;
         const tmpMeta = `${metaPath}.${crypto.randomBytes(6).toString('hex')}.tmp`;
-        await fs.writeFile(tmpObj, buf);
-        await fs.rename(tmpObj, objPath);
-        await fs.writeFile(tmpMeta, JSON.stringify(meta));
-        await fs.rename(tmpMeta, metaPath);
+        await fsp.writeFile(tmpObj, buf);
+        await fsp.rename(tmpObj, objPath);
+        await fsp.writeFile(tmpMeta, JSON.stringify(meta));
+        await fsp.rename(tmpMeta, metaPath);
 
         return { etag };
       });
@@ -223,7 +299,7 @@ function createFsBucket(baseDir) {
       async function walk(dir, relBase) {
         let entries;
         try {
-          entries = await fs.readdir(dir, { withFileTypes: true });
+          entries = await fsp.readdir(dir, { withFileTypes: true });
         } catch (err) {
           if (err?.code === 'ENOENT') return;
           throw err;
@@ -350,7 +426,7 @@ function opsPageHtml(email) {
       <span id="webhook-badge" class="badge warn">Webhook GitHub: verificando...</span>
     </div>
     <p style="margin:8px 0 0;font-size:13px;color:#475569">
-      Atualizar do GitHub executa <code>git pull</code>, reconstrói o pacote com <code>build-cms.py</code> e reinicia o serviço automaticamente. Os dados editados no Studio (<code>/var/lib/dcas-data</code>) são preservados.
+      Atualizar do GitHub executa <code>git pull</code> e reinicia o serviço automaticamente. Os dados editados no Studio (<code>/var/lib/dcas-data</code>) são preservados.
     </p>
     <div class="actions">
       <button id="btn-deploy" class="btn-primary" onclick="runDeploy()">Atualizar do GitHub (Deploy)</button>
@@ -375,7 +451,8 @@ function showOut(text){ out.hidden = false; out.textContent = text; }
 
 async function loadStatus(){
   const r = await fetch('/api/ops/status');
-  if (!r.ok) { location.href = '/login?next=/ops'; return; }
+  if (r.status === 401 || r.status === 403) { location.href = '/login?next=/ops'; return false; }
+  if (!r.ok) return false;
   const d = await r.json();
   document.getElementById('metrics').innerHTML = [
     ['Versão (Git)', d.gitCommit || '—', d.gitBranch ? ('Branch: ' + d.gitBranch + (d.gitMessage ? ' · ' + d.gitMessage : '')) : ''],
@@ -386,26 +463,46 @@ async function loadStatus(){
   const wb = document.getElementById('webhook-badge');
   wb.textContent = d.webhookConfigured ? 'Deploy automático GitHub: Ativo' : 'Deploy automático GitHub: Não configurado';
   wb.className = 'badge' + (d.webhookConfigured ? '' : ' warn');
+  return true;
 }
 
 async function loadLogs(){
   const el = document.getElementById('logs');
   el.textContent = 'Carregando logs...';
-  const r = await fetch('/api/ops/logs');
-  const d = await r.json();
-  el.textContent = d.logs || d.error || 'Sem logs.';
+  try {
+    const r = await fetch('/api/ops/logs');
+    if (!r.ok) return;
+    const d = await r.json();
+    el.textContent = d.logs || d.error || 'Sem logs.';
+  } catch {}
+}
+
+async function waitForReconnect(baseMsg){
+  for (let i = 1; i <= 15; i++) {
+    await new Promise(r => setTimeout(r, 1200));
+    try {
+      const ok = await loadStatus();
+      if (ok) {
+        await loadLogs();
+        showOut(baseMsg + '\\n\\nServidor online novamente!');
+        return;
+      }
+    } catch {}
+  }
+  showOut(baseMsg + '\\n\\nO servidor demorou para responder. Clique em "Atualizar Status".');
 }
 
 async function runDeploy(){
-  if (!confirm('Deseja puxar as atualizações do GitHub, gerar o build e reiniciar o servidor agora?')) return;
+  if (!confirm('Deseja puxar as atualizações do GitHub e reiniciar o servidor agora?')) return;
   const btn = document.getElementById('btn-deploy');
   btn.disabled = true;
-  showOut('Executando git pull e build-cms.py... aguarde.');
+  showOut('Executando git pull... aguarde.');
   try {
     const r = await fetch('/api/ops/deploy', { method: 'POST', headers: { 'X-DCAS-Ops': '1' } });
     const d = await r.json();
-    showOut((d.ok ? 'SUCESSO! O servidor está reiniciando (aguarde 5s)...\\n\\n' : 'ERRO:\\n\\n') + (d.output || d.error || ''));
-    if (d.ok) setTimeout(() => loadAll(), 5000);
+    const msg = (d.ok ? 'SUCESSO! Reiniciando servidor e reconectando...\\n\\n' : 'ERRO:\\n\\n') + (d.output || d.error || '');
+    showOut(msg);
+    if (d.ok) await waitForReconnect(msg);
   } catch (e) {
     showOut('Erro de comunicação: ' + e.message);
   } finally {
@@ -415,11 +512,12 @@ async function runDeploy(){
 
 async function runRestart(){
   if (!confirm('Reiniciar o serviço dcas-site agora?')) return;
-  showOut('Reiniciando servidor... aguarde 5 segundos.');
+  const msg = 'Reiniciando servidor... reconectando automaticamente.';
+  showOut(msg);
   try {
     await fetch('/api/ops/restart', { method: 'POST', headers: { 'X-DCAS-Ops': '1' } });
   } catch {}
-  setTimeout(() => loadAll(), 5000);
+  await waitForReconnect(msg);
 }
 
 function loadAll(){ loadStatus(); loadLogs(); }
@@ -454,8 +552,7 @@ async function executeDeploy() {
   try {
     const steps = [
       ['git', ['fetch', 'origin', 'main']],
-      ['git', ['pull', '--ff-only', 'origin', 'main']],
-      ['python3', ['scripts/build-cms.py']]
+      ['git', ['pull', '--ff-only', 'origin', 'main']]
     ];
     for (const [cmd, args] of steps) {
       log.push(`$ ${cmd} ${args.join(' ')}`);
@@ -465,9 +562,8 @@ async function executeDeploy() {
         return { ok: false, status: 500, output: log.join('\n') };
       }
     }
-    log.push('\nBuild concluído. Reiniciando serviço via systemd...');
-    // systemd (Restart=always) brings the process back up with the new bundle in ~3s.
-    setTimeout(() => process.exit(0), 800);
+    log.push('\nAtualização concluída. Reiniciando serviço via systemd...');
+    setTimeout(() => process.exit(0), 600);
     return { ok: true, status: 200, output: log.join('\n') };
   } finally {
     deployInProgress = false;
@@ -547,16 +643,7 @@ function sendJson(res, status, data) {
 }
 
 async function start() {
-  const bundlePath = path.join(ROOT, 'dist', 'server', 'index.js');
-  try {
-    await fs.access(bundlePath);
-  } catch {
-    console.error('Arquivo dist/server/index.js não encontrado. Execute: python3 scripts/build-cms.py');
-    process.exit(1);
-  }
-
-  const workerModule = await import(pathToFileURL(bundlePath).href);
-  const worker = workerModule.default;
+  const { worker, assets } = await loadWorkerDirect();
   const bucket = createFsBucket(DATA_DIR);
   const env = {
     BUCKET: bucket,
@@ -574,6 +661,27 @@ async function start() {
       const url = new URL(req.url || '/', origin);
       const isHttps = origin.startsWith('https://');
       const clientIp = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').toString().split(',')[0].trim();
+
+      // Fast-path: stream static non-HTML assets directly from public/ without buffering in worker
+      if ((req.method === 'GET' || req.method === 'HEAD') && url.pathname.startsWith('/assets/')) {
+        const assetKey = decodeURIComponent(url.pathname.slice(1));
+        if (Object.prototype.hasOwnProperty.call(assets, assetKey)) {
+          const fullPath = path.join(PUBLIC_DIR, assetKey);
+          const stat = await fsp.stat(fullPath);
+          res.writeHead(200, {
+            'Content-Type': assets[assetKey].type,
+            'Content-Length': stat.size,
+            'Cache-Control': 'public, max-age=3600',
+            'X-Content-Type-Options': 'nosniff'
+          });
+          if (req.method === 'HEAD') {
+            res.end();
+          } else {
+            fs.createReadStream(fullPath).pipe(res);
+          }
+          return;
+        }
+      }
 
       // GitHub Actions webhook endpoint (authenticated via DEPLOY_WEBHOOK_SECRET)
       if (url.pathname === '/api/ops/webhook-deploy') {
@@ -663,11 +771,11 @@ async function start() {
         }
         if (action === 'restart' && req.method === 'POST') {
           sendJson(res, 200, { ok: true, message: 'Reiniciando servidor...' });
-          setTimeout(() => process.exit(0), 500);
+          setTimeout(() => process.exit(0), 400);
           return;
         }
         if (action === 'backup' && req.method === 'GET') {
-          await fs.mkdir(DATA_DIR, { recursive: true });
+          await fsp.mkdir(DATA_DIR, { recursive: true });
           const stamp = new Date().toISOString().slice(0, 10);
           res.writeHead(200, {
             'Content-Type': 'application/gzip',
@@ -725,7 +833,8 @@ async function start() {
   });
 
   server.listen(PORT, HOST, () => {
-    console.log(`DCAS server rodando em http://${HOST}:${PORT} (dados em ${DATA_DIR})`);
+    const rssMb = Math.round(process.memoryUsage().rss / 1024 / 1024);
+    console.log(`DCAS server rodando em http://${HOST}:${PORT} (dados em ${DATA_DIR}, RAM: ${rssMb} MB)`);
   });
 }
 
