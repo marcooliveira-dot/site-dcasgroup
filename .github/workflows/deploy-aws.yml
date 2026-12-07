@@ -1,0 +1,37 @@
+name: Deploy AWS Ubuntu
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aws-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Disparar atualização no servidor AWS
+        env:
+          AWS_DEPLOY_URL: ${{ secrets.AWS_DEPLOY_URL }}
+          AWS_DEPLOY_TOKEN: ${{ secrets.AWS_DEPLOY_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "$AWS_DEPLOY_URL" ] || [ -z "$AWS_DEPLOY_TOKEN" ]; then
+            echo "::error::Configure os secrets AWS_DEPLOY_URL e AWS_DEPLOY_TOKEN antes de publicar na AWS."
+            exit 1
+          fi
+          case "$AWS_DEPLOY_URL" in
+            https://*) ;;
+            *) echo "::error::AWS_DEPLOY_URL deve usar HTTPS."; exit 1 ;;
+          esac
+          curl -fsS -X POST "${AWS_DEPLOY_URL%/}/api/ops/webhook-deploy" \
+            -H "Authorization: Bearer ${AWS_DEPLOY_TOKEN}" \
+            --connect-timeout 15 --max-time 180
+          echo ""
