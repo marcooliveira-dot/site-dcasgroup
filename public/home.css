@@ -83,3 +83,11 @@ body{background:#e7efec;color:var(--navy)}
 .dcas-showcase{background:linear-gradient(135deg,#f7faf9,#e7f0ed);border-color:#cbdcd8;box-shadow:0 24px 65px #12313b16}.dcas-showcase__option:hover,.dcas-showcase__option:focus-visible{background:#dce9e5}.dcas-showcase__option.is-active{background:linear-gradient(135deg,#dce9e5,#c5d9d4)}
 .contact{background:linear-gradient(135deg,#102f39,#164550)}.career{background:#ccddd8}
 footer{background:#0d2932;color:#fff}footer .footer-top p,footer .footer-bottom{color:#bfd4cf}footer .footer-bottom{border-color:#ffffff24}footer a:hover{color:var(--orange)}
+
+/* Textura prismática: acento visual para a área de diferenciais, sem reduzir a leitura. */
+.dcas-differentials{position:relative;isolation:isolate;background:#e8f1ef!important}
+.dcas-differentials::before{inset:-2rem -9% -3rem 42%;background:url("assets/dcas-prismatic-flow.png") center/cover no-repeat!important;opacity:.82;filter:saturate(.9);z-index:0}
+.dcas-differentials::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#e8f1efff 0%,#e8f1efef 30%,#e8f1ef9e 56%,#e8f1ef22 100%);pointer-events:none;z-index:1}
+.dcas-differentials__heading,.dcas-showcase{position:relative;z-index:2}
+@media(max-width:860px){.dcas-differentials::before{inset:10rem -18% -2rem 16%;opacity:.52}.dcas-differentials::after{background:linear-gradient(180deg,#e8f1efff 0%,#e8f1efd9 48%,#e8f1ef72 100%)}}
+@media(max-width:620px){.dcas-differentials::before{inset:12rem -40% -3rem -12%;opacity:.43}.dcas-differentials::after{background:linear-gradient(180deg,#e8f1efff 0%,#e8f1efe8 48%,#e8f1ef8f 100%)}}
