@@ -84,18 +84,10 @@ body{background:#e7efec;color:var(--navy)}
 .contact{background:linear-gradient(135deg,#102f39,#164550)}.career{background:#ccddd8}
 footer{background:#0d2932;color:#fff}footer .footer-top p,footer .footer-bottom{color:#bfd4cf}footer .footer-bottom{border-color:#ffffff24}footer a:hover{color:var(--orange)}
 
-/* Textura prismática: acento visual para a área de diferenciais, sem reduzir a leitura. */
-.dcas-differentials{position:relative;isolation:isolate;background:#e8f1ef!important}
-.dcas-differentials::before{inset:-2rem -9% -3rem 42%;background:url("assets/dcas-prismatic-flow.png") center/cover no-repeat!important;opacity:.82;filter:saturate(.9);z-index:0}
-.dcas-differentials::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#e8f1efff 0%,#e8f1efef 30%,#e8f1ef9e 56%,#e8f1ef22 100%);pointer-events:none;z-index:1}
-.dcas-differentials__heading,.dcas-showcase{position:relative;z-index:2}
-@media(max-width:860px){.dcas-differentials::before{inset:10rem -18% -2rem 16%;opacity:.52}.dcas-differentials::after{background:linear-gradient(180deg,#e8f1efff 0%,#e8f1efd9 48%,#e8f1ef72 100%)}}
-@media(max-width:620px){.dcas-differentials::before{inset:12rem -40% -3rem -12%;opacity:.43}.dcas-differentials::after{background:linear-gradient(180deg,#e8f1efff 0%,#e8f1efe8 48%,#e8f1ef8f 100%)}}
-
-/* Faixa prismática: do mapa até o rodapé, sobre uma base branca e leve. */
-.dcas-coverage,.clients-section,.action-plan,.process,.dcas-differentials,.contact,.career,footer{background-color:#fff!important;background-image:linear-gradient(105deg,#fffffff5 0%,#ffffffdf 48%,#ffffffb8 100%),url("assets/dcas-prismatic-flow.png")!important;background-repeat:no-repeat!important;background-size:cover!important;background-position:center!important}
+/* Fundo azul contínuo, mantendo a leitura sobre as áreas claras. */
+main{background:linear-gradient(180deg,#f5f9fd 12%,#e8f1f9 42%,#cbdff0 72%,#b7d1e7 100%)}
+.dcas-coverage,.clients-section,.action-plan,.process,.dcas-differentials,.contact,.career{background:transparent!important}
 .dcas-differentials::before,.dcas-differentials::after{display:none}
-.dcas-coverage{background-position:center 38%!important}.clients-section{background-position:center 49%!important}.action-plan{background-position:center 58%!important}.process{background-position:center 63%!important}.dcas-differentials{background-position:center 68%!important}.contact{background-position:center 74%!important}.career,footer{background-position:center 82%!important}
-.contact{color:#142a3a!important}.contact h2,.contact .contact-phone,.contact .contact-email,.contact .locations{color:#142a3a!important}.contact .eyebrow,.contact p{color:#557184!important}.contact form{background:#fffffff0!important;box-shadow:0 20px 55px #142a3a1c}
-footer{color:#142a3a!important}footer .footer-top p,footer .footer-bottom{color:#557184!important;border-color:#142a3a20!important}footer a{color:#142a3a!important}footer a:hover{color:#c9297c!important}
-@media(max-width:760px){.dcas-coverage,.clients-section,.action-plan,.process,.dcas-differentials,.contact,.career,footer{background-size:auto 145%!important}.contact form{background:#ffffffed!important}}
+.contact{color:#142a3a!important}.contact h2,.contact .contact-phone,.contact .contact-email,.contact .locations{color:#142a3a!important}.contact .eyebrow,.contact p{color:#46647a!important}.contact form{background:#fffffff0!important;box-shadow:0 20px 55px #142a3a1c}
+footer{background:linear-gradient(135deg,#b7d1e7,#dceaf6)!important;color:#142a3a!important}
+footer .footer-top p,footer .footer-bottom{color:#46647a!important;border-color:#142a3a20!important}footer a{color:#142a3a!important}footer a:hover{color:#b8652c!important}
