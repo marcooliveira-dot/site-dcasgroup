@@ -96,3 +96,10 @@ As seis imagens e o PDF embutidos foram extraídos para `public/assets/produtos/
 A API usa a sessão administrativa já existente, valida origem e cabeçalho próprio nas alterações do painel e exige uma credencial independente por aparelho nas consultas. O pareamento usa código aleatório de uso único com 10 minutos de validade e limite de tentativas por IP. Comandos possuem autor, confirmação e validade de 5 minutos. Não há execução de shell, controle de tela ou implantação de APK remotamente. A versão 1.3 adiciona inventário restrito ao Dcas Code e Ponto DCAS, abertura remota desses apps e retorno ao quiosque. Um serviço nativo com notificação mantém a conexão durante a troca entre os apps, sujeito às restrições de energia e funcionamento do Android. Pacotes e certificados dos APKs autorizados são verificados no tablet; o backend limita os comandos a esses dois destinos.
 
 Validação: `node scripts/check-device-control.mjs`. Inclui pareamento, autenticação, CSRF, confirmação, reenvio, expiração, persistência e revogação. O app deve ser validado no modelo de tablet da empresa; compilar o APK não substitui o teste físico de quiosque e de reinício.
+
+
+## Edição visual das imagens
+
+No Studio, selecione Home e abra a aba Imagens. O inspetor permite trocar o arquivo/endereço, ajustar largura em pixels ou porcentagem, altura em pixels ou porcentagem da tela, proporção, recorte, enquadramento e formato retangular, arredondado ou circular. Os ajustes são aplicados na prévia e entram no site ao publicar. Medidas em pixels respeitam a largura disponível; confira a prévia de celular. “Restaurar tamanho e formato do layout” remove os ajustes inline desses atributos, permitindo recuperar as regras do layout via CSS; a ação pode ser desfeita.
+
+`public/admin-images.js` valida os limites das medidas e só altera campos editados, preservando o enquadramento original quando se troca apenas a foto ou a descrição. Fotos do carrossel selecionadas na aba Imagens ficam visíveis na prévia para facilitar o ajuste; esse destaque não é publicado. A edição modifica a exibição, sem converter ou recortar permanentemente o arquivo enviado.
