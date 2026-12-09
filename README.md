@@ -75,3 +75,7 @@ O dashboard interno mostra os últimos 30 dias no horário de Brasília. Registr
 - **Formulários:** orçamento e candidatura preparam e-mail; o visitante anexa arquivos e conclui o envio no aplicativo de e-mail.
 
 A Danilô ainda não consulta dados individuais do ERP nem entrega holerites. Essa integração depende de autenticação e autorização no sistema de origem.
+
+## Decoração sazonal
+
+`public/holiday.js` e `public/holiday.css` exibem luzes no cabeçalho e uma mensagem de Natal na Home durante dezembro e até 6 de janeiro. Não usam armazenamento nem chamadas externas; respeitam a preferência por menos movimento. Fora desse período não inserem a decoração.

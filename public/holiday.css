@@ -1,0 +1,10 @@
+/* Christmas accents complement the DCAS blue palette without covering controls. */
+.dcas-holiday-lights{position:absolute;z-index:0;left:0;right:0;bottom:-16px;height:18px;display:flex;align-items:flex-start;justify-content:space-around;border-top:1px solid #e7c67b80;pointer-events:none;overflow:visible}
+.dcas-holiday-lights span{position:relative;width:5px;height:9px;margin-top:3px;border-radius:45% 45% 50% 50%;background:#ffe6a4;box-shadow:0 0 7px #ffdb8599,0 0 15px #ffdb8538;animation:dcas-holiday-glow 5s ease-in-out infinite;animation-delay:calc(var(--bulb-step)*-1.2s)}
+.dcas-holiday-lights span::before{content:"";position:absolute;left:2px;top:-4px;width:1px;height:4px;background:#e7c67b99}
+.dcas-holiday-lights span:nth-child(3n){background:#d0ecff;box-shadow:0 0 7px #b8dfff99,0 0 15px #b8dfff38}
+.dcas-holiday-greeting{position:absolute;z-index:2;left:7%;bottom:28px;display:flex;align-items:center;gap:12px;max-width:calc(100% - 180px);padding:12px 18px 12px 13px;border:1px solid #edcd8c70;border-radius:18px;background:linear-gradient(135deg,#102f4ee8,#183b59d9);box-shadow:0 8px 24px #06182c26;backdrop-filter:blur(8px);color:#fff}
+.dcas-holiday-greeting svg{flex-shrink:0}.dcas-holiday-greeting div{display:grid;gap:4px}.dcas-holiday-greeting strong{font:600 20px/1.2 Manrope,sans-serif;letter-spacing:-.02em;color:#ffe2a1}.dcas-holiday-greeting span{font:400 14px/1.5 'DM Sans',sans-serif;color:#f1f7fc}
+@keyframes dcas-holiday-glow{0%,100%{opacity:.7}50%{opacity:1}}
+@media(max-width:600px){.dcas-holiday-lights span:nth-child(even){visibility:hidden}.dcas-holiday-greeting{left:6%;bottom:22px;max-width:calc(100% - 145px);padding:10px 12px;gap:8px;border-radius:14px}.dcas-holiday-greeting svg{width:28px;height:38px}.dcas-holiday-greeting strong{font-size:17px}.dcas-holiday-greeting span{font-size:13px;line-height:1.4}}
+@media(prefers-reduced-motion:reduce){.dcas-holiday-lights span{animation:none;opacity:1}}
