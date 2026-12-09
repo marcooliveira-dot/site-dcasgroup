@@ -98,3 +98,10 @@ for(let pass=0;pass<2;pass++){
  r=await call('/api/editor/page?name=index.html','PUT',JSON.stringify({html:page.html}),{'If-Match':page.etag});assert.equal(r.status,200);
 }
 console.log('Recursos compartilhados: caminhos relativos, atributos variados e republicações sem scripts/estilos duplicados; código personalizado preservado: OK.');
+
+// Remove the obsolete painted rocket without altering the saved map/theme.
+r=await call('/api/editor/page?name=index.html');const rocketTag=(await r.json()).etag;
+const rocketPage='<html><head><style id="dcas-brand-tail">.brand{color:blue}.danilo-rocket-wrap .danilo-return img{opacity:0!important}.danilo-rocket-wrap .danilo-return::after{background:pink!important}.contact{color:navy}</style><style id="dcas-map-light-and-rocket">.map-state{fill:blue}.danilo-rocket-wrap .danilo-return::before,.danilo-rocket-wrap .danilo-return::after{content:"";mask:url("/assets/danilo-foguete.png")}</style></head><body><main>Conteúdo do Studio</main></body></html>';
+r=await call('/api/editor/page?name=index.html','PUT',JSON.stringify({html:rocketPage}),{'If-Match':rocketTag});assert.equal(r.status,200);
+r=await call('/');const cleanRocket=await r.text();assert.doesNotMatch(cleanRocket,/background:pink|opacity:0|mask:url/);assert.match(cleanRocket,/\.brand\{color:blue\}/);assert.match(cleanRocket,/\.map-state\{fill:blue\}/);assert.match(cleanRocket,/Conteúdo do Studio/);assert.match(cleanRocket,/danilo.css\?v=rocket3/);
+console.log('Foguete: pintura antiga removida; estilos do mapa e conteúdo do Studio preservados: OK.');

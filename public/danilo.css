@@ -16,8 +16,8 @@
 .danilo-return{display:flex;align-items:center;justify-content:center;width:84px;height:112px;padding:0;border:0;background:none;touch-action:manipulation}
 .danilo-return img{width:80px;height:108px;object-fit:contain;filter:drop-shadow(0 5px 5px #102c3c24);animation:danilo-orbit 3.6s ease-in-out infinite;transform-origin:center;transition:filter .2s ease}
 .danilo-return:hover img{filter:drop-shadow(0 6px 8px #173a4345)}
-.danilo-rocket-chat{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;width:fit-content;min-width:78px;margin:2px auto 0;border:1px solid #ffffffd9;border-radius:24px;background:linear-gradient(145deg,#244e55,#15383f);color:#fff;padding:8px 12px;font-size:14px!important;font-weight:600!important;line-height:1.2;box-shadow:0 4px 12px #173a432b;transition:background .2s,box-shadow .2s;touch-action:manipulation}
-.danilo-rocket-chat:hover{background:#285960;box-shadow:0 5px 16px #173a433d}
+.danilo-rocket-chat{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;width:fit-content;min-width:78px;margin:2px auto 0;border:1px solid #ffffffd9;border-radius:24px;background:linear-gradient(145deg,#409bdf,#164a93);color:#fff;padding:8px 12px;font-size:14px!important;font-weight:600!important;line-height:1.2;box-shadow:0 4px 12px #173a432b;transition:background .2s,box-shadow .2s;touch-action:manipulation}
+.danilo-rocket-chat:hover{background:linear-gradient(145deg,#328bd0,#123d7b);box-shadow:0 5px 16px #173a433d}
 .danilo-rocket-chat svg{flex-shrink:0;opacity:.9}
 .danilo-return:focus-visible,.danilo-rocket-chat:focus-visible{outline:3px solid #edaa77;outline-offset:4px;border-radius:24px}
 .rocket-launching .danilo-return img{animation:danilo-liftoff .8s ease-in forwards}
@@ -28,3 +28,8 @@
 @media(prefers-reduced-motion:reduce){.danilo-return img,.rocket-launching .danilo-return img{animation:none!important;transition:none}.danilo-rocket-chat{transition:none}}
 
 .danilo-handoff{display:grid;gap:7px;margin:10px 0}.danilo-handoff p{margin:0;font-weight:600}.danilo-handoff .danilo-whatsapp{display:block!important;padding:10px 12px;border-radius:12px;background:#173a43;color:#fff!important;text-decoration:none;font-size:12px}.danilo-handoff small{font-size:10px;line-height:1.5;color:#536d70}.danilo-whatsapp:focus-visible{outline:3px solid #ee974d;outline-offset:2px}
+
+/* Keep the actual blue artwork visible, including in older Studio pages. */
+#danilo-widget .danilo-return{position:relative;background:transparent!important;box-shadow:none!important}
+#danilo-widget .danilo-return::before,#danilo-widget .danilo-return::after{content:none!important;display:none!important;background:none!important;mask:none!important;-webkit-mask:none!important}
+#danilo-widget .danilo-return img{opacity:1!important;mix-blend-mode:normal;filter:drop-shadow(0 5px 5px #102c3c24)!important}

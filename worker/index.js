@@ -40,6 +40,8 @@ function localAssetName(tag,attribute){
  return value.replace(/^\//,'').split('?')[0];
 }
 function stripMenu(html){
+ // Older Studio themes painted a second rocket over the real image.
+ html=html.replace(/(<style\b[^>]*\bid=["'](?:dcas-brand-tail|dcas-map-light-and-rocket)["'][^>]*>)([\s\S]*?)(<\/style>)/gi,(_,open,css,close)=>open+css.replace(/[^{}]*\.danilo-return[^{}]*\{[^{}]*\}/g,'')+close);
  return html.replace(/<link\b[^>]*>/gi,tag=>sharedStyles.has(localAssetName(tag,'href'))?'':tag)
   .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,tag=>sharedScripts.has(localAssetName(tag,'src'))?'':tag)
   .replace(/<style\b[^>]*\bid=["']dcas-menu-icon-style["'][^>]*>[\s\S]*?<\/style>/gi,'')
@@ -57,7 +59,7 @@ function withMenu(html,records){
   const brandContent=content.replace(/href="\/?clients\.css(?:\?[^"<>]*)?"/g,'href="/clients.css?v=brand3"');
   const portalContent=brandContent.replace(/Portal do cliente/gi,'Portal do colaborador').replace(/https:\/\/dcasgroup\.com\/Publicacao\.aspx\?id=641041/g,'/portal-colaborador.html');
   const ordered=portalContent.replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/i,n=>{const contact=/<a\b(?=[^>]*href="[^"]*#contato")[^>]*>/;return (contact.test(n)?n.replace(contact,match=>portal+match):n.replace('</nav>',portal+'</nav>')).replace('</nav>',links+'</nav>')});
-  const pageAssets=mapAssets+'<link rel="stylesheet" href="/mop-menu.css?v=hamburger3"><script src="/mop-menu.js?v=cleanup1" defer></script><link rel="stylesheet" href="/danilo.css?v=rocket2"><script src="/danilo.js?v=rocket2" defer></script><link rel="stylesheet" href="/privacy.css?v=footer3"><script src="/privacy.js?v=footer2" defer></script><link rel="stylesheet" href="/i18n.css?v=after-menu3"><script src="/i18n.js?v=interactive7" defer></script>';
+  const pageAssets=mapAssets+'<link rel="stylesheet" href="/mop-menu.css?v=hamburger3"><script src="/mop-menu.js?v=cleanup1" defer></script><link rel="stylesheet" href="/danilo.css?v=rocket3"><script src="/danilo.js?v=rocket3" defer></script><link rel="stylesheet" href="/privacy.css?v=footer3"><script src="/privacy.js?v=footer2" defer></script><link rel="stylesheet" href="/i18n.css?v=after-menu3"><script src="/i18n.js?v=interactive7" defer></script>';
   return ordered.replace(/src="(\/?)assets\/logo\.jpg"/g,'src="$1assets/dcas-simbolo-transparente.png"').replace(/src="\/?app\.js(?:\?[^"<>]*)?"/g,'src="/app.js?v=media5"').replace(/href="\/?home\.css(?:\?[^"<>]*)?"/g,'href="/home.css?v=blue3"').replace('</body>',pageAssets+'</body>');
 }
 
