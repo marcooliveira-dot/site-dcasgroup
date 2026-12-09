@@ -79,3 +79,9 @@ A Danilô ainda não consulta dados individuais do ERP nem entrega holerites. Es
 ## Decoração sazonal
 
 `public/holiday.js` e `public/holiday.css` exibem luzes e uma placa HOHOHO no cabeçalho, além de neve leve durante dezembro e até 6 de janeiro. A Danilô usa `public/assets/danilo-natal.png` no mesmo período, retornando à roupa habitual depois. Não usam armazenamento nem chamadas externas; a neve é ocultada com preferência por menos movimento e pausada quando a página fica em segundo plano. Fora desse período não inserem a decoração.
+
+## Produtos e copo medidor
+
+`/produtos.html` é uma página editável do Studio e aparece como Produtos no menu. `/produtos-epi.html` redireciona para ela. O copo e o balde interativos do HTML fornecido estão em `public/copo-medidor.html` e `public/copo-medidor.js`, em um iframe isolado que permite scripts e o download do plano. O redimensionamento troca apenas a altura, validando a janela de origem.
+
+As seis imagens e o PDF embutidos foram extraídos para `public/assets/produtos/`. As proporções originais do plano DCAS × FA foram preservadas: hipoclorito 1 parte de produto para 20 de água, desinfetante 1 para 5 na manutenção e multiuso 50 mL para 16 L de água. Limpa-vidros, detergente neutro e álcool 70° aparecem como prontos para uso nesse material. A calculadora limita o rendimento a 4 L e arredonda para baixo em mL inteiros, informando o rendimento efetivo. Limpeza pesada fica desabilitada por não ter dose própria no plano enviado. Desinfecção bactericida do Butterfly é distinguida da manutenção, com link para a orientação oficial. As medidas não devem ser reaproveitadas para produtos ou concentrações diferentes.
