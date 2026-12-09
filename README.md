@@ -103,3 +103,12 @@ Validação: `node scripts/check-device-control.mjs`. Inclui pareamento, autenti
 No Studio, selecione Home e abra a aba Imagens. O inspetor permite trocar o arquivo/endereço, ajustar largura em pixels ou porcentagem, altura em pixels ou porcentagem da tela, proporção, recorte, enquadramento e formato retangular, arredondado ou circular. Os ajustes são aplicados na prévia e entram no site ao publicar. Medidas em pixels respeitam a largura disponível; confira a prévia de celular. “Restaurar tamanho e formato do layout” remove os ajustes inline desses atributos, permitindo recuperar as regras do layout via CSS; a ação pode ser desfeita.
 
 `public/admin-images.js` valida os limites das medidas e só altera campos editados, preservando o enquadramento original quando se troca apenas a foto ou a descrição. Fotos do carrossel selecionadas na aba Imagens ficam visíveis na prévia para facilitar o ajuste; esse destaque não é publicado. A edição modifica a exibição, sem converter ou recortar permanentemente o arquivo enviado.
+
+
+## Arrastar e redimensionar no Studio
+
+Selecione um elemento na prévia e ative **Arraste com o mouse** no inspetor. Arraste o elemento ou a alça “Arrastar” para reposicionar; a alça ↘ muda o tamanho. Há campos de deslocamento, largura e altura, opção de proporção, restauração e ajuste fino com Alt + setas (Shift acelera). Uma operação de arraste cria uma etapa de Desfazer. Cópias recebem identificadores independentes.
+
+O editor mantém configurações separadas para computador, tablet e celular. Ao publicar, `public/admin-layout.js` gera CSS por faixa (acima de 1000 px, de 601 a 1000 px, até 600 px). As posições são adaptadas à largura da tela usando vw, preservando os transforms usados nas animações. O elemento continua no fluxo original: a movimentação visual não reorganiza automaticamente os blocos ao redor; sobreposição e recorte por contêineres devem ser conferidos na prévia. A alça de proporção preserva a razão do elemento; a altura final de blocos com texto também depende do conteúdo.
+
+Somente os atributos de layout e o CSS necessário são publicados. Alças, estilos de seleção e o perfil forçado da prévia são removidos na serialização. A movimentação afeta a página em edição e só aparece para os visitantes após publicar.
