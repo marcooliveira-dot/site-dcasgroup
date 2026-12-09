@@ -30,7 +30,22 @@ function upgradeActionPlan(html){
 }
 
 function upgradeSignature(html){return html.replace('Ilustração de um documento e das etapas de assinatura','Documento digital com selo ZapSign de compromisso com o planeta').replace(/(<div class="signature-seal">)<span aria-hidden="true">✓<\/span>/g,'$1<img src="/assets/zapsign-selo.jpg" alt="ZapSign by Truora — certificado de compromisso com o planeta" width="210" height="210">').replace(/href="\/?systems\.css(?:\?[^"<>]*)?"/g,'href="/systems.css?v=seal2"')}
-function stripMenu(html){html=html.replace(/<link rel="stylesheet" href="\/privacy.css(?:\?[^"<>]*)?">/g,'').replace(/<script src="\/privacy.js(?:\?[^"<>]*)?" defer><\/script>/g,'');html=html.replace(/<link rel="stylesheet" href="\/i18n.css(?:\?[^"<>]*)?">/g,'').replace(/<script src="\/i18n.js(?:\?[^"<>]*)?" defer><\/script>/g,'');html=html.replace(/<script src="\/danilo-neon.js(?:\?[^"<>]*)?" defer><\/script>/g,'');html=html.replace(/<link rel="stylesheet" href="\/mop-menu.css(?:\?[^"<>]*)?">/g,'').replace(/<script src="\/mop-menu.js(?:\?[^"<>]*)?" defer><\/script>/g,'');html=html.replace(/<link rel="stylesheet" href="\/coverage-map(?:-static)?.css(?:\?[^"<>]*)?">/g,'').replace(/<script src="\/coverage-map(?:-static)?.js(?:\?[^"<>]*)?" defer><\/script>/g,'');html=html.replace(/<details data-cms-portal="1"[\s\S]*?<\/details>/g,'').replace(/<script src="\/portal-menu.js(?:\?[^"<>]*)?" defer><\/script>/g,'');html=html.replace(/<link rel="stylesheet" href="\/danilo.css(?:\?[^"<>]*)?">/g,'').replace(/<script src="\/danilo.js(?:\?[^"<>]*)?" defer><\/script>/g,'');return html.replace(/<a data-cms-page="[^"]*"[^>]*>[\s\S]*?<\/a>/g,'')}
+const sharedStyles=new Set(['privacy.css','i18n.css','mop-menu.css','coverage-map.css','coverage-map-static.css','danilo.css']);
+const sharedScripts=new Set(['privacy.js','i18n.js','mop-menu.js','coverage-map.js','coverage-map-static.js','danilo.js','danilo-neon.js','portal-menu.js']);
+function localAssetName(tag,attribute){
+ const match=tag.match(new RegExp('(?:^|\\s)'+attribute+'\\s*=\\s*["\']([^"\']+)["\']','i'));
+ if(!match)return '';
+ const value=match[1];
+ if(!/^\/?[a-z0-9-]+\.(?:css|js)(?:\?|$)/i.test(value))return '';
+ return value.replace(/^\//,'').split('?')[0];
+}
+function stripMenu(html){
+ return html.replace(/<link\b[^>]*>/gi,tag=>sharedStyles.has(localAssetName(tag,'href'))?'':tag)
+  .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,tag=>sharedScripts.has(localAssetName(tag,'src'))?'':tag)
+  .replace(/<style\b[^>]*\bid=["']dcas-menu-icon-style["'][^>]*>[\s\S]*?<\/style>/gi,'')
+  .replace(/<details data-cms-portal="1"[\s\S]*?<\/details>/g,'')
+  .replace(/<a data-cms-page="[^"]*"[^>]*>[\s\S]*?<\/a>/g,'');
+}
 function withMenu(html,records){
  html=html.replace("<div class=\"section-heading\"><div><div class=\"eyebrow\">NOSSOS SERVIÇOS</div><h2>O cuidado certo.<br>Para cada operação.</h2></div><p>Selecione uma solução e descubra<br>como podemos apoiar a sua empresa.</p></div>",'');
  const visible=records.filter(p=>p.published&&p.showInMenu&&!legacyPortalRoutes[p.name]);
@@ -41,9 +56,8 @@ function withMenu(html,records){
  const content=upgradeClients(upgradeActionPlan(upgradeSignature(upgradeCoverage(stripMenu(html)))));const mapAssets=/data-dcas-map="[12]"/.test(content)?'<link rel="stylesheet" href="/coverage-map-static.css?v=interactive3"><script src="/coverage-map-static.js?v=interactive3" defer></script>':'';
   const brandContent=content.replace(/href="\/?clients\.css(?:\?[^"<>]*)?"/g,'href="/clients.css?v=brand3"');
   const portalContent=brandContent.replace(/Portal do cliente/gi,'Portal do colaborador').replace(/https:\/\/dcasgroup\.com\/Publicacao\.aspx\?id=641041/g,'/portal-colaborador.html');
-  const hamburgerIconStyle='<style id="dcas-menu-icon-style">header.new-header #menu[data-mop-menu]{width:42px!important;height:38px!important;min-height:38px!important;margin-left:auto!important;padding:0!important;justify-content:center!important;isolation:auto!important}header.new-header #menu[data-mop-menu]::before{content:none!important;display:none!important}header.new-header #menu[data-mop-menu]::after{content:""!important;display:block!important;width:26px!important;height:2px!important;border-radius:999px!important;background:#fff!important;box-shadow:0 -8px #fff,0 8px #fff!important}header.new-header #menu[data-mop-menu] .mop-menu-label{display:none!important}</style>';
-  const ordered=portalContent.replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/i,n=>{const contact=/<a\b(?=[^>]*href="[^"]*#contato")[^>]*>/;return (contact.test(n)?n.replace(contact,match=>portal+match):n.replace('</nav>',portal+'</nav>')).replace('</nav>',links+'</nav>')}).replace('</head>',hamburgerIconStyle+'</head>');
-  const pageAssets=mapAssets+'<link rel="stylesheet" href="/mop-menu.css?v=hamburger3"><script src="/mop-menu.js?v=hamburger3" defer></script><link rel="stylesheet" href="/danilo.css?v=rocket2"><script src="/danilo.js?v=rocket2" defer></script><link rel="stylesheet" href="/privacy.css?v=footer3"><script src="/privacy.js?v=footer2" defer></script><link rel="stylesheet" href="/i18n.css?v=after-menu3"><script src="/i18n.js?v=interactive7" defer></script>';
+  const ordered=portalContent.replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/i,n=>{const contact=/<a\b(?=[^>]*href="[^"]*#contato")[^>]*>/;return (contact.test(n)?n.replace(contact,match=>portal+match):n.replace('</nav>',portal+'</nav>')).replace('</nav>',links+'</nav>')});
+  const pageAssets=mapAssets+'<link rel="stylesheet" href="/mop-menu.css?v=hamburger3"><script src="/mop-menu.js?v=cleanup1" defer></script><link rel="stylesheet" href="/danilo.css?v=rocket2"><script src="/danilo.js?v=rocket2" defer></script><link rel="stylesheet" href="/privacy.css?v=footer3"><script src="/privacy.js?v=footer2" defer></script><link rel="stylesheet" href="/i18n.css?v=after-menu3"><script src="/i18n.js?v=interactive7" defer></script>';
   return ordered.replace(/src="(\/?)assets\/logo\.jpg"/g,'src="$1assets/dcas-simbolo-transparente.png"').replace(/src="\/?app\.js(?:\?[^"<>]*)?"/g,'src="/app.js?v=media5"').replace(/href="\/?home\.css(?:\?[^"<>]*)?"/g,'href="/home.css?v=blue3"').replace('</body>',pageAssets+'</body>');
 }
 

@@ -1,1 +1,3 @@
 .pages-dist/
+dist/
+.local-data/

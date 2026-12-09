@@ -25,6 +25,9 @@ jobs:
       - name: Preparar site estático
         run: |
           python3 scripts/build-cms.py
+          node scripts/check-cms.mjs
+          node scripts/check-danilo-documents.mjs
+          node scripts/check-coverage-data.mjs
           node scripts/build-github-pages.mjs
       - uses: actions/upload-pages-artifact@v4
         with:

@@ -177,7 +177,7 @@ async function loadWorkerDirect() {
     fsp.readFile(path.join(ROOT, 'worker', 'clients.html'), 'utf8')
   ]);
 
-  const actionPlanMatch = indexHtml.match(/<!-- Plano em ação -->\s*(<section\b[\s\S]*?<\/section>)/);
+  const actionPlanMatch = indexHtml.match(/(<section\b(?=[^>]*\bid="plano-em-acao")[^>]*>[\s\S]*?<\/section>)/);
   const actionPlan = actionPlanMatch ? actionPlanMatch[1] : '';
 
   const source = [
