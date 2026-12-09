@@ -13,7 +13,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/** Foreground-only agent. Credentials remain native and never enter the WebView. */
+/** Native management client. Run by the visible service; credentials never enter the WebView. */
 final class RemoteControl {
     static final String SERVER="https://novosite.dcasgroup.com.br";
     interface Host { JSONObject status() throws Exception; String execute(JSONObject command) throws Exception; void notice(String text); }

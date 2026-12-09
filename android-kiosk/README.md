@@ -4,7 +4,7 @@ Aplicativo nativo para Android 8.0 ou superior. Abre https://novosite.dcasgroup.
 
 ## Instalar e começar
 
-1. Copie `DCAS-Quiosque-1.2.0.apk` para o tablet Android e abra o arquivo. Quando solicitado, autorize a instalação para o aplicativo usado para abrir esse arquivo.
+1. Copie `DCAS-Quiosque-1.3.0.apk` para o tablet Android e abra o arquivo. Quando solicitado, autorize a instalação para o aplicativo usado para abrir esse arquivo.
 2. Abra **DCAS Quiosque** e cadastre um PIN administrativo de **6 a 12 números**, repetindo-o para confirmar. Não existe PIN padrão.
 3. Guarde esse PIN com a administração. Ele é local a cada aparelho e protege Admin, alteração do PIN e saída do aplicativo.
 4. No menu Admin, escolha **Ativar quiosque**. O resultado depende da configuração do Android descrita abaixo.
@@ -20,14 +20,14 @@ Para bloquear **Início, Recentes e acesso a outros aplicativos**, a equipe de T
 Em um aparelho de teste elegível, sem contas/usuários adicionais e com depuração USB autorizada, a TI pode provisionar assim, usando Android Platform Tools:
 
 ```sh
-adb install -r DCAS-Quiosque-1.2.0.apk
+adb install -r DCAS-Quiosque-1.3.0.apk
 adb shell dpm set-device-owner com.dcasgroup.quiosque/.KioskAdminReceiver
 adb shell am start -n com.dcasgroup.quiosque/.MainActivity
 ```
 
 Depois, cadastre o PIN e use **Admin → Ativar quiosque**. O Android pode recusar o provisionamento em um aparelho já configurado; nesse caso, siga o processo de implantação corporativa da empresa. Este guia e o aplicativo não executam restauração de fábrica.
 
-No modo dedicado, o app permite apenas o próprio pacote em Lock Task. O seletor de arquivos do sistema é permitido temporariamente durante um upload e retirado da lista ao retornar. Quando o Android entrega o evento de inicialização após o desbloqueio, o app pode voltar automaticamente se o quiosque estiver habilitado. Sair ou encerrar o quiosque pelo Admin desativa esse retorno automático até uma nova ativação.
+No modo dedicado, o app permite o próprio pacote e os aplicativos DCAS autorizados em Lock Task. A troca entre apps bloqueados exige Android 9 ou superior. O botão Início do Android retorna ao seletor do DCAS, mantendo Recentes bloqueado. O seletor de arquivos do sistema é permitido temporariamente durante um upload e retirado da lista ao retornar. Quando o Android entrega o evento de inicialização após o desbloqueio, o app pode voltar automaticamente se o quiosque estiver habilitado. Sair ou encerrar o quiosque pelo Admin desativa esse retorno automático até uma nova ativação.
 
 **Admin → Encerrar modo quiosque** libera o modo travado. **Admin → Sair do aplicativo** encerra a tela do app. Isso não remove o gerenciamento Device Owner do aparelho; a retirada do gerenciamento é responsabilidade da TI/MDM.
 
@@ -58,13 +58,28 @@ O login e as permissões dos sistemas continuam sendo os do próprio site/ERP. O
 2. Instale/atualize este APK no tablet, preservando os dados do app e a mesma assinatura.
 3. No painel, clique **Vincular tablet** para gerar um código de uso único, válido por 10 minutos.
 4. No tablet, abra **Admin** com o PIN local e escolha **Vincular ao DCAS Studio**. Informe o nome da unidade e o código.
-5. Enquanto a tela principal do app está aberta e conectada, ele consulta o servidor a cada 15 segundos. O painel considera offline após 90 segundos sem contato. Tela de PDF, Android em segundo plano, aparelho desligado ou sem internet podem suspender as consultas.
+5. O agente nativo de gerenciamento mantém um serviço com notificação visível e consulta o servidor a cada 15 segundos, inclusive durante o uso dos dois aplicativos DCAS. O painel considera offline após 90 segundos sem contato. Aparelho desligado, ausência de internet, parada do serviço pelo Android/usuário ou restrições de energia podem suspender as consultas. Não há garantia de disponibilidade contínua. O Admin permite pausar e retomar o monitoramento; revogar o vínculo no servidor também encerra o agente ao receber a resposta.
 
-Comandos: recarregar o site, recriar a tela do aplicativo, mudar o endereço inicial para HTTPS de domínio corporativo DCAS, ativar quiosque, liberar a saída e solicitar reinício do tablet. Os três últimos exigem Device Owner. Reiniciar o aplicativo ou o aparelho pode interromper um atendimento. Recarregar confirma a solicitação ao WebView, não o sucesso de carregamento de toda a página. Reiniciar o aparelho confirma a solicitação ao Android; confira a próxima conexão, pois o sistema pode recusar, por exemplo durante uma chamada.
+Comandos: recarregar o site, recriar a tela do aplicativo, mudar o endereço inicial para HTTPS de domínio corporativo DCAS, ativar quiosque, liberar a saída e solicitar reinício do tablet. Ativar/liberar o quiosque, solicitar reinício do tablet e abrir apps remotamente exigem Device Owner. Reiniciar o aplicativo ou o aparelho pode interromper um atendimento. Recarregar confirma a solicitação ao WebView, não o sucesso de carregamento de toda a página. Reiniciar o aparelho confirma a solicitação ao Android; confira a próxima conexão, pois o sistema pode recusar, por exemplo durante uma chamada.
 
 Comandos expiram após 5 minutos. O app registra os IDs confirmados para evitar repetição durante reenvios; não há garantia de execução exatamente uma vez se o processo for interrompido entre a ação e a gravação do recibo. Os últimos 100 comandos por aparelho ficam disponíveis, com autor, horário e resultado. Não é um arquivo de auditoria permanente.
 
-**Revogar vínculo** no painel invalida a credencial remota, mantendo o PIN e o quiosque locais. Ao voltar a se conectar, o app apaga a credencial revogada e permite novo pareamento. Não há compartilhamento de tela, leitura de arquivos pessoais, localização remota, instalação silenciosa de APK ou execução de comandos de shell. O código de pareamento e o token não são enviados para a página web. O destino do controle remoto é fixo: `https://novosite.dcasgroup.com.br`.
+**Revogar vínculo** no painel invalida a credencial remota, mantendo o PIN e o quiosque locais. Ao voltar a se conectar, o app apaga a credencial revogada e permite novo pareamento. Não há compartilhamento de tela, leitura de arquivos pessoais, localização remota, instalação silenciosa de APK ou execução de comandos de shell. Recarregar/reiniciar a tela ou alterar o endereço interrompe o app em uso no dispositivo dedicado ao trazer o quiosque para frente; em Android comum, fica pendente até o usuário voltar ao quiosque. O código de pareamento e o token não são enviados para a página web. O destino do controle remoto é fixo: `https://novosite.dcasgroup.com.br`.
+
+## QR Code e Ponto
+
+Instale os dois APKs fornecidos pela empresa separadamente. Eles não foram alterados nem republicados nesta entrega. O botão **Apps** do quiosque lista o site, Dcas Code e Ponto DCAS. O painel mostra instalação, versão, habilitação e correspondência da assinatura. Botões remotos abrem os apps ou trazem o quiosque de volta em aparelhos dedicados.
+
+Aplicativos identificados:
+
+- `br.com.dcasfacilities.dcascode` — Dcas Code 2.0, build 08/12/2026, certificado SHA-256 `b68924636ac7e375e835070edefc6aaede515e990e79d187d2d6879d44739e03`.
+- `br.com.dcasfacilities.ponto` — Ponto DCAS, versão 1, certificado SHA-256 `69fec32a62e1a681ea34c2f6e1f73b3e5fb504a4739bf054573a22b6924d656b`.
+
+Os detalhes dos arquivos analisados estão em `companion-apps.json`. Os APKs contêm referências a `dcascode.dcasfacilities.com.br` e `ponto.dcasfacilities.com.br`, respectivamente. A página `registro.dcasgroup.com.br` foi identificada como Ponto PWA, mas o quiosque abre o APK de Ponto instalado, preservando o endereço definido nele.
+
+Só entram no modo bloqueado as instalações com os pacotes e os certificados dos arquivos recebidos. Atualizações assinadas pela mesma chave continuam permitidas. Uma mudança de chave requer revisar a autorização no código do quiosque. O administrador do tablet continua responsável pela instalação e pelas permissões de câmera/localização desses apps.
+
+O agente não consulta quais pessoas bateram ponto, conteúdo dos QR Codes, erros internos, tela em uso nem saúde interna dos outros processos. “Instalado” e “Online” não significam que o sistema de ponto registrou uma marcação com sucesso. Para essas métricas é necessária integração com os próprios sistemas. **Nova sessão** limpa apenas a sessão do WebView/PDFs do quiosque, sem apagar sessões ou dados dos dois APKs.
 
 ## Compilar
 
@@ -78,11 +93,11 @@ export DCAS_STORE_PASS_FILE="/caminho/privado/senha-da-chave"
 ./build.sh
 ```
 
-A chave deve usar o alias `dcas-kiosk`. `ANDROID_JAR` e `BUILD_TOOLS_DIR` podem substituir os caminhos padrão. O APK sai em `build/DCAS-Quiosque-1.2.0.apk`. Mantenha a mesma chave para futuras atualizações; guarde a chave e sua senha fora do repositório e do ZIP de código-fonte. A chave da primeira versão foi gerada localmente, separada do projeto.
+A chave deve usar o alias `dcas-kiosk`. `ANDROID_JAR` e `BUILD_TOOLS_DIR` podem substituir os caminhos padrão. O APK sai em `build/DCAS-Quiosque-1.3.0.apk`. Mantenha a mesma chave para futuras atualizações; guarde a chave e sua senha fora do repositório e do ZIP de código-fonte. A chave da primeira versão foi gerada localmente, separada do projeto.
 
 ## Verificação desta entrega
 
 - Compilação nativa concluída com Platform/Build Tools 35 e JDK 17.
 - Testes de PIN (salt, hash, acerto, erro e entradas inválidas) e navegação (HTTPS, domínios e URLs maliciosas) executados no build.
 - Assinatura APK v2/v3 e alinhamento ZIP verificados.
-- Sem teste em tablet físico ou emulador nesta entrega. A fixação, o provisionamento dedicado, câmera/localização, seletor de arquivos e downloads precisam ser validados no modelo de aparelho da empresa antes de uso operacional.
+- Sem teste em tablet físico ou emulador nesta entrega. A análise dos dois APKs é estática; suas telas não foram executadas. A fixação, o provisionamento dedicado, câmera/localização, seletor de arquivos e downloads precisam ser validados no modelo de aparelho da empresa antes de uso operacional.

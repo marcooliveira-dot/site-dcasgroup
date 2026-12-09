@@ -24,7 +24,7 @@ find "$ROOT/app/src/main/java" "$OUT/generated" -name '*.java' > "$OUT/sources.t
 cp "$OUT/resources.ap_" "$OUT/unsigned.apk"
 (cd "$OUT/dex" && zip -q "$OUT/unsigned.apk" classes*.dex)
 "$TOOLS/zipalign" -f 4 "$OUT/unsigned.apk" "$OUT/aligned.apk"
-"$TOOLS/apksigner" sign --ks "$DCAS_KEYSTORE" --ks-key-alias dcas-kiosk --ks-pass "file:$DCAS_STORE_PASS_FILE" --v4-signing-enabled false --out "$OUT/DCAS-Quiosque-1.2.0.apk" "$OUT/aligned.apk"
-"$TOOLS/apksigner" verify --verbose --print-certs "$OUT/DCAS-Quiosque-1.2.0.apk"
-"$TOOLS/zipalign" -c 4 "$OUT/DCAS-Quiosque-1.2.0.apk"
-echo "APK pronto: $OUT/DCAS-Quiosque-1.2.0.apk"
+"$TOOLS/apksigner" sign --ks "$DCAS_KEYSTORE" --ks-key-alias dcas-kiosk --ks-pass "file:$DCAS_STORE_PASS_FILE" --v4-signing-enabled false --out "$OUT/DCAS-Quiosque-1.3.0.apk" "$OUT/aligned.apk"
+"$TOOLS/apksigner" verify --verbose --print-certs "$OUT/DCAS-Quiosque-1.3.0.apk"
+"$TOOLS/zipalign" -c 4 "$OUT/DCAS-Quiosque-1.3.0.apk"
+echo "APK pronto: $OUT/DCAS-Quiosque-1.3.0.apk"

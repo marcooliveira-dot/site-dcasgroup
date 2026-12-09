@@ -1,0 +1,24 @@
+[
+  {
+    "file": "dcas-code.apk",
+    "package": "br.com.dcasfacilities.dcascode",
+    "version": "2.0",
+    "sha256": "ff132495ff5f61459dd659dec79697be67fb324c76cda7a3c8efc2db5e7aaaf1",
+    "certificateSha256": "b68924636ac7e375e835070edefc6aaede515e990e79d187d2d6879d44739e03",
+    "dcasHostsFound": [
+      "dcascode.dcasfacilities.com.br"
+    ],
+    "modified": false
+  },
+  {
+    "file": "Ponto-DCAS.apk",
+    "package": "br.com.dcasfacilities.ponto",
+    "version": "1",
+    "sha256": "8ffdfbaabc9e22b1d372c65c03b39feed960ac6e017e52a05cf3ff727b161c72",
+    "certificateSha256": "69fec32a62e1a681ea34c2f6e1f73b3e5fb504a4739bf054573a22b6924d656b",
+    "dcasHostsFound": [
+      "ponto.dcasfacilities.com.br"
+    ],
+    "modified": false
+  }
+]

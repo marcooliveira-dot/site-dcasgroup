@@ -63,6 +63,8 @@ public final class MainActivity extends Activity {
     private final ExecutorService crypto=Executors.newSingleThreadExecutor();
     private SharedPreferences prefs;
     private RemoteControl remote;
+    private static java.lang.ref.WeakReference<MainActivity> current=new java.lang.ref.WeakReference<>(null);
+    static MainActivity visible(){return current.get();}
     private WebView web; private FrameLayout content; private ProgressBar progress; private LinearLayout errorPanel;
     private ValueCallback<Uri[]> fileCallback;
     private GeolocationPermissions.Callback locationCallback; private String locationOrigin;
@@ -74,13 +76,9 @@ public final class MainActivity extends Activity {
         super.onCreate(saved);
         prefs=getSharedPreferences("admin",MODE_PRIVATE);
         remote=new RemoteControl(prefs,new RemoteControl.Host(){
-            public org.json.JSONObject status()throws Exception{
-                Intent battery=registerReceiver(null,new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
-                int level=battery==null?-1:battery.getIntExtra("level",-1),scale=battery==null?100:battery.getIntExtra("scale",100);
-                return new org.json.JSONObject().put("version","1.2.0").put("model",Build.MANUFACTURER+" "+Build.MODEL).put("managed",policy().isDeviceOwnerApp(getPackageName())).put("kiosk",prefs.getBoolean("kiosk",false)).put("home",homeUrl()).put("battery",level>=0&&scale>0?level*100/scale:-1);
-            }
-            public String execute(org.json.JSONObject command)throws Exception{return executeRemote(command);}
-            public void notice(String text){toast(text);}
+            public org.json.JSONObject status(){return new org.json.JSONObject();}
+            public String execute(org.json.JSONObject command)throws Exception{throw new Exception("Use o agente nativo.");}
+            public void notice(String text){toast(text);if(remote.linked()){prefs.edit().putBoolean("remoteEnabled",true).apply();startAgent();}}
         });
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         LinearLayout layout=new LinearLayout(this); layout.setOrientation(LinearLayout.VERTICAL); layout.setBackgroundColor(Color.rgb(18,52,73));
@@ -88,7 +86,7 @@ public final class MainActivity extends Activity {
         content=new FrameLayout(this); web=new WebView(this); content.addView(web,new FrameLayout.LayoutParams(-1,-1)); layout.addView(content,new LinearLayout.LayoutParams(-1,0,1));
         LinearLayout bar=new LinearLayout(this); bar.setPadding(dp(4),0,dp(4),0);
         addControl(bar,"Voltar",()->goBack()); addControl(bar,"Início",()->web.loadUrl(homeUrl()));
-        addControl(bar,"Arquivos",this::showFiles); addControl(bar,"Nova sessão",this::confirmNewSession); addControl(bar,"Admin",()->requirePin(this::adminMenu));
+        addControl(bar,"Apps",this::showApps); addControl(bar,"Arquivos",this::showFiles); addControl(bar,"Nova sessão",this::confirmNewSession); addControl(bar,"Admin",()->requirePin(this::adminMenu));
         layout.addView(bar,new LinearLayout.LayoutParams(-1,dp(50))); setContentView(layout);
         configureWeb(); immersive(); registerDownloads();
         web.loadUrl(homeUrl());
@@ -250,13 +248,13 @@ public final class MainActivity extends Activity {
         if(resolved==null)throw new IllegalStateException("No file picker");
         int flags=resolved.activityInfo.applicationInfo.flags;
         if((flags & (android.content.pm.ApplicationInfo.FLAG_SYSTEM|android.content.pm.ApplicationInfo.FLAG_UPDATED_SYSTEM_APP))==0)throw new SecurityException("System file picker required");
-        policy().setLockTaskPackages(new ComponentName(this,KioskAdminReceiver.class),new String[]{getPackageName(),resolved.activityInfo.packageName});
+        policy().setLockTaskPackages(new ComponentName(this,KioskAdminReceiver.class),CompanionApps.packages(this,resolved.activityInfo.packageName));
     }
-    private void restoreKioskPackages(){if(policy().isDeviceOwnerApp(getPackageName()))policy().setLockTaskPackages(new ComponentName(this,KioskAdminReceiver.class),new String[]{getPackageName()});}
+    private void restoreKioskPackages(){if(policy().isDeviceOwnerApp(getPackageName()))policy().setLockTaskPackages(new ComponentName(this,KioskAdminReceiver.class),CompanionApps.packages(this,null));}
     private DevicePolicyManager policy(){return (DevicePolicyManager)getSystemService(DEVICE_POLICY_SERVICE);}
     private void adminMenu() {
         boolean managed=policy().isDeviceOwnerApp(getPackageName());
-        String[] choices={"Ativar quiosque", "Encerrar modo quiosque", "Recarregar site", "Alterar PIN", "Configurações do Android", "Sair do aplicativo", "Configurar tela inicial do tablet", "Vincular ao DCAS Studio"};
+        String[] choices={"Ativar quiosque", "Encerrar modo quiosque", "Recarregar site", "Alterar PIN", "Configurações do Android", "Sair do aplicativo", "Configurar tela inicial do tablet", "Vincular ao DCAS Studio", prefs.getBoolean("remoteEnabled",true)?"Pausar monitoramento remoto":"Retomar monitoramento remoto"};
         new AlertDialog.Builder(this).setTitle(managed?"DCAS · dispositivo dedicado":"DCAS · tela cheia / fixação")
             .setItems(choices,(d,index)->{
                 switch(index){
@@ -268,6 +266,7 @@ public final class MainActivity extends Activity {
                     case 5:stopKiosk();finishAndRemoveTask();break;
                     case 6:configureHome();break;
                     case 7:pairRemote();break;
+                    case 8:boolean enable=!prefs.getBoolean("remoteEnabled",true);prefs.edit().putBoolean("remoteEnabled",enable).apply();if(enable)startAgent();else stopService(new Intent(this,DeviceAgentService.class));toast(enable?"Monitoramento retomado.":"Monitoramento pausado neste aparelho.");break;
                 }
             }).setNegativeButton("Voltar ao site",null).show();
     }
@@ -277,38 +276,33 @@ public final class MainActivity extends Activity {
         LinearLayout fields=new LinearLayout(this);fields.setOrientation(LinearLayout.VERTICAL);fields.setPadding(dp(24),dp(8),dp(24),0);
         EditText name=new EditText(this);name.setHint("Nome do tablet / unidade");name.setSingleLine(true);name.setText(Build.MODEL);
         EditText code=new EditText(this);code.setHint("Código temporário do Studio");code.setSingleLine(true);fields.addView(name);fields.addView(code);
-        new AlertDialog.Builder(this).setTitle("Vincular ao DCAS Studio").setMessage("O administrador poderá recarregar o site, alterar o endereço e controlar o quiosque. Gere o código em DCAS Studio → Dispositivos.").setView(fields).setNegativeButton("Cancelar",null).setPositiveButton("Vincular",(d,w)->{
+        new AlertDialog.Builder(this).setTitle("Vincular ao DCAS Studio").setMessage("O administrador poderá consultar instalação e versão dos apps DCAS, abrir os apps no modo dedicado e controlar o quiosque. O monitoramento mantém uma notificação no Android. Gere o código em DCAS Studio → Dispositivos.").setView(fields).setNegativeButton("Cancelar",null).setPositiveButton("Vincular",(d,w)->{
             String value=code.getText().toString().replaceAll("[\\s-]", "");
             if(!value.matches("[a-fA-F0-9]{12}")){toast("Digite o código de 12 caracteres exibido no Studio.");return;}
             remote.enroll(value,name.getText().toString().trim());
         }).show();
     }
-    private String executeRemote(org.json.JSONObject command)throws Exception{
-        String action=command.getString("action");
-        switch(action){
-            case "reload":web.reload();return "Recarregamento solicitado ao WebView.";
-            case "set_url":{
-                String address=command.getString("url");java.net.URI uri=new java.net.URI(address);String host=uri.getHost();
-                boolean corporate=false;for(String domain:new String[]{"dcasgroup.com.br","dcasgroup.com","dcasfacilities.com.br"})if(host!=null&&(host.equals(domain)||host.endsWith("."+domain)))corporate=true;
-                if(!corporate||!NavigationPolicy.allowed(address))throw new Exception("Endereço corporativo inválido.");
-                prefs.edit().putString("homeUrl",address).commit();web.loadUrl(address);return "Endereço inicial atualizado.";
-            }
-            case "restart":handler.postDelayed(()->recreate(),1500);return "Reinício do aplicativo agendado.";
-            case "lock":if(!prefs.contains("pin"))throw new Exception("Cadastre primeiro o PIN local.");requireManaged();activateKiosk();return "Quiosque ativado.";
-            case "unlock":requireManaged();stopKiosk();return "Saída liberada pela administração.";
-            case "reboot":requireManaged();handler.postDelayed(()->{try{policy().reboot(new ComponentName(this,KioskAdminReceiver.class));}catch(Exception e){toast("Android recusou o reinício do aparelho.");}},1500);return "Reinício solicitado; confirme pela próxima conexão do aparelho.";
-            default:throw new Exception("Comando não reconhecido.");
-        }
+    private void startAgent(){
+        if(!prefs.contains("remoteToken")||!prefs.getBoolean("remoteEnabled",true))return;
+        if(Build.VERSION.SDK_INT>=33&&!prefs.getBoolean("notificationAsked",false)&&checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED){prefs.edit().putBoolean("notificationAsked",true).apply();requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},104);}
+        try{startForegroundService(new Intent(this,DeviceAgentService.class));}catch(Exception e){toast("O Android não permitiu iniciar o monitoramento. Abra o app e tente novamente pelo Admin.");}
     }
-    private void requireManaged()throws Exception{if(!policy().isDeviceOwnerApp(getPackageName()))throw new Exception("O tablet precisa estar provisionado como dispositivo dedicado.");}
+    void consumeRemotePageAction(){
+        String action=prefs.getString("remotePageAction","");if(action.isEmpty())return;prefs.edit().remove("remotePageAction").commit();
+        if("restart".equals(action))handler.postDelayed(()->recreate(),700);
+        else if("set_url".equals(action))web.loadUrl(homeUrl());else if("reload".equals(action))web.reload();
+    }
+    private void showApps(){
+        try{
+            org.json.JSONArray inventory=CompanionApps.inventory(this);String[] labels=new String[3];labels[0]="Site DCAS";
+            for(int i=0;i<2;i++){org.json.JSONObject app=inventory.getJSONObject(i);labels[i+1]=app.getString("name")+(!app.getBoolean("installed")?" · não instalado":!app.getBoolean("trusted")?" · assinatura diferente":!app.getBoolean("enabled")?" · desativado":" · v"+app.getString("version"));}
+            new AlertDialog.Builder(this).setTitle("Aplicativos DCAS").setItems(labels,(d,index)->{if(index==0){web.loadUrl(homeUrl());return;}try{CompanionApps.open(this,index==1?CompanionApps.CODE:CompanionApps.PONTO);}catch(Exception e){toast(e.getMessage());}}).setNegativeButton("Voltar",null).show();
+        }catch(Exception e){toast("Não foi possível consultar os aplicativos instalados.");}
+    }
+    @Override protected void onNewIntent(Intent intent){super.onNewIntent(intent);if(intent.hasCategory(Intent.CATEGORY_HOME))handler.post(()->showApps());}
     private void activateKiosk() {
         if(policy().isDeviceOwnerApp(getPackageName())) {
-            ComponentName admin=new ComponentName(this,KioskAdminReceiver.class);
-            IntentFilter home=new IntentFilter(Intent.ACTION_MAIN);
-            home.addCategory(Intent.CATEGORY_HOME); home.addCategory(Intent.CATEGORY_DEFAULT);
-            policy().addPersistentPreferredActivity(admin,home,new ComponentName(this,MainActivity.class));
-            policy().setLockTaskPackages(admin,new String[]{getPackageName()});
-            if(Build.VERSION.SDK_INT>=28)policy().setLockTaskFeatures(admin,DevicePolicyManager.LOCK_TASK_FEATURE_NONE);
+            CompanionApps.configure(this);
             prefs.edit().putBoolean("kiosk",true).apply(); startLockTask(); immersive(); toast("Quiosque dedicado ativado.");
         } else {
             new AlertDialog.Builder(this).setTitle("Fixar o aplicativo")
@@ -319,8 +313,10 @@ public final class MainActivity extends Activity {
     private void stopKiosk(){
         prefs.edit().putBoolean("kiosk",false).apply();
         try{stopLockTask();}catch(Exception ignored){}
-        if(policy().isDeviceOwnerApp(getPackageName()))
+        if(policy().isDeviceOwnerApp(getPackageName())){
+            policy().setLockTaskPackages(new ComponentName(this,KioskAdminReceiver.class),new String[0]);
             policy().clearPackagePersistentPreferredActivities(new ComponentName(this,KioskAdminReceiver.class),getPackageName());
+        }
     }
     private void configureHome(){
         if(policy().isDeviceOwnerApp(getPackageName())){activateKiosk();return;}
@@ -382,9 +378,9 @@ public final class MainActivity extends Activity {
             if(resources.isEmpty())mediaRequest.deny();else mediaRequest.grant(resources.toArray(new String[0]));mediaRequest=null;
         }
     }
-    private void immersive(){getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY|View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN|View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_LAYOUT_STABLE);}
-    @Override protected void onResume(){super.onResume();if(remote!=null)remote.start();if(web!=null)web.onResume();immersive();if(prefs!=null&&prefs.contains("pin")&&prefs.getBoolean("kiosk",false)&&policy().isLockTaskPermitted(getPackageName()))try{startLockTask();}catch(Exception ignored){}}
-    @Override protected void onPause(){if(remote!=null)remote.stop();if(web!=null)web.onPause();super.onPause();}
+    private void immersive(){if(prefs!=null&&prefs.getBoolean("kiosk",false)&&CompanionApps.managed(this)&&Build.VERSION.SDK_INT>=28){getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_LAYOUT_STABLE);return;}getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY|View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN|View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_LAYOUT_STABLE);}
+    @Override protected void onResume(){super.onResume();current=new java.lang.ref.WeakReference<>(this);startAgent();consumeRemotePageAction();if(web!=null)web.onResume();immersive();if(prefs!=null&&prefs.contains("pin")&&prefs.getBoolean("kiosk",false)&&policy().isLockTaskPermitted(getPackageName()))try{startLockTask();}catch(Exception ignored){}}
+    @Override protected void onPause(){if(current.get()==this)current.clear();if(web!=null)web.onPause();super.onPause();}
     @Override public void onWindowFocusChanged(boolean focus){super.onWindowFocusChanged(focus);if(focus)immersive();}
     @Override protected void onDestroy(){if(remote!=null)remote.close();if(fileCallback!=null)fileCallback.onReceiveValue(null);if(mediaRequest!=null)mediaRequest.deny();if(locationCallback!=null)locationCallback.invoke(locationOrigin,false,false);if(receiverRegistered)unregisterReceiver(downloadsReceiver);crypto.shutdown();if(web!=null){web.stopLoading();web.destroy();}super.onDestroy();}
     private void toast(String text){Toast.makeText(this,text,Toast.LENGTH_LONG).show();}
