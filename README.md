@@ -85,3 +85,14 @@ A Danilô ainda não consulta dados individuais do ERP nem entrega holerites. Es
 `/produtos.html` é uma página editável do Studio e aparece como Produtos no menu. `/produtos-epi.html` redireciona para ela. O copo e o balde interativos do HTML fornecido estão em `public/copo-medidor.html` e `public/copo-medidor.js`, em um iframe isolado que permite scripts e o download do plano. O redimensionamento troca apenas a altura, validando a janela de origem.
 
 As seis imagens e o PDF embutidos foram extraídos para `public/assets/produtos/`. As proporções originais do plano DCAS × FA foram preservadas: hipoclorito 1 parte de produto para 20 de água, desinfetante 1 para 5 na manutenção e multiuso 50 mL para 16 L de água. Limpa-vidros, detergente neutro e álcool 70° aparecem como prontos para uso nesse material. A calculadora limita o rendimento a 4 L e arredonda para baixo em mL inteiros, informando o rendimento efetivo. Limpeza pesada fica desabilitada por não ter dose própria no plano enviado. Desinfecção bactericida do Butterfly é distinguida da manutenção, com link para a orientação oficial. As medidas não devem ser reaproveitadas para produtos ou concentrações diferentes.
+
+
+## Tablets e controle remoto
+
+`android-kiosk/` contém o aplicativo Android DCAS Quiosque, com PIN local, WebView e agente de controle remoto. Consulte o guia da pasta para compilação, assinatura e provisionamento Device Owner. O painel autenticado fica em `/admin/devices`, ligado à central do Studio. Exige o servidor Node da AWS; GitHub Pages e o Worker isolado não executam esta API.
+
+`server/device-control.mjs` persiste os vínculos em `DATA_DIR/device-control/devices.json`, com gravação atômica e permissões restritas. O servidor guarda apenas hashes dos tokens e códigos. Faça backup desse diretório junto aos demais dados. Esta implementação pressupõe uma instância do processo Node e disco persistente; múltiplas réplicas exigem banco compartilhado e coordenação das gravações.
+
+A API usa a sessão administrativa já existente, valida origem e cabeçalho próprio nas alterações do painel e exige uma credencial independente por aparelho nas consultas. O pareamento usa código aleatório de uso único com 10 minutos de validade e limite de tentativas por IP. Comandos possuem autor, confirmação e validade de 5 minutos. Não há execução de shell, controle de tela ou implantação de APK remotamente.
+
+Validação: `node scripts/check-device-control.mjs`. Inclui pareamento, autenticação, CSRF, confirmação, reenvio, expiração, persistência e revogação. O app deve ser validado no modelo de tablet da empresa; compilar o APK não substitui o teste físico de quiosque e de reinício.

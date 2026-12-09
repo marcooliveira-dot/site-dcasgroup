@@ -1,4 +1,5 @@
 import http from 'node:http';
+import { createDeviceControl, deviceRoutes } from './device-control.mjs';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
@@ -23,6 +24,7 @@ const SESSION_TTL_SECONDS = 12 * 60 * 60; // 12 hours
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
+  '.apk': 'application/vnd.android.package-archive',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.mjs': 'text/javascript; charset=utf-8',
@@ -655,6 +657,7 @@ async function start() {
     console.warn('[AVISO] SESSION_SECRET ou ADMIN_USERS não configurados: o painel /admin ficará bloqueado até configurá-los.');
   }
 
+  const handleDevices = deviceRoutes(createDeviceControl(path.join(DATA_DIR, 'device-control')), { sendJson, allowedOrigin: origin => origin });
   const server = http.createServer(async (req, res) => {
     try {
       const origin = resolveOrigin(req);
@@ -739,6 +742,12 @@ async function start() {
 
       const cookies = parseCookies(req.headers.cookie);
       const authedEmail = verifySession(cookies[COOKIE_NAME]);
+      if (await handleDevices(req, res, url, authedEmail, origin, clientIp)) return;
+      if (url.pathname === "/admin/devices" || url.pathname === "/admin-devices.html") {
+        if (!authedEmail) { res.writeHead(302, { Location: "/login?next=/admin/devices", "Cache-Control": "no-store" }); res.end(); return; }
+        res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
+        res.end(await fsp.readFile(path.join(PUBLIC_DIR, "admin-devices.html"))); return;
+      }
 
       // Server management UI (/ops) and API (/api/ops/*)
       if (url.pathname === '/ops') {
