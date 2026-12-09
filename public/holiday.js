@@ -1,7 +1,8 @@
 (()=>{
   // Decoration is seasonal; no storage, tracking or extra network requests.
-  const month=new Date().getMonth(),day=new Date().getDate();
+  const now=new Date(),month=now.getMonth(),day=now.getDate();
   if(month!==11&&!(month===0&&day<=6))return;
+  document.querySelectorAll('.dcas-holiday-greeting').forEach(message=>message.remove());
   const header=document.querySelector('header.new-header');
   if(header&&!header.querySelector('.dcas-holiday-lights')){
     const lights=document.createElement('div');
@@ -11,10 +12,18 @@
     }
     header.append(lights);
   }
-  const hero=document.querySelector('.cinematic');
-  if(hero&&!hero.querySelector('.dcas-holiday-greeting')){
-    const greeting=document.createElement('aside');greeting.className='dcas-holiday-greeting';greeting.setAttribute('aria-label','Mensagem de Natal da DCAS');
-    greeting.innerHTML=`<svg viewBox="0 0 48 58" width="42" height="50" fill="none" aria-hidden="true"><path d="m24 2 1.8 4.4 4.7.4-3.6 3 1.1 4.6-4-2.5-4 2.5 1.1-4.6-3.6-3 4.7-.4Z" fill="#f5d992"/><path d="m24 13-11 14h6L9 40h8L5 51h38L31 40h8L29 27h6L24 13Z" fill="#c4e5ee"/><path d="m24 14 11 13h-6l10 13h-8l12 11H24V14Z" fill="#79b4d4"/><path d="M21 51h6v6h-6z" fill="#f5d992"/><path d="m16 31 16 6m-19 6 22 5" stroke="#fff3c9" stroke-width="1.5"/><circle cx="21" cy="28" r="1.8" fill="#f5d992"/><circle cx="30" cy="42" r="1.8" fill="#f5d992"/><circle cx="16" cy="47" r="1.8" fill="#f5d992"/></svg><div><strong>Boas festas!</strong><span>Feliz Natal, da nossa equipe para a sua.</span></div>`;
-    hero.append(greeting);
+  if(header&&!header.querySelector('.dcas-holiday-sign')){
+    const sign=document.createElement('div');sign.className='dcas-holiday-sign';sign.textContent='HOHOHO';
+    header.append(sign);
+  }
+  if(!document.querySelector('.dcas-holiday-snow')){
+    const snow=document.createElement('div');snow.className='dcas-holiday-snow';snow.setAttribute('aria-hidden','true');snow.inert=true;
+    for(let i=0;i<36;i++){
+      const flake=document.createElement('span');
+      flake.style.cssText=`--flake-x:${(i*29+7)%100}%;--flake-size:${2+i%4}px;--flake-time:${12+i%11}s;--flake-delay:-${(i*7)%23}s;--flake-drift:${(i%7-3)*15}px;--flake-opacity:${.35+(i%5)*.1}`;
+      snow.append(flake);
+    }
+    const pauseSnow=()=>snow.toggleAttribute('data-paused',document.hidden);
+    document.addEventListener('visibilitychange',pauseSnow);pauseSnow();document.body.append(snow);
   }
 })();
