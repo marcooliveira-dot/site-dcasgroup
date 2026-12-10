@@ -18,3 +18,13 @@
 
 /* Faixa de clientes alinhada à nova identidade azul-petróleo. */
 .clients-section{background:#dce9e5;color:#12313b;border-color:#bfd3ce}.clients-heading .eyebrow{color:#347575}.clients-pause{border-color:#a9c6c0;color:#173e47}.clients-pause:hover{background:#c8ddd7}.clients-pause:focus-visible{outline-color:#f1a16a}
+
+/* Logos em suas cores originais, integradas diretamente ao fundo da página. */
+.client-logo-frame{background:transparent;mix-blend-mode:normal}
+.client-logo img{filter:none;opacity:1;mix-blend-mode:normal}
+.client-logo:hover img{filter:none;opacity:1}
+
+/* Mantém o blend das imagens com o fundo também durante o movimento da faixa. */
+.clients-window{mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.clients-track{position:relative;left:0;will-change:left;animation:dcas-clients-scroll-polished 150s linear infinite}
+@keyframes dcas-clients-scroll-polished{to{left:-50%}}

@@ -1,0 +1,8 @@
+/* Ajustes visuais da página inicial. */
+html{background:#f5f9fd}
+body{background:linear-gradient(180deg,#f5f9fd 12%,#e8f1f9 42%,#cbdff0 72%,#b7d1e7 100%)}
+main{width:100%;max-width:none;margin-inline:0}
+
+/* O fundo contínuo alcança as laterais dos segmentos e do mapa. */
+main>.kiln-section{background:transparent!important}
+main>.kiln-section .arc-carousel{background:transparent;border-color:transparent}

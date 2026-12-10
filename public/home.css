@@ -91,3 +91,6 @@ body main .dcas-coverage,body main .clients-section,body main .action-plan,body 
 .contact{color:#142a3a!important}.contact h2,.contact .contact-phone,.contact .contact-email,.contact .locations{color:#142a3a!important}.contact .eyebrow,.contact p{color:#46647a!important}.contact form{background:#fffffff0!important;box-shadow:0 20px 55px #142a3a1c}
 body footer{background:linear-gradient(135deg,#b7d1e7,#dceaf6)!important;color:#142a3a!important}
 footer .footer-top p,footer .footer-bottom{color:#46647a!important;border-color:#142a3a20!important}footer a{color:#142a3a!important}footer a:hover{color:#b8652c!important}
+
+/* Cabeçalho sobreposto: a imagem do destaque permanece visível atrás da navegação. */
+.new-header{background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
