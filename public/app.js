@@ -15,30 +15,30 @@ const kilnCards=[...document.querySelectorAll('.kiln-card')];kilnCards.forEach(c
 // The original cards already wrap in arcRender. Keeping only that sequence
 // prevents the same photo from appearing several times in a row.
 const arcStage=document.querySelector('.arc-stage'),arcCards=[...document.querySelectorAll('.arc-card')],arcPause=document.querySelector('#arc-pause');
-let arcOffset=0,arcUserPaused=motionQuery.matches,arcHovered=false,arcDragging=false,arcStart=0,arcLast=0,arcVisible=true;
+let arcOffset=0,arcUserPaused=motionQuery.matches,arcHovered=false,arcDragging=false,arcPointer=null,arcLast=0,arcVisible=true;
 function arcRender(){const gap=window.innerWidth<761?250:300;arcCards.forEach((card,i)=>{let d=((i-arcOffset+arcCards.length/2)%arcCards.length+arcCards.length)%arcCards.length-arcCards.length/2;const x=d*gap,angle=Math.max(-48,Math.min(48,d*12)),z=Math.min(200,d*d*23);card.style.transform=`translateX(calc(-50% + ${x}px)) translateZ(${z}px) rotateY(${-angle}deg)`;card.style.zIndex=String(100-Math.round(Math.abs(d)*10));card.style.visibility=Math.abs(d)>3?'hidden':'visible';card.setAttribute('aria-hidden',String(Math.abs(d)>3))})}
 function arcSetPaused(){if(!arcPause)return;arcPause.textContent=arcUserPaused?'▶':'Ⅱ';arcPause.setAttribute('aria-pressed',String(arcUserPaused));arcPause.setAttribute('aria-label',arcUserPaused?'Retomar segmentos':'Pausar segmentos')}
 function arcFrame(now){const dt=arcLast?Math.min(now-arcLast,60):0;arcLast=now;if(!arcUserPaused&&!arcHovered&&!arcDragging&&arcVisible&&!document.hidden)arcOffset=(arcOffset+dt*.00012)%arcCards.length;arcRender();requestAnimationFrame(arcFrame)}
-arcStage.addEventListener('pointerdown',e=>{if(e.button!==0)return;arcDragging=true;arcStart=e.clientX;arcStage.setPointerCapture(e.pointerId)});arcStage.addEventListener('pointermove',e=>{if(!arcDragging)return;arcOffset-=(e.clientX-arcStart)/(window.innerWidth<761?250:300);arcStart=e.clientX;arcRender()});['pointerup','pointercancel','lostpointercapture'].forEach(name=>arcStage.addEventListener(name,()=>arcDragging=false));arcStage.addEventListener('mouseenter',()=>arcHovered=true);arcStage.addEventListener('mouseleave',()=>arcHovered=false);arcStage.addEventListener('focusin',()=>arcHovered=true);arcStage.addEventListener('focusout',()=>arcHovered=false);function arcMove(n){arcOffset=Math.round(arcOffset)+n;arcRender()}document.querySelector('#arc-prev')?.addEventListener('click',()=>arcMove(-1));document.querySelector('#arc-next')?.addEventListener('click',()=>arcMove(1));arcPause?.addEventListener('click',()=>{arcUserPaused=!arcUserPaused;arcSetPaused()});arcStage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();arcMove(e.key==='ArrowRight'?1:-1)}});motionQuery.addEventListener('change',e=>{arcUserPaused=e.matches;arcSetPaused()});new IntersectionObserver(entries=>arcVisible=entries[0].isIntersecting).observe(arcStage);arcSetPaused();arcRender();requestAnimationFrame(arcFrame);
+arcStage.addEventListener('pointerdown',event=>{if(event.button!==0)return;arcPointer={id:event.pointerId,startX:event.clientX,lastX:event.clientX,card:event.target.closest?.('.arc-card')||null,moved:false}});
+arcStage.addEventListener('pointermove',event=>{const pointer=arcPointer;if(!pointer||pointer.id!==event.pointerId)return;if(!pointer.moved&&Math.abs(event.clientX-pointer.startX)<12)return;if(!pointer.moved){pointer.moved=true;arcDragging=true;arcStage.setPointerCapture(event.pointerId)}arcOffset-=(event.clientX-pointer.lastX)/(window.innerWidth<761?250:300);pointer.lastX=event.clientX;arcRender()});
+function arcEndPointer(event){const pointer=arcPointer;if(!pointer||pointer.id!==event.pointerId)return;arcPointer=null;arcDragging=false;if(pointer.moved||event.type!=='pointerup')return;const card=event.target.closest?.('.arc-card')||pointer.card;const destination=card?.dataset.segmentHref;if(destination)window.location.assign(destination)}
+['pointerup','pointercancel','lostpointercapture'].forEach(name=>arcStage.addEventListener(name,arcEndPointer));arcStage.addEventListener('mouseenter',()=>arcHovered=true);arcStage.addEventListener('mouseleave',()=>arcHovered=false);arcStage.addEventListener('focusin',()=>arcHovered=true);arcStage.addEventListener('focusout',()=>arcHovered=false);function arcMove(n){arcOffset=Math.round(arcOffset)+n;arcRender()}document.querySelector('#arc-prev')?.addEventListener('click',()=>arcMove(-1));document.querySelector('#arc-next')?.addEventListener('click',()=>arcMove(1));arcPause?.addEventListener('click',()=>{arcUserPaused=!arcUserPaused;arcSetPaused()});arcStage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();arcMove(e.key==='ArrowRight'?1:-1)}});motionQuery.addEventListener('change',e=>{arcUserPaused=e.matches;arcSetPaused()});new IntersectionObserver(entries=>arcVisible=entries[0].isIntersecting).observe(arcStage);arcSetPaused();arcRender();requestAnimationFrame(arcFrame);
 
-/* Os cards levam ao detalhe do segmento sem confundir um arraste com um toque. */
+/* Um toque abre o segmento; apenas um arraste horizontal move o carrossel. */
 const arcSegmentLinks=['limpeza','jardinagem','servicos-de-suporte','industria','administrativo','limpeza','jardinagem','servicos-de-suporte','industria','administrativo'];
 const arcSegmentLabels=['Limpeza e conservação','Jardinagem e áreas verdes','Serviços de suporte','Indústria e logística','Administrativo e recepção'];
-let arcLinkStart,arcLinkBlockedUntil=0;
-arcStage?.addEventListener('pointerdown',event=>{arcLinkStart={x:event.clientX,y:event.clientY}},{capture:true});
-arcStage?.addEventListener('pointermove',event=>{if(!arcLinkStart)return;if(Math.hypot(event.clientX-arcLinkStart.x,event.clientY-arcLinkStart.y)>9)arcLinkBlockedUntil=performance.now()+260},{capture:true});
-arcStage?.addEventListener('pointerup',()=>{arcLinkStart=undefined},{capture:true});
 arcCards.forEach((card,index)=>{
   const slug=arcSegmentLinks[index],label=arcSegmentLabels[index%arcSegmentLabels.length];
   if(!slug)return;
   const destination='segmentos.html#'+slug;
   card.dataset.segmentLink=slug;
+  card.dataset.segmentHref=destination;
   card.setAttribute('role','link');
   card.tabIndex=0;
   card.setAttribute('aria-label','Conhecer '+label);
-  const openSegment=event=>{if(performance.now()<arcLinkBlockedUntil){event.preventDefault();return}window.location.assign(destination)};
-  card.addEventListener('click',openSegment);
-  card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();openSegment(event)}});
+  const openSegment=()=>window.location.assign(destination);
+  card.addEventListener('click',event=>{if(event.detail===0)openSegment()});
+  card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();openSegment()}});
 });
 
 /* A página de segmentos também aparece no menu, além de abrir pelos cartões da Home. */

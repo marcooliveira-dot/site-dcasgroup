@@ -5,7 +5,7 @@
 .clients-pause{display:flex;align-items:center;gap:9px;border:1px solid #c9d5d2;border-radius:24px;background:transparent;color:#23413f;padding:10px 16px;font:inherit;font-size:.875rem;cursor:pointer;white-space:nowrap;min-height:44px}
 .clients-pause:hover{background:#e9f0ed}.clients-pause:focus-visible{outline:3px solid #dd874c;outline-offset:4px}
 .clients-window{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);padding:12px 0}
-.clients-track{display:flex;width:max-content;animation:dcas-clients-scroll 150s linear infinite;will-change:transform}
+.clients-track{display:flex;width:max-content;animation:dcas-clients-scroll 120s linear infinite;will-change:transform}
 .clients-group{display:flex;align-items:center;gap:48px;list-style:none;margin:0;padding:0 48px 0 0;flex-shrink:0}
 .client-logo{flex:0 0 164px;width:164px;height:80px;list-style:none}
 .client-logo-frame{display:block;position:relative;width:164px;height:80px;overflow:hidden;mix-blend-mode:multiply}
@@ -26,5 +26,5 @@
 
 /* Mantém o blend das imagens com o fundo também durante o movimento da faixa. */
 .clients-window{mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.clients-track{position:relative;left:0;will-change:left;animation:dcas-clients-scroll-polished 150s linear infinite}
+.clients-track{position:relative;left:0;will-change:left;animation:dcas-clients-scroll-polished 120s linear infinite}
 @keyframes dcas-clients-scroll-polished{to{left:-50%}}
