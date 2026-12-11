@@ -41,6 +41,18 @@ arcCards.forEach((card,index)=>{
   card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();openSegment(event)}});
 });
 
+/* A página de segmentos também aparece no menu, além de abrir pelos cartões da Home. */
+const siteMenu=document.querySelector('#nav');
+const hasSegmentsLink=[...(siteMenu?.querySelectorAll('a')||[])].some(link=>/\/?segmentos\.html(?:$|#)/.test(link.getAttribute('href')||''));
+if(siteMenu&&!hasSegmentsLink){
+  const segmentsMenuLink=document.createElement('a');
+  segmentsMenuLink.href='segmentos.html';
+  segmentsMenuLink.textContent='Segmentos';
+  segmentsMenuLink.dataset.dcasSegmentsMenu='1';
+  const servicesMenuLink=[...siteMenu.querySelectorAll('a')].find(link=>(link.getAttribute('href')||'').includes('#servicos'));
+  if(servicesMenuLink)servicesMenuLink.insertAdjacentElement('afterend',segmentsMenuLink);else siteMenu.append(segmentsMenuLink);
+}
+
 /* Plano em ação */
 const actionPlan=document.querySelector('[data-action-plan]');
 if(actionPlan){

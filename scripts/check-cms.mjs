@@ -126,7 +126,11 @@ for(let round=0;round<2;round++){
 console.log('Home salva: fundo e logos do GitHub atualizados, conteúdo/layout preservados, clones removidos e republicação sem duplicação: OK.');
 
 // Segments are an editable built-in page, reached from the Home carousel.
-r=await call('/api/editor/pages');const segmentPages=(await r.json()).pages;assert.ok(segmentPages.some(p=>p.name==='segmentos.html'&&p.published));
+r=await call('/api/editor/pages');const segmentPages=(await r.json()).pages;assert.ok(segmentPages.some(p=>p.name==='segmentos.html'&&p.published&&p.showInMenu));
 r=await call('/segmentos.html');assert.equal(r.status,200);const segmentsHtml=await r.text();assert.match(segmentsHtml,/SEGMENTOS ATENDIDOS/);assert.match(segmentsHtml,/id="limpeza"/);assert.match(segmentsHtml,/id="jardinagem"/);assert.match(segmentsHtml,/id="servicos-de-suporte"/);assert.match(segmentsHtml,/id="industria"/);assert.match(segmentsHtml,/id="administrativo"/);
+const segmentMenuFixture='<html><body><nav><a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#contato">Fale com a gente</a></nav></body></html>';
+r=await call('/api/editor/page?name=index.html');const segmentMenuTag=(await r.json()).etag;
+r=await call('/api/editor/page?name=index.html','PUT',JSON.stringify({html:segmentMenuFixture}),{'If-Match':segmentMenuTag});assert.equal(r.status,200);
+r=await call('/');assert.match(await r.text(),/data-cms-page="segmentos\.html"[^>]*>Segmentos<\/a>/);
 r=await call('/api/editor/page?name=segmentos.html');const segmentsEdit=await r.json();r=await call('/api/editor/page?name=segmentos.html','PUT',JSON.stringify({html:segmentsEdit.html.replace('Cuidado que acompanha','Cuidado sob medida')}),{'If-Match':segmentsEdit.etag});assert.equal(r.status,200);r=await call('/segmentos.html');assert.match(await r.text(),/Cuidado sob medida/);
 console.log('Segmentos: página editável, âncoras e conteúdo inicial disponíveis: OK.');
