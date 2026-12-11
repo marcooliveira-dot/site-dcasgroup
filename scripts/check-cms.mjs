@@ -112,3 +112,15 @@ r=await call('/produtos.html');assert.equal(r.status,200);const productHtml=awai
 r=await call('/produtos-epi.html');assert.equal(r.status,301);assert.equal(r.headers.get('Location'),'/produtos.html');
 r=await call('/api/editor/page?name=produtos.html');const productEdit=await r.json();r=await call('/api/editor/page?name=produtos.html','PUT',JSON.stringify({html:productEdit.html.replace('O cuidado começa','Preparo orientado')}),{'If-Match':productEdit.etag});assert.equal(r.status,200);r=await call('/produtos.html');assert.match(await r.text(),/Preparo orientado/);
 console.log('Produtos: aba única, página editável, copo isolado, referência do plano e endereço anterior preservado: OK.');
+
+// Existing Studio Home receives GitHub presentation updates without losing its content/layout.
+const savedHome='<html><head><link href="layout-polish.css?v=old" rel="stylesheet"></head><body><main><section id="inicio"><h1 data-dcas-layout="layout-123" data-dcas-layout-desktop="{&quot;x&quot;:4}">Título personalizado mantido</h1><img src="/media/foto-personalizada.jpg" style="width:65%;border-radius:30px"><img src="assets/clientes/supergasbras.webp" alt="Meu texto" style="width:180px"><img src="/media/logo-personalizado.png" alt="Personalizado"></section><section data-dcas-clients="1"><h2>Clientes personalizados</h2></section><article class="arc-card" data-duplicate="true">Cópia gerada</article><article class="arc-card">Card criado pela equipe</article><script src="app.js?v=old"></script></main></body></html>';
+r=await call('/api/editor/page?name=index.html');const homeSyncTag=(await r.json()).etag;
+r=await call('/api/editor/page?name=index.html','PUT',JSON.stringify({html:savedHome}),{'If-Match':homeSyncTag});assert.equal(r.status,200);
+for(let round=0;round<2;round++){
+ r=await call('/');const synced=await r.text();
+ assert.match(synced,/Título personalizado mantido/);assert.match(synced,/data-dcas-layout-desktop/);assert.match(synced,/width:65%;border-radius:30px/);assert.match(synced,/src="\/media\/foto-personalizada.jpg"/);assert.match(synced,/src="\/assets\/clientes\/supergasbras-transparent.png" alt="Meu texto" style="width:180px"/);assert.match(synced,/\/media\/logo-personalizado.png/);assert.match(synced,/Clientes personalizados/);assert.match(synced,/Card criado pela equipe/);assert.doesNotMatch(synced,/Cópia gerada/);assert.equal((synced.match(/href="\/layout-polish.css/g)||[]).length,1);assert.match(synced,/app.js\?v=home-sync1/);
+ r=await call('/api/editor/page?name=index.html');const editor=await r.json();assert.match(editor.html,/supergasbras-transparent.png/);
+ if(round===0){assert.equal(store.get('pages/index.html').value.includes('supergasbras.webp'),true);r=await call('/api/editor/page?name=index.html','PUT',JSON.stringify({html:editor.html}),{'If-Match':editor.etag});assert.equal(r.status,200);}
+}
+console.log('Home salva: fundo e logos do GitHub atualizados, conteúdo/layout preservados, clones removidos e republicação sem duplicação: OK.');

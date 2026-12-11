@@ -23,6 +23,21 @@ function upgradeClients(html){
  return html;
 }
 
+function upgradeHomePresentation(html){
+ if(!/\bid=["']inicio["']/.test(html))return html;
+ // Upgrade only known repository logos; uploaded/custom URLs and all attributes survive.
+ const replacements=new Map();
+ for(const match of CLIENT_LOGOS.matchAll(/\bsrc=["']\/?assets\/clientes\/([^"']+)-transparent\.png["']/g))replacements.set(match[1],'/assets/clientes/'+match[1]+'-transparent.png');
+ html=html.replace(/<img\b[^>]*>/gi,tag=>tag.replace(/(\bsrc\s*=\s*)(["'])([^"']+)\2/i,(all,prefix,quote,url)=>{
+  const old=url.match(/^\/?assets\/clientes\/([^/?]+)\.(?:png|jpe?g|webp)(?:\?[^#]*)?$/i);
+  return old&&replacements.has(old[1])?prefix+quote+replacements.get(old[1])+quote:all;
+ }));
+ // Remove only runtime-generated carousel clones, never manually created cards.
+ html=html.replace(/<article\b(?=[^>]*\bdata-duplicate=["']true["'])[^>]*>[\s\S]*?<\/article>/gi,'');
+ html=html.replace(/<link\b[^>]*>/gi,tag=>localAssetName(tag,'href')==='layout-polish.css'?'':tag);
+ return html.replace(/<\/body>/i,'<link rel="stylesheet" href="/layout-polish.css?v=home-sync1"></body>');
+}
+
 function upgradeActionPlan(html){
  // Saved Studio pages keep their edits while receiving the new shared section.
  if(!/id=["']inicio["']/.test(html)||/id=["']plano-em-acao["']/.test(html))return html;
@@ -30,7 +45,7 @@ function upgradeActionPlan(html){
 }
 
 function upgradeSignature(html){return html.replace('Ilustração de um documento e das etapas de assinatura','Documento digital com selo ZapSign de compromisso com o planeta').replace(/(<div class="signature-seal">)<span aria-hidden="true">✓<\/span>/g,'$1<img src="/assets/zapsign-selo.jpg" alt="ZapSign by Truora — certificado de compromisso com o planeta" width="210" height="210">').replace(/href="\/?systems\.css(?:\?[^"<>]*)?"/g,'href="/systems.css?v=seal2"')}
-const sharedStyles=new Set(['privacy.css','i18n.css','mop-menu.css','coverage-map.css','coverage-map-static.css','danilo.css','holiday.css']);
+const sharedStyles=new Set(['privacy.css','i18n.css','mop-menu.css','coverage-map.css','coverage-map-static.css','danilo.css','holiday.css','layout-polish.css']);
 const sharedScripts=new Set(['privacy.js','i18n.js','mop-menu.js','coverage-map.js','coverage-map-static.js','danilo.js','danilo-neon.js','portal-menu.js','holiday.js']);
 function localAssetName(tag,attribute){
  const match=tag.match(new RegExp('(?:^|\\s)'+attribute+'\\s*=\\s*["\']([^"\']+)["\']','i'));
@@ -57,12 +72,12 @@ function withMenu(html,records){
  const productsPage=visible.find(p=>p.name==='produtos.html');
  const products=productsPage?link(productsPage):'';
  const links=visible.filter(p=>p.name!=='portal-colaborador.html'&&p.name!=='produtos.html').map(link).join('');
- const content=upgradeClients(upgradeActionPlan(upgradeSignature(upgradeCoverage(stripMenu(html)))));const mapAssets=/data-dcas-map="[12]"/.test(content)?'<link rel="stylesheet" href="/coverage-map-static.css?v=interactive3"><script src="/coverage-map-static.js?v=interactive3" defer></script>':'';
-  const brandContent=content.replace(/href="\/?clients\.css(?:\?[^"<>]*)?"/g,'href="/clients.css?v=brand3"');
+ const content=upgradeHomePresentation(upgradeClients(upgradeActionPlan(upgradeSignature(upgradeCoverage(stripMenu(html))))));const mapAssets=/data-dcas-map="[12]"/.test(content)?'<link rel="stylesheet" href="/coverage-map-static.css?v=interactive3"><script src="/coverage-map-static.js?v=interactive3" defer></script>':'';
+  const brandContent=content.replace(/href="\/?clients\.css(?:\?[^"<>]*)?"/g,'href="/clients.css?v=home-sync1"');
   const portalContent=brandContent.replace(/Portal do cliente/gi,'Portal do colaborador').replace(/https:\/\/dcasgroup\.com\/Publicacao\.aspx\?id=641041/g,'/portal-colaborador.html');
   const ordered=portalContent.replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/i,n=>{const contact=/<a\b(?=[^>]*href="[^"]*#contato")[^>]*>/;return (contact.test(n)?n.replace(contact,match=>products+portal+match):n.replace('</nav>',products+portal+'</nav>')).replace('</nav>',links+'</nav>')});
   const pageAssets=mapAssets+'<link rel="stylesheet" href="/holiday.css?v=christmas2"><script src="/holiday.js?v=christmas2" defer></script><link rel="stylesheet" href="/mop-menu.css?v=hamburger3"><script src="/mop-menu.js?v=cleanup1" defer></script><link rel="stylesheet" href="/danilo.css?v=rocket3"><script src="/danilo.js?v=christmas2" defer></script><link rel="stylesheet" href="/privacy.css?v=footer3"><script src="/privacy.js?v=footer2" defer></script><link rel="stylesheet" href="/i18n.css?v=after-menu3"><script src="/i18n.js?v=products1" defer></script>';
-  return ordered.replace(/src="(\/?)assets\/logo\.jpg"/g,'src="$1assets/dcas-simbolo-transparente.png"').replace(/src="\/?app\.js(?:\?[^"<>]*)?"/g,'src="/app.js?v=media5"').replace(/href="\/?home\.css(?:\?[^"<>]*)?"/g,'href="/home.css?v=blue3"').replace('</body>',pageAssets+'</body>');
+  return ordered.replace(/src="(\/?)assets\/logo\.jpg"/g,'src="$1assets/dcas-simbolo-transparente.png"').replace(/src="\/?app\.js(?:\?[^"<>]*)?"/g,'src="/app.js?v=home-sync1"').replace(/href="\/?home\.css(?:\?[^"<>]*)?"/g,'href="/home.css?v=home-sync1"').replace('</body>',pageAssets+'</body>');
 }
 
 const DANILO_KNOWLEDGE=[

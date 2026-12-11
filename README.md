@@ -112,3 +112,10 @@ Selecione um elemento na prévia e ative **Arraste com o mouse** no inspetor. Ar
 O editor mantém configurações separadas para computador, tablet e celular. Ao publicar, `public/admin-layout.js` gera CSS por faixa (acima de 1000 px, de 601 a 1000 px, até 600 px). As posições são adaptadas à largura da tela usando vw, preservando os transforms usados nas animações. O elemento continua no fluxo original: a movimentação visual não reorganiza automaticamente os blocos ao redor; sobreposição e recorte por contêineres devem ser conferidos na prévia. A alça de proporção preserva a razão do elemento; a altura final de blocos com texto também depende do conteúdo.
 
 Somente os atributos de layout e o CSS necessário são publicados. Alças, estilos de seleção e o perfil forçado da prévia são removidos na serialização. A movimentação afeta a página em edição e só aparece para os visitantes após publicar.
+
+
+## Home salva e atualizações visuais do GitHub
+
+A Home publicada pelo Studio continua como fonte dos textos, uploads e ajustes de layout. Ao servir a página ou abrir o editor, `upgradeHomePresentation` aplica as atualizações compartilhadas: fundo `layout-polish.css`, versão atual dos scripts/estilos, logos transparentes correspondentes aos arquivos conhecidos e remoção de cards marcados como cópias automáticas. Logos enviados em `/media/`, atributos de estilo e cards criados manualmente são preservados. A mesclagem é idempotente e não regrava a cópia salva durante a leitura; ao publicar pelo Studio, a versão mesclada é persistida normalmente.
+
+Isso não é uma mesclagem automática de qualquer mudança de HTML: novas alterações estruturais do GitHub precisam de uma migração explícita quando afetarem páginas já salvas. Testes em `scripts/check-cms.mjs` verificam preservação, republicação, cache e ausência de duplicações.
