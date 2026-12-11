@@ -21,6 +21,26 @@ function arcSetPaused(){if(!arcPause)return;arcPause.textContent=arcUserPaused?'
 function arcFrame(now){const dt=arcLast?Math.min(now-arcLast,60):0;arcLast=now;if(!arcUserPaused&&!arcHovered&&!arcDragging&&arcVisible&&!document.hidden)arcOffset=(arcOffset+dt*.00012)%arcCards.length;arcRender();requestAnimationFrame(arcFrame)}
 arcStage.addEventListener('pointerdown',e=>{if(e.button!==0)return;arcDragging=true;arcStart=e.clientX;arcStage.setPointerCapture(e.pointerId)});arcStage.addEventListener('pointermove',e=>{if(!arcDragging)return;arcOffset-=(e.clientX-arcStart)/(window.innerWidth<761?250:300);arcStart=e.clientX;arcRender()});['pointerup','pointercancel','lostpointercapture'].forEach(name=>arcStage.addEventListener(name,()=>arcDragging=false));arcStage.addEventListener('mouseenter',()=>arcHovered=true);arcStage.addEventListener('mouseleave',()=>arcHovered=false);arcStage.addEventListener('focusin',()=>arcHovered=true);arcStage.addEventListener('focusout',()=>arcHovered=false);function arcMove(n){arcOffset=Math.round(arcOffset)+n;arcRender()}document.querySelector('#arc-prev')?.addEventListener('click',()=>arcMove(-1));document.querySelector('#arc-next')?.addEventListener('click',()=>arcMove(1));arcPause?.addEventListener('click',()=>{arcUserPaused=!arcUserPaused;arcSetPaused()});arcStage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();arcMove(e.key==='ArrowRight'?1:-1)}});motionQuery.addEventListener('change',e=>{arcUserPaused=e.matches;arcSetPaused()});new IntersectionObserver(entries=>arcVisible=entries[0].isIntersecting).observe(arcStage);arcSetPaused();arcRender();requestAnimationFrame(arcFrame);
 
+/* Os cards levam ao detalhe do segmento sem confundir um arraste com um toque. */
+const arcSegmentLinks=['limpeza','jardinagem','servicos-de-suporte','industria','administrativo','limpeza','jardinagem','servicos-de-suporte','industria','administrativo'];
+const arcSegmentLabels=['Limpeza e conservação','Jardinagem e áreas verdes','Serviços de suporte','Indústria e logística','Administrativo e recepção'];
+let arcLinkStart,arcLinkBlockedUntil=0;
+arcStage?.addEventListener('pointerdown',event=>{arcLinkStart={x:event.clientX,y:event.clientY}},{capture:true});
+arcStage?.addEventListener('pointermove',event=>{if(!arcLinkStart)return;if(Math.hypot(event.clientX-arcLinkStart.x,event.clientY-arcLinkStart.y)>9)arcLinkBlockedUntil=performance.now()+260},{capture:true});
+arcStage?.addEventListener('pointerup',()=>{arcLinkStart=undefined},{capture:true});
+arcCards.forEach((card,index)=>{
+  const slug=arcSegmentLinks[index],label=arcSegmentLabels[index%arcSegmentLabels.length];
+  if(!slug)return;
+  const destination='segmentos.html#'+slug;
+  card.dataset.segmentLink=slug;
+  card.setAttribute('role','link');
+  card.tabIndex=0;
+  card.setAttribute('aria-label','Conhecer '+label);
+  const openSegment=event=>{if(performance.now()<arcLinkBlockedUntil){event.preventDefault();return}window.location.assign(destination)};
+  card.addEventListener('click',openSegment);
+  card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();openSegment(event)}});
+});
+
 /* Plano em ação */
 const actionPlan=document.querySelector('[data-action-plan]');
 if(actionPlan){

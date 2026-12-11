@@ -1,6 +1,6 @@
 const ADMIN_EMAILS=new Set(['marco.oliveira@dcasgroup.com','vitor.oliveira020191@gmail.com','andre.manfredini@dcasgroup.com']);
 const legacyPortalRoutes={'assinatura-digital.html':'assinatura','sistemas-dcas.html':'nossos-sistemas','registro-ponto.html':'ponto'};
-const builtinPages=[{name:'index.html',title:'Home',published:true},{name:'trabalhe-conosco.html',title:'Trabalhe conosco',published:true},{name:'portal-colaborador.html',title:'Portal do colaborador',published:true,showInMenu:true},{name:'produtos.html',title:'Produtos',published:true,showInMenu:true}];
+const builtinPages=[{name:'index.html',title:'Home',published:true},{name:'trabalhe-conosco.html',title:'Trabalhe conosco',published:true},{name:'segmentos.html',title:'Segmentos atendidos',published:true},{name:'portal-colaborador.html',title:'Portal do colaborador',published:true,showInMenu:true},{name:'produtos.html',title:'Produtos',published:true,showInMenu:true}];
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
 
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

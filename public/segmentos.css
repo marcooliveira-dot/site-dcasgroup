@@ -1,0 +1,61 @@
+:root{--segments-ink:#102e49;--segments-blue:#1f8fe5;--segments-pink:#d3088d;--segments-line:#cad9e3;--segments-soft:#f4f8fc}
+.segments-page{background:#fff;color:var(--segments-ink)}
+.segments-page main{background:#fff}
+.segments-page .new-header{background:linear-gradient(90deg,#082832f4,#123d49d9);border-bottom-color:#ffffff2b;box-shadow:none;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.segments-page .new-header .brand{border-left-color:#f1a16a}
+.segments-page .new-header nav>a[aria-current=page]{color:#7cc6ff}
+.segments-page .button{border-radius:999px;background:var(--segments-pink);color:#fff;box-shadow:0 14px 30px #7c16573b}
+.segments-page .button:hover{background:#b90878}
+.segments-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(330px,.96fr);min-height:720px;padding:184px 7% 88px;overflow:hidden;background:#092630;color:#fff}
+.segments-hero:before{content:"";position:absolute;z-index:-2;inset:0;background:radial-gradient(circle at 13% 86%,#1d8cd555,transparent 31%),radial-gradient(circle at 60% 2%,#d3088d42,transparent 34%),linear-gradient(120deg,#07242e 5%,#103d4a 100%)}
+.segments-hero:after{content:"";position:absolute;z-index:-1;right:-15%;top:-15%;width:61%;height:125%;background:url("assets/dcas-prismatic-flow.png") center/cover no-repeat;opacity:.27;mix-blend-mode:screen;transform:rotate(7deg);pointer-events:none}
+.segments-hero__copy{align-self:center;max-width:680px;padding-right:40px}
+.segments-hero .eyebrow{color:#c8e5f4}
+.segments-hero h1{max-width:740px;margin:20px 0 28px;color:#fff;font:500 clamp(48px,6.1vw,92px)/.99 Manrope,sans-serif;letter-spacing:-.07em}
+.segments-hero h1 em{color:#8dcfff}
+.segments-hero__copy>p:not(.eyebrow){max-width:570px;margin:0;color:#d4e9ef;font-size:17px;line-height:1.75}
+.segments-hero .button{margin-top:32px}
+.segments-hero__image{position:relative;align-self:end;min-height:455px;margin:0;overflow:hidden;border:1px solid #ffffff30;border-radius:26px;box-shadow:0 32px 80px #0000004d}
+.segments-hero__image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#082832c9,transparent 58%)}
+.segments-hero__image img{display:block;width:100%;height:100%;min-height:455px;object-fit:cover;object-position:center}
+.segments-hero__image figcaption{position:absolute;z-index:1;left:28px;bottom:25px;font:500 17px/1.3 Manrope,sans-serif;letter-spacing:-.03em}
+.segments-overview{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.7fr);gap:38px;padding:92px 7% 42px;background:linear-gradient(110deg,#f7fbffef,#ffffffdb),url("assets/dcas-prismatic-flow.png") center 16%/cover no-repeat}
+.segments-overview h2,.segments-environments h2,.segments-cta h2{margin:16px 0 0;font:500 clamp(33px,4vw,58px)/1.05 Manrope,sans-serif;letter-spacing:-.065em}
+.segments-overview>p{align-self:end;max-width:440px;margin:0;color:#527084;font-size:16px;line-height:1.75}
+.segments-jump{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.segments-jump a{padding:12px 16px;border:1px solid #afc6d7;border-radius:999px;background:#ffffffbf;color:#1e567d;font-size:14px;font-weight:700;transition:background .2s,color .2s,transform .2s}
+.segments-jump a:hover{background:#1f8fe5;color:#fff;transform:translateY(-2px)}
+.segments-list{display:grid;gap:34px;padding:40px 7% 90px;background:#fff}
+.segment-card{display:grid;grid-template-columns:minmax(260px,.91fr) minmax(0,1.09fr);align-items:stretch;overflow:hidden;border:1px solid #d3e0e9;border-radius:28px;background:#fff;box-shadow:0 18px 42px #1234530e;scroll-margin-top:130px}
+.segment-card--reverse .segment-card__media{order:2}
+.segment-card__media{position:relative;min-height:435px;margin:0;overflow:hidden;background:#0b2b35}
+.segment-card__media:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#05212c9e,transparent 63%)}
+.segment-card__media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.segment-card:hover .segment-card__media img{transform:scale(1.045)}
+.segment-card__media span{position:absolute;z-index:1;left:26px;bottom:20px;color:#fff;font:500 60px/1 Manrope,sans-serif;letter-spacing:-.08em}
+.segment-card__content{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(34px,5vw,74px)}
+.segment-card__content .eyebrow{color:#34799d}
+.segment-card__content h2{max-width:650px;margin:16px 0;color:#102e49;font:500 clamp(29px,3.25vw,49px)/1.06 Manrope,sans-serif;letter-spacing:-.06em}
+.segment-card__content>p:not(.eyebrow){max-width:620px;margin:0;color:#5b7283;font-size:16px;line-height:1.75}
+.segment-card__content ul{display:grid;gap:10px;max-width:650px;margin:28px 0 30px;padding:0;list-style:none;color:#294d63;font-size:14px;line-height:1.55}
+.segment-card__content li{position:relative;padding-left:19px}
+.segment-card__content li:before{content:"";position:absolute;left:0;top:.58em;width:7px;height:7px;border-radius:50%;background:linear-gradient(145deg,#1f9de8,#d3088d)}
+.segment-card__content .text-link{margin-top:auto;color:#0f577d;font-size:14px}
+.segments-environments{display:grid;grid-template-columns:minmax(0,.9fr) minmax(350px,1.1fr);gap:64px;padding:90px 7%;background:linear-gradient(105deg,#ecf8ffed,#f9f3fff0),url("assets/dcas-prismatic-flow.png") center 64%/cover no-repeat}
+.segments-environments .eyebrow{color:#34799d}
+.segments-environments ul{display:flex;align-content:flex-start;flex-wrap:wrap;gap:10px;margin:0;padding:8px 0 0;list-style:none}
+.segments-environments li{padding:12px 15px;border:1px solid #b5d1e4;border-radius:999px;background:#ffffffb8;color:#174f72;font-size:14px;font-weight:600}
+.segments-cta{display:flex;align-items:center;justify-content:space-between;gap:48px;padding:84px 7%;background:#092b36;color:#fff}
+.segments-cta .eyebrow{color:#9ed9fb}
+.segments-cta h2{max-width:820px;color:#fff}
+.segments-cta h2 em{color:#f29cd0;font-style:normal}
+.segments-cta .button{flex-shrink:0;min-width:184px;justify-content:center}
+.segments-footer{display:grid;grid-template-columns:1fr auto;gap:32px;padding:50px 7% 25px;background:#fff;color:#17384d}
+.segments-footer>div:first-child{display:flex;align-items:center;gap:38px}
+.segments-footer p{margin:0;color:#5d7484;font-size:13px;line-height:1.65}
+.segments-footer__links{display:flex;align-items:center;gap:20px;font-size:13px;font-weight:700}
+.segments-footer__links a:hover{color:#d3088d}
+.segments-footer>small{grid-column:1/-1;padding-top:19px;border-top:1px solid #d8e3e9;color:#708595;font-size:11px}
+@media(max-width:920px){.segments-hero{grid-template-columns:1fr;gap:46px;min-height:auto;padding-top:160px}.segments-hero__copy{padding-right:0}.segments-hero__image{max-width:650px;width:100%}.segments-overview,.segments-environments{grid-template-columns:1fr;gap:25px}.segments-overview>p{align-self:auto}.segment-card{grid-template-columns:1fr}.segment-card--reverse .segment-card__media{order:0}.segment-card__media{min-height:360px}.segments-cta{align-items:flex-start;flex-direction:column}.segments-footer{grid-template-columns:1fr}.segments-footer>div:first-child{align-items:flex-start;flex-direction:column;gap:16px}.segments-footer__links{flex-wrap:wrap}}
+@media(max-width:620px){.segments-hero{padding:136px 7% 60px}.segments-hero h1{font-size:clamp(47px,13vw,68px)}.segments-hero__copy>p:not(.eyebrow){font-size:15px}.segments-hero__image,.segments-hero__image img{min-height:330px}.segments-overview,.segments-list,.segments-environments,.segments-cta{padding-left:6%;padding-right:6%}.segments-overview{padding-top:62px}.segments-list{gap:20px;padding-top:28px;padding-bottom:60px}.segment-card{border-radius:20px}.segment-card__media{min-height:280px}.segment-card__content{padding:30px 24px}.segment-card__content h2{font-size:30px}.segment-card__content>p:not(.eyebrow){font-size:15px}.segments-environments{padding-top:62px;padding-bottom:62px}.segments-cta{padding-top:62px;padding-bottom:62px}.segments-cta h2{font-size:33px}.segments-footer{padding-left:6%;padding-right:6%}.segments-jump{gap:8px}.segments-jump a,.segments-environments li{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.segment-card__media img,.segments-jump a{transition:none}.segment-card:hover .segment-card__media img{transform:none}}
