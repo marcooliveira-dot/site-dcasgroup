@@ -1,8 +1,14 @@
 /* Ajustes visuais da página inicial. */
-html{background:#f5f9fd}
-body{background:linear-gradient(180deg,#f5f9fd 12%,#e8f1f9 42%,#cbdff0 72%,#b7d1e7 100%)}
-main{width:100%;max-width:none;margin-inline:0}
+:root{--dcas-flow-start:clamp(1380px,87vw,1620px)}
+html,body{background:#fff}
 
-/* O fundo contínuo alcança as laterais dos segmentos e do mapa. */
+/* Uma única mesclagem acompanha o mapa até a seção de talentos.
+   As seções ficam transparentes sobre a mesma imagem, sem reiniciar o fundo. */
+main{position:relative;width:100%;max-width:none;margin-inline:0;background-color:#f7f9f9;background-image:linear-gradient(to bottom,#f7f9f9 0,#f7f9f9 var(--dcas-flow-start),transparent var(--dcas-flow-start),transparent 100%),linear-gradient(105deg,#fffffff5 0%,#ffffffdf 48%,#ffffffb8 100%),url("assets/dcas-prismatic-flow.png");background-repeat:no-repeat;background-size:100% 100%,100% calc(100% - var(--dcas-flow-start)),100% calc(100% - var(--dcas-flow-start));background-position:center top,center var(--dcas-flow-start),center var(--dcas-flow-start)}
+
 main>.kiln-section{background:transparent!important}
 main>.kiln-section .arc-carousel{background:transparent;border-color:transparent}
+body main .dcas-coverage,body main .clients-section,body main .action-plan,body main .process,body main .dcas-differentials,body main .contact,body main .career{background:transparent!important}
+body main .dcas-coverage,body main .clients-section,body main .action-plan{border-color:transparent!important}
+
+@media(max-width:760px){:root{--dcas-flow-start:1380px}}
