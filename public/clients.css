@@ -23,8 +23,3 @@
 .client-logo-frame{background:transparent;mix-blend-mode:normal}
 .client-logo img{filter:none;opacity:1;mix-blend-mode:normal}
 .client-logo:hover img{filter:none;opacity:1}
-
-/* Mantém o blend das imagens com o fundo também durante o movimento da faixa. */
-.clients-window{mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.clients-track{position:relative;left:0;will-change:left;animation:dcas-clients-scroll-polished 120s linear infinite}
-@keyframes dcas-clients-scroll-polished{to{left:-50%}}

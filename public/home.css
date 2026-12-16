@@ -98,3 +98,14 @@ footer .footer-top p,footer .footer-bottom{color:#46647a!important;border-color:
 /* Cada foto do carrossel também funciona como atalho para o segmento correspondente. */
 .arc-card[data-segment-link]{cursor:pointer}
 .arc-card[data-segment-link]:focus-visible{outline:3px solid #fff;outline-offset:5px}
+
+/* Deixa os controles livres da Danilô no canto direito. */
+@media(max-width:760px){
+  .arc-toolbar{padding-right:100px;gap:12px;flex-wrap:wrap}
+  .arc-toolbar>div{gap:6px}
+  .arc-toolbar button{width:44px;height:44px}
+}
+@media(max-width:450px){
+  .arc-toolbar{flex-direction:column;align-items:flex-start;gap:8px}
+  .arc-toolbar>span{max-width:none}
+}

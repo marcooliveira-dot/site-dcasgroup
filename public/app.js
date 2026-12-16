@@ -1,13 +1,47 @@
 const menu=document.querySelector('#menu'),nav=document.querySelector('#nav');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');menu.textContent=open?'×':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰';menu.setAttribute('aria-label','Abrir menu')}));const details=[['LIMPEZA PREDIAL','Um ambiente bem cuidado faz toda a diferença.','Limpeza predial e serviços gerais com profissionais selecionados de acordo com as necessidades do seu espaço.'],['PORTARIA, CONTROLE DE ACESSO E RECEPÇÃO','Uma boa experiência começa na chegada.','Profissionais para recepção, portaria e controle de acesso, com atenção à comunicação e à rotina do seu ambiente.'],['MANUTENÇÃO E JARDINAGEM','Cuidado com o que faz parte do seu dia a dia.','Serviços de manutenção e jardinagem planejados de acordo com as necessidades do seu espaço.'],['LOGÍSTICA E APOIO ADMINISTRATIVO','O apoio certo para a operação seguir em frente.','Suporte em logística, digitação e atividades de auxiliar administrativo, conforme a necessidade da sua empresa.']];document.querySelectorAll('[data-service]').forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===0));b.addEventListener('click',()=>{document.querySelectorAll('[data-service]').forEach(c=>{c.classList.remove('active');c.setAttribute('aria-pressed','false')});b.classList.add('active');b.setAttribute('aria-pressed','true');['#detail-label','#detail-title','#detail-copy'].forEach((s,j)=>document.querySelector(s).textContent=details[i][j]);document.querySelector('#service-select').selectedIndex=i+1})});document.querySelector('#year').textContent=new Date().getFullYear();document.querySelector('#proposal').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const body=`Nome: ${f.get('nome')}\nE-mail: ${f.get('email')}\nServiço: ${f.get('servico')}\n\n${f.get('mensagem')}`;window.location.href='mailto:comercial@dcasgroup.com?subject='+encodeURIComponent('Solicitação de proposta — '+f.get('servico'))+'&body='+encodeURIComponent(body);document.querySelector('#form-status').textContent='Solicitação preparada. Se o aplicativo não abrir, escreva para comercial@dcasgroup.com ou ligue (11) 5200-1878.'});
 
-// Hero slideshow. Keep photo, counter and controls in sync.
+const motionQuery=matchMedia('(prefers-reduced-motion: reduce)');
+function watchSection(element, update, rootMargin='0px'){
+  if(!element)return;
+  let visible=false;
+  const sync=()=>update(visible&&!document.hidden);
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()},{rootMargin}).observe(element);
+  document.addEventListener('visibilitychange',sync);
+  motionQuery.addEventListener('change',sync);
+}
+
+// Keep the current photo on screen until the next one has decoded.
 const slides=[...document.querySelectorAll('.hero-slide')];
-const motionQuery=window.matchMedia('(prefers-reduced-motion: reduce)');
-let slideIndex=0,slideTimer=null;
 document.querySelectorAll('.slide-bottom,.slide-progress').forEach(el=>el.remove());
-function displaySlide(index){if(!slides.length)return;slideIndex=(index+slides.length)%slides.length;slides.forEach((slide,i)=>{slide.classList.toggle('is-active',i===slideIndex);slide.setAttribute('aria-hidden',String(i!==slideIndex))})}
-function scheduleSlides(){clearInterval(slideTimer);slideTimer=null;if(slides.length>1&&!motionQuery.matches&&!document.hidden)slideTimer=setInterval(()=>displaySlide(slideIndex+1),6000)}
-document.addEventListener('visibilitychange',scheduleSlides);motionQuery.addEventListener('change',scheduleSlides);displaySlide(0);scheduleSlides();
+let slideIndex=0,slideTimer,slideGeneration=0;
+function displaySlide(index){
+  slideIndex=index;
+  slides.forEach((slide,i)=>{
+    slide.classList.toggle('is-active',i===index);
+    slide.setAttribute('aria-hidden',String(i!==index));
+  });
+}
+displaySlide(0);
+watchSection(document.querySelector('.hero-slides'),visible=>{
+  clearTimeout(slideTimer);
+  const generation=++slideGeneration;
+  if(!visible||motionQuery.matches||slides.length<2)return;
+  async function advance(){
+    for(let step=1;step<slides.length;step++){
+      const index=(slideIndex+step)%slides.length;
+      const image=slides[index];
+      if(image.dataset.slideSrc){
+        image.src=image.dataset.slideSrc;
+        delete image.dataset.slideSrc;
+      }
+      try{await image.decode()}catch{}
+      if(generation!==slideGeneration)return;
+      if(image.naturalWidth){displaySlide(index);break}
+    }
+    slideTimer=setTimeout(advance,6000);
+  }
+  slideTimer=setTimeout(advance,6000);
+});
 
 const kilnCards=[...document.querySelectorAll('.kiln-card')];kilnCards.forEach(card=>card.querySelector('.kiln-toggle').addEventListener('click',()=>{kilnCards.forEach(c=>{const active=c===card;c.classList.toggle('expanded',active);c.querySelector('.kiln-toggle').setAttribute('aria-expanded',String(active));c.querySelector('.kiln-toggle b').textContent=active?'−':'+';c.querySelector('.kiln-description').inert=!active})}));
 
@@ -15,14 +49,36 @@ const kilnCards=[...document.querySelectorAll('.kiln-card')];kilnCards.forEach(c
 // The original cards already wrap in arcRender. Keeping only that sequence
 // prevents the same photo from appearing several times in a row.
 const arcStage=document.querySelector('.arc-stage'),arcCards=[...document.querySelectorAll('.arc-card')],arcPause=document.querySelector('#arc-pause');
-let arcOffset=0,arcUserPaused=motionQuery.matches,arcHovered=false,arcDragging=false,arcPointer=null,arcLast=0,arcVisible=true;
-function arcRender(){const gap=window.innerWidth<761?250:300;arcCards.forEach((card,i)=>{let d=((i-arcOffset+arcCards.length/2)%arcCards.length+arcCards.length)%arcCards.length-arcCards.length/2;const x=d*gap,angle=Math.max(-48,Math.min(48,d*12)),z=Math.min(200,d*d*23);card.style.transform=`translateX(calc(-50% + ${x}px)) translateZ(${z}px) rotateY(${-angle}deg)`;card.style.zIndex=String(100-Math.round(Math.abs(d)*10));card.style.visibility=Math.abs(d)>3?'hidden':'visible';card.setAttribute('aria-hidden',String(Math.abs(d)>3))})}
+let arcOffset=0,arcUserPaused=motionQuery.matches,arcHovered=false,arcDragging=false,arcPointer=null,arcLast=0,arcVisible=false,arcFrameId=0;
+function arcRender(){const gap=window.innerWidth<761?250:300;arcCards.forEach((card,i)=>{let d=((i-arcOffset+arcCards.length/2)%arcCards.length+arcCards.length)%arcCards.length-arcCards.length/2;const hidden=Math.abs(d)>3;
+if(card.getAttribute('aria-hidden')!==String(hidden)){
+  card.style.visibility=hidden?'hidden':'visible';
+  card.setAttribute('aria-hidden',String(hidden));
+}
+if(hidden)return;
+const x=d*gap,angle=Math.max(-48,Math.min(48,d*12)),z=Math.min(200,d*d*23);card.style.transform=`translateX(calc(-50% + ${x}px)) translateZ(${z}px) rotateY(${-angle}deg)`;card.style.zIndex=String(100-Math.round(Math.abs(d)*10));})}
 function arcSetPaused(){if(!arcPause)return;arcPause.textContent=arcUserPaused?'▶':'Ⅱ';arcPause.setAttribute('aria-pressed',String(arcUserPaused));arcPause.setAttribute('aria-label',arcUserPaused?'Retomar segmentos':'Pausar segmentos')}
-function arcFrame(now){const dt=arcLast?Math.min(now-arcLast,60):0;arcLast=now;if(!arcUserPaused&&!arcHovered&&!arcDragging&&arcVisible&&!document.hidden)arcOffset=(arcOffset+dt*.00012)%arcCards.length;arcRender();requestAnimationFrame(arcFrame)}
+function arcFrame(now){
+  arcFrameId=0;
+  if(!arcVisible||arcUserPaused||arcHovered||arcDragging||document.hidden){arcLast=0;return}
+  const dt=arcLast?Math.min(now-arcLast,60):0;
+  arcLast=now;
+  arcOffset=(arcOffset+dt*.00012)%arcCards.length;
+  arcRender();
+  resumeArc();
+}
+function resumeArc(){
+  if(!arcFrameId&&arcVisible&&!arcUserPaused&&!arcHovered&&!arcDragging)
+    arcFrameId=requestAnimationFrame(arcFrame);
+}
+if(arcStage&&arcCards.length){
 arcStage.addEventListener('pointerdown',event=>{if(event.button!==0)return;arcPointer={id:event.pointerId,startX:event.clientX,lastX:event.clientX,card:event.target.closest?.('.arc-card')||null,moved:false}});
 arcStage.addEventListener('pointermove',event=>{const pointer=arcPointer;if(!pointer||pointer.id!==event.pointerId)return;if(!pointer.moved&&Math.abs(event.clientX-pointer.startX)<12)return;if(!pointer.moved){pointer.moved=true;arcDragging=true;arcStage.setPointerCapture(event.pointerId)}arcOffset-=(event.clientX-pointer.lastX)/(window.innerWidth<761?250:300);pointer.lastX=event.clientX;arcRender()});
-function arcEndPointer(event){const pointer=arcPointer;if(!pointer||pointer.id!==event.pointerId)return;arcPointer=null;arcDragging=false;if(pointer.moved||event.type!=='pointerup')return;const card=event.target.closest?.('.arc-card')||pointer.card;const destination=card?.dataset.segmentHref;if(destination)window.location.assign(destination)}
-['pointerup','pointercancel','lostpointercapture'].forEach(name=>arcStage.addEventListener(name,arcEndPointer));arcStage.addEventListener('mouseenter',()=>arcHovered=true);arcStage.addEventListener('mouseleave',()=>arcHovered=false);arcStage.addEventListener('focusin',()=>arcHovered=true);arcStage.addEventListener('focusout',()=>arcHovered=false);function arcMove(n){arcOffset=Math.round(arcOffset)+n;arcRender()}document.querySelector('#arc-prev')?.addEventListener('click',()=>arcMove(-1));document.querySelector('#arc-next')?.addEventListener('click',()=>arcMove(1));arcPause?.addEventListener('click',()=>{arcUserPaused=!arcUserPaused;arcSetPaused()});arcStage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();arcMove(e.key==='ArrowRight'?1:-1)}});motionQuery.addEventListener('change',e=>{arcUserPaused=e.matches;arcSetPaused()});new IntersectionObserver(entries=>arcVisible=entries[0].isIntersecting).observe(arcStage);arcSetPaused();arcRender();requestAnimationFrame(arcFrame);
+function arcEndPointer(event){const pointer=arcPointer;if(!pointer||pointer.id!==event.pointerId)return;arcPointer=null;arcDragging=false;resumeArc();if(pointer.moved||event.type!=='pointerup')return;const card=event.target.closest?.('.arc-card')||pointer.card;const destination=card?.dataset.segmentHref;if(destination)window.location.assign(destination)}
+['pointerup','pointercancel','lostpointercapture'].forEach(name=>arcStage.addEventListener(name,arcEndPointer));arcStage.addEventListener('mouseenter',()=>arcHovered=true);arcStage.addEventListener('mouseleave',()=>{arcHovered=false;resumeArc()});arcStage.addEventListener('focusin',()=>arcHovered=true);arcStage.addEventListener('focusout',()=>{arcHovered=false;resumeArc()});function arcMove(n){arcOffset=Math.round(arcOffset)+n;arcRender()}document.querySelector('#arc-prev')?.addEventListener('click',()=>arcMove(-1));document.querySelector('#arc-next')?.addEventListener('click',()=>arcMove(1));arcPause?.addEventListener('click',()=>{arcUserPaused=!arcUserPaused;arcSetPaused();resumeArc()});arcStage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();arcMove(e.key==='ArrowRight'?1:-1)}});motionQuery.addEventListener('change',e=>{arcUserPaused=e.matches;arcSetPaused()});watchSection(arcStage,visible=>{arcVisible=visible;resumeArc()});
+matchMedia('(max-width:760px)').addEventListener('change',arcRender);
+arcSetPaused();arcRender();
+}
 
 /* Um toque abre o segmento; apenas um arraste horizontal move o carrossel. */
 const arcSegmentLinks=['limpeza','jardinagem','servicos-de-suporte','industria','administrativo','limpeza','jardinagem','servicos-de-suporte','industria','administrativo'];
@@ -62,10 +118,11 @@ if(actionPlan){
   const setActionPlanStep=index=>actionPlanSteps.forEach((step,i)=>step.classList.toggle('is-active',i===index));
   const stopActionPlan=()=>{if(actionPlanTimer){clearInterval(actionPlanTimer);actionPlanTimer=undefined}};
   const startActionPlan=()=>{if(actionPlanMotion.matches||actionPlanTimer)return;actionPlanTimer=setInterval(()=>{actionPlanIndex=(actionPlanIndex+1)%actionPlanSteps.length;setActionPlanStep(actionPlanIndex)},2200)};
-  const revealActionPlan=entry=>{if(entry.isIntersecting){actionPlan.classList.add('is-visible');startActionPlan()}else stopActionPlan()};
   setActionPlanStep(0);
-  if(actionPlanMotion.matches){actionPlan.classList.add('is-visible')}else new IntersectionObserver(entries=>entries.forEach(revealActionPlan),{threshold:.34}).observe(actionPlan);
-  actionPlanMotion.addEventListener('change',event=>{stopActionPlan();if(event.matches){actionPlan.classList.add('is-visible');setActionPlanStep(0)}else startActionPlan()});
+  watchSection(actionPlan,visible=>{
+    if(visible||motionQuery.matches)actionPlan.classList.add('is-visible');
+    if(visible&&!motionQuery.matches)startActionPlan();else stopActionPlan();
+  });
 }
 
 /* Diferenciais DCAS Group — navegação visual */
@@ -76,31 +133,44 @@ if(dcasDifferentials){
   const differentialCount=dcasDifferentials.querySelector('.dcas-showcase__count b');
   const differentialMotion=matchMedia('(prefers-reduced-motion: reduce)');
   let differentialIndex=0,differentialTimer;
+  let inView=false,nearby=false,hovered=false,focused=false;
+  function syncVideos(){
+    differentialPanels.forEach((panel,i)=>{
+      const video=panel.querySelector('video[data-video-parts]');
+      if(!video)return;
+      const active=i===differentialIndex;
+      if(active&&nearby&&!video.hasAttribute('src')){
+        video.autoplay=false;
+        video.preload='metadata';
+        video.muted=true;
+        const prefix=video.dataset.videoPrefix;
+        if(!/^[\w-]+\.part$/.test(prefix))return;
+        video.src='assets/'+prefix.slice(0,-5)+'.mp4';
+      }
+      if(active&&inView&&video.src&&!motionQuery.matches)video.play().catch(()=>{});
+      else video.pause();
+    });
+  }
   const selectDifferential=index=>{
     differentialIndex=(index+differentialOptions.length)%differentialOptions.length;
     const name=differentialOptions[differentialIndex].dataset.differential;
     differentialOptions.forEach((option,i)=>{const active=i===differentialIndex;option.classList.toggle('is-active',active);option.setAttribute('aria-pressed',String(active))});
     differentialPanels.forEach(panel=>{const active=panel.dataset.differentialPanel===name;panel.classList.toggle('is-active',active);panel.setAttribute('aria-hidden',String(!active))});
+    syncVideos();
     if(differentialCount)differentialCount.textContent=String(differentialIndex+1).padStart(2,'0');
   };
   const stopDifferentials=()=>{if(differentialTimer){clearInterval(differentialTimer);differentialTimer=undefined}};
-  const startDifferentials=()=>{if(differentialMotion.matches||differentialTimer)return;differentialTimer=setInterval(()=>selectDifferential(differentialIndex+1),4800)};
-  differentialOptions.forEach((option,index)=>option.addEventListener('click',()=>{selectDifferential(index);stopDifferentials();startDifferentials()}));
-  dcasDifferentials.addEventListener('mouseenter',stopDifferentials);
-  dcasDifferentials.addEventListener('mouseleave',startDifferentials);
-  dcasDifferentials.addEventListener('focusin',stopDifferentials);
-  dcasDifferentials.addEventListener('focusout',event=>{if(!dcasDifferentials.contains(event.relatedTarget))startDifferentials()});
-  selectDifferential(0);startDifferentials();
-  differentialMotion.addEventListener('change',event=>{stopDifferentials();if(!event.matches)startDifferentials()});
+  function schedule(){
+    stopDifferentials();
+    if(inView&&!hovered&&!focused&&!differentialMotion.matches)
+      differentialTimer=setInterval(()=>selectDifferential(differentialIndex+1),4800);
+  }
+  differentialOptions.forEach((option,index)=>option.addEventListener('click',()=>{selectDifferential(index);schedule()}));
+  dcasDifferentials.addEventListener('mouseenter',()=>{hovered=true;schedule()});
+  dcasDifferentials.addEventListener('mouseleave',()=>{hovered=false;schedule()});
+  dcasDifferentials.addEventListener('focusin',()=>{focused=true;schedule()});
+  dcasDifferentials.addEventListener('focusout',event=>{focused=dcasDifferentials.contains(event.relatedTarget);schedule()});
+  selectDifferential(0);
+  watchSection(dcasDifferentials,visible=>{nearby=visible;syncVideos()},'400px 0px');
+  watchSection(dcasDifferentials,visible=>{inView=visible;syncVideos();schedule()});
 }
-
-/* Vídeos distribuídos em partes para carregamento confiável. */
-document.querySelectorAll('[data-video-parts]').forEach(video=>{
-  const partCount=Number(video.dataset.videoParts||0);
-  const prefix=video.dataset.videoPrefix||'';
-  if(partCount<1||!prefix)return;
-  const paths=Array.from({length:partCount},(_,index)=>'/assets/'+prefix+String(index).padStart(2,'0'));
-  Promise.all(paths.map(path=>fetch(path).then(response=>{if(!response.ok)throw new Error('Vídeo indisponível');return response.arrayBuffer()})))
-    .then(parts=>{video.src=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));return video.play()})
-    .catch(()=>{});
-});

@@ -16,3 +16,14 @@ await walk(path.join(root,'public'));
 const redirect='<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url='+studio+'/admin"><title>DCAS Studio</title><a href="'+studio+'/admin">Abrir DCAS Studio</a></html>';
 await fs.writeFile(path.join(out,'admin.html'),redirect);await fs.mkdir(path.join(out,'admin'),{recursive:true});await fs.writeFile(path.join(out,'admin/index.html'),redirect);await fs.mkdir(path.join(out,'studio'),{recursive:true});await fs.writeFile(path.join(out,'studio/index.html'),redirect);await fs.writeFile(path.join(out,'.nojekyll'),'');
 console.log('GitHub Pages export: '+out+' (base '+base+')');
+
+// Static hosting serves the same MP4 URLs as the AWS range handler.
+const assetDir=path.join(out,'assets');
+const filenames=await fs.readdir(assetDir);
+for(const name of filenames.filter(file=>file.endsWith('.part00'))){
+  const prefix=name.slice(0,-2);
+  const target=path.join(assetDir,prefix.slice(0,-5)+'.mp4');
+  for(const part of filenames.filter(file=>file.startsWith(prefix)).sort()){
+    await fs.appendFile(target,await fs.readFile(path.join(assetDir,part)));
+  }
+}

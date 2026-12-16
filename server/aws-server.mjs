@@ -1,3 +1,4 @@
+import {homeVideos, streamVideo} from './home-video.mjs';
 import http from 'node:http';
 import { createDeviceControl, deviceRoutes } from './device-control.mjs';
 import fs from 'node:fs';
@@ -646,6 +647,7 @@ function sendJson(res, status, data) {
 
 async function start() {
   const { worker, assets } = await loadWorkerDirect();
+  const videos = await homeVideos(PUBLIC_DIR, assets);
   const bucket = createFsBucket(DATA_DIR);
   const env = {
     BUCKET: bucket,
@@ -667,6 +669,7 @@ async function start() {
 
       // Fast-path: stream static non-HTML assets directly from public/ without buffering in worker
       if ((req.method === 'GET' || req.method === 'HEAD') && url.pathname.startsWith('/assets/')) {
+        if (videos.has(url.pathname)) return await streamVideo(req, res, videos.get(url.pathname));
         const assetKey = decodeURIComponent(url.pathname.slice(1));
         if (Object.prototype.hasOwnProperty.call(assets, assetKey)) {
           const fullPath = path.join(PUBLIC_DIR, assetKey);

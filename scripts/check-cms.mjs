@@ -119,7 +119,7 @@ r=await call('/api/editor/page?name=index.html');const homeSyncTag=(await r.json
 r=await call('/api/editor/page?name=index.html','PUT',JSON.stringify({html:savedHome}),{'If-Match':homeSyncTag});assert.equal(r.status,200);
 for(let round=0;round<2;round++){
  r=await call('/');const synced=await r.text();
- assert.match(synced,/Título personalizado mantido/);assert.match(synced,/data-dcas-layout-desktop/);assert.match(synced,/width:65%;border-radius:30px/);assert.match(synced,/src="\/media\/foto-personalizada.jpg"/);assert.match(synced,/src="\/assets\/clientes\/supergasbras-transparent.png" alt="Meu texto" style="width:180px"/);assert.match(synced,/\/media\/logo-personalizado.png/);assert.match(synced,/Clientes personalizados/);assert.match(synced,/Card criado pela equipe/);assert.doesNotMatch(synced,/Cópia gerada/);assert.equal((synced.match(/href="\/layout-polish.css/g)||[]).length,1);assert.match(synced,/app.js\?v=home-sync1/);
+ assert.match(synced,/Título personalizado mantido/);assert.match(synced,/data-dcas-layout-desktop/);assert.match(synced,/width:65%;border-radius:30px/);assert.match(synced,/src="\/media\/foto-personalizada.jpg"/);assert.match(synced,/src="\/assets\/clientes\/supergasbras-transparent.png" alt="Meu texto" style="width:180px"/);assert.match(synced,/\/media\/logo-personalizado.png/);assert.match(synced,/Clientes personalizados/);assert.match(synced,/Card criado pela equipe/);assert.doesNotMatch(synced,/Cópia gerada/);assert.equal((synced.match(/href="\/layout-polish.css/g)||[]).length,1);assert.match(synced,/app.js\?v=flow1/);
  r=await call('/api/editor/page?name=index.html');const editor=await r.json();assert.match(editor.html,/supergasbras-transparent.png/);
  if(round===0){assert.equal(store.get('pages/index.html').value.includes('supergasbras.webp'),true);r=await call('/api/editor/page?name=index.html','PUT',JSON.stringify({html:editor.html}),{'If-Match':editor.etag});assert.equal(r.status,200);}
 }
@@ -135,3 +135,15 @@ r=await call('/');assert.match(await r.text(),/data-cms-page="segmentos\.html"[^
 r=await call('/api/editor/page?name=segmentos.html');const segmentsEdit=await r.json();r=await call('/api/editor/page?name=segmentos.html','PUT',JSON.stringify({html:segmentsEdit.html.replace('Cuidado que acompanha','Cuidado sob medida')}),{'If-Match':segmentsEdit.etag});assert.equal(r.status,200);r=await call('/segmentos.html');assert.match(await r.text(),/Cuidado sob medida/);
 console.log('Segmentos: página editável, âncoras e conteúdo inicial disponíveis: OK.');
 const homeScript=fs.readFileSync(new URL('../public/app.js',import.meta.url),'utf8');assert.match(homeScript,/dataset\.segmentHref=destination/);assert.match(homeScript,/pointer\.moved/);assert.match(homeScript,/event\.type!=='pointerup'/);assert.doesNotMatch(homeScript,/arcLinkBlockedUntil/);console.log('Segmentos: toque abre o card e arraste horizontal permanece disponível: OK.');
+
+const originalHome=fs.readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
+store.set('pages/index.html',{value:originalHome,etag:'test-home'});
+const initialHome=await (await call('/')).text();
+const editableHome=await (await call('/api/editor/page?name=index.html')).json();
+assert.ok(!editableHome.html.includes('data-slide-src='));
+const heroTags=initialHome.match(/<img[^>]*class="hero-slide[^>]*>/g);
+assert.ok(heroTags.length>1);
+assert.equal(heroTags.filter(tag=>tag.includes(' src="')).length,1);
+assert.equal(heroTags.filter(tag=>tag.includes('is-active')).length,1);
+assert.ok(heroTags.slice(1).every(tag=>tag.includes('data-slide-src=')&&!tag.includes('fetchpriority')));
+console.log('Home pública prioriza somente a primeira foto: OK.');
