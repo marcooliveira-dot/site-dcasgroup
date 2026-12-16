@@ -74,7 +74,7 @@ function resumeArc(){
 if(arcStage&&arcCards.length){
 arcStage.addEventListener('pointerdown',event=>{if(event.button!==0)return;arcPointer={id:event.pointerId,startX:event.clientX,lastX:event.clientX,card:event.target.closest?.('.arc-card')||null,moved:false}});
 arcStage.addEventListener('pointermove',event=>{const pointer=arcPointer;if(!pointer||pointer.id!==event.pointerId)return;if(!pointer.moved&&Math.abs(event.clientX-pointer.startX)<12)return;if(!pointer.moved){pointer.moved=true;arcDragging=true;arcStage.setPointerCapture(event.pointerId)}arcOffset-=(event.clientX-pointer.lastX)/(window.innerWidth<761?250:300);pointer.lastX=event.clientX;arcRender()});
-function arcEndPointer(event){const pointer=arcPointer;if(!pointer||pointer.id!==event.pointerId)return;arcPointer=null;arcDragging=false;resumeArc();if(pointer.moved||event.type!=='pointerup')return;const card=event.target.closest?.('.arc-card')||pointer.card;const destination=card?.dataset.segmentHref;if(destination)window.location.assign(destination)}
+function arcEndPointer(event){const pointer=arcPointer;if(!pointer||pointer.id!==event.pointerId)return;arcPointer=null;arcDragging=false;resumeArc();if(pointer.moved||event.type!=='pointerup')return;const card=event.target.closest?.('.arc-card')||pointer.card;if(card?.dataset.segmentLink)openSegment(card.dataset.segmentLink)}
 ['pointerup','pointercancel','lostpointercapture'].forEach(name=>arcStage.addEventListener(name,arcEndPointer));arcStage.addEventListener('mouseenter',()=>arcHovered=true);arcStage.addEventListener('mouseleave',()=>{arcHovered=false;resumeArc()});arcStage.addEventListener('focusin',()=>arcHovered=true);arcStage.addEventListener('focusout',()=>{arcHovered=false;resumeArc()});function arcMove(n){arcOffset=Math.round(arcOffset)+n;arcRender()}document.querySelector('#arc-prev')?.addEventListener('click',()=>arcMove(-1));document.querySelector('#arc-next')?.addEventListener('click',()=>arcMove(1));arcPause?.addEventListener('click',()=>{arcUserPaused=!arcUserPaused;arcSetPaused();resumeArc()});arcStage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();arcMove(e.key==='ArrowRight'?1:-1)}});motionQuery.addEventListener('change',e=>{arcUserPaused=e.matches;arcSetPaused()});watchSection(arcStage,visible=>{arcVisible=visible;resumeArc()});
 matchMedia('(max-width:760px)').addEventListener('change',arcRender);
 arcSetPaused();arcRender();
@@ -83,6 +83,30 @@ arcSetPaused();arcRender();
 /* Um toque abre o segmento; apenas um arraste horizontal move o carrossel. */
 const arcSegmentLinks=['limpeza','jardinagem','servicos-de-suporte','industria','administrativo','limpeza','jardinagem','servicos-de-suporte','industria','administrativo'];
 const arcSegmentLabels=['Limpeza e conservação','Jardinagem e áreas verdes','Serviços de suporte','Indústria e logística','Administrativo e recepção'];
+const arcSegmentSummaries={
+  limpeza:'Organizamos equipes, frequência e procedimentos de limpeza para áreas comuns, administrativas e operacionais, conforme a rotina de cada cliente.',
+  jardinagem:'Cuidamos de jardins e áreas externas com conservação de canteiros, poda e limpeza, de acordo com as necessidades do espaço.',
+  'servicos-de-suporte':'Apoiamos a operação com portaria, recepção, controle de acesso, copeiragem e zeladoria, conforme o escopo contratado.',
+  industria:'Apoiamos ambientes industriais e logísticos com organização de áreas operacionais, limpeza e atividades ligadas à movimentação.',
+  administrativo:'Oferecemos profissionais para recepção, atendimento, orientação de visitantes e apoio às rotinas administrativas.'
+};
+const segmentDialog=document.createElement('dialog');
+segmentDialog.className='dcas-segment-dialog';
+segmentDialog.setAttribute('aria-labelledby','dcas-segment-title');
+segmentDialog.innerHTML='<div class="dcas-segment-dialog__content"><button class="dcas-segment-dialog__close" type="button" aria-label="Fechar resumo">×</button><span class="dcas-segment-dialog__eyebrow">SERVIÇOS DCAS</span><h2 id="dcas-segment-title"></h2><p class="dcas-segment-dialog__summary"></p><div class="dcas-segment-dialog__clients"><strong>Alguns clientes que contam com a DCAS</strong><ul><li>Camil</li><li>Frango Assado</li><li>Prysmian</li><li>Supergasbras</li></ul><small>O serviço prestado varia conforme o contrato de cada cliente.</small></div><a class="dcas-segment-dialog__more" href="segmentos.html">Conhecer este serviço <span aria-hidden="true">↗</span></a></div>';
+document.body.append(segmentDialog);
+segmentDialog.querySelector('button').addEventListener('click',()=>segmentDialog.close());
+segmentDialog.addEventListener('click',event=>{if(event.target===segmentDialog)segmentDialog.close()});
+function openSegment(slug){
+  const index=arcSegmentLinks.indexOf(slug);
+  if(index<0)return;
+  segmentDialog.querySelector('h2').textContent=arcSegmentLabels[index%arcSegmentLabels.length];
+  segmentDialog.querySelector('.dcas-segment-dialog__summary').textContent=arcSegmentSummaries[slug];
+  segmentDialog.querySelector('.dcas-segment-dialog__more').href='segmentos.html#'+slug;
+  arcHovered=true;
+  if(!segmentDialog.open)segmentDialog.showModal();
+}
+segmentDialog.addEventListener('close',()=>{arcHovered=false;resumeArc()});
 arcCards.forEach((card,index)=>{
   const slug=arcSegmentLinks[index],label=arcSegmentLabels[index%arcSegmentLabels.length];
   if(!slug)return;
@@ -92,9 +116,8 @@ arcCards.forEach((card,index)=>{
   card.setAttribute('role','link');
   card.tabIndex=0;
   card.setAttribute('aria-label','Conhecer '+label);
-  const openSegment=()=>window.location.assign(destination);
-  card.addEventListener('click',event=>{if(event.detail===0)openSegment()});
-  card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();openSegment()}});
+  card.addEventListener('click',event=>{if(event.detail===0)openSegment(slug)});
+  card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();openSegment(slug)}});
 });
 
 /* A página de segmentos também aparece no menu, além de abrir pelos cartões da Home. */

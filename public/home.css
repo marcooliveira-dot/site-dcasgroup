@@ -99,6 +99,24 @@ footer .footer-top p,footer .footer-bottom{color:#46647a!important;border-color:
 .arc-card[data-segment-link]{cursor:pointer}
 .arc-card[data-segment-link]:focus-visible{outline:3px solid #fff;outline-offset:5px}
 
+.dcas-segment-dialog{width:min(480px,calc(100vw - 32px));max-height:min(720px,calc(100dvh - 32px));padding:0;border:1px solid #d7e5ec;border-radius:22px;box-shadow:0 28px 80px #061d2d66;color:#18313e;background:#fff;overflow:auto}
+.dcas-segment-dialog::backdrop{background:#061b28b8;backdrop-filter:blur(5px)}
+.dcas-segment-dialog__content{position:relative;padding:32px}
+.dcas-segment-dialog__close{position:absolute;right:18px;top:16px;display:grid;place-items:center;width:38px;height:38px;border:1px solid #cddce3;border-radius:50%;background:#f4f8fa;color:#173442;font-size:27px;line-height:1;cursor:pointer}
+.dcas-segment-dialog__eyebrow{font-size:11px;font-weight:700;letter-spacing:.15em;color:#2d7998}
+.dcas-segment-dialog h2{margin:12px 36px 14px 0;font:700 clamp(25px,5vw,34px)/1.15 Manrope,system-ui,sans-serif;letter-spacing:-.04em}
+.dcas-segment-dialog__summary{font-size:15px;line-height:1.7;color:#405c67;margin:0 0 22px}
+.dcas-segment-dialog__clients{padding:19px 20px;border-radius:16px;background:#eef5f8}
+.dcas-segment-dialog__clients strong{font-size:14px;line-height:1.35}
+.dcas-segment-dialog__clients ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0}
+.dcas-segment-dialog__clients li{padding:6px 11px;background:white;border:1px solid #cbdde7;border-radius:30px;font-size:13px;font-weight:600}
+.dcas-segment-dialog__clients small{display:block;color:#55717e;font-size:11px;line-height:1.5}
+.dcas-segment-dialog__more{display:inline-flex;margin-top:22px;align-items:center;gap:14px;padding:12px 17px;border-radius:12px;background:#163e60;color:white!important;font-size:14px;font-weight:700;text-decoration:none}
+.dcas-segment-dialog__more:hover{background:#225980}
+.dcas-segment-dialog :is(button,a):focus-visible{outline:3px solid #dd874c;outline-offset:3px}
+@media(max-width:520px){.dcas-segment-dialog__content{padding:26px 22px}.dcas-segment-dialog__clients{padding:16px}.dcas-segment-dialog__more{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.dcas-segment-dialog::backdrop{backdrop-filter:none}}
+
 /* Deixa os controles livres da Danilô no canto direito. */
 @media(max-width:760px){
   .arc-toolbar{padding-right:100px;gap:12px;flex-wrap:wrap}

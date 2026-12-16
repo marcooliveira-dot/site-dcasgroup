@@ -66,7 +66,7 @@ function stripMenu(html){
 // Never defer image sources in the editable document.
 function publicPage(html,records){
  const page=withMenu(html,records);
- if(!page.includes('hero-slide')||!page.includes('/app.js?v=flow1'))return page;
+ if(!page.includes('hero-slide')||!page.includes('/app.js?v=segment-preview1'))return page;
  let first=true;
  return page.replace(/<link\b[^>]*href="\/?assets\/slide-limpeza\.jpg"[^>]*>/gi,'')
    .replace(/<img\b[^>]*>/gi,tag=>{
@@ -93,7 +93,7 @@ function withMenu(html,records){
   const portalContent=brandContent.replace(/Portal do cliente/gi,'Portal do colaborador').replace(/https:\/\/dcasgroup\.com\/Publicacao\.aspx\?id=641041/g,'/portal-colaborador.html');
   const ordered=portalContent.replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/i,n=>{const contact=/<a\b(?=[^>]*href="[^"]*#contato")[^>]*>/;const services=/<a\b(?=[^>]*href="[^"]*#servicos")[^>]*>[\s\S]*?<\/a>/i;const withExtras=contact.test(n)?n.replace(contact,match=>products+portal+match):n.replace('</nav>',products+portal+'</nav>');return withExtras.replace(services,match=>match+links)});
   const pageAssets=mapAssets+'<link rel="stylesheet" href="/holiday.css?v=christmas2"><script src="/holiday.js?v=christmas2" defer></script><link rel="stylesheet" href="/mop-menu.css?v=hamburger3"><script src="/mop-menu.js?v=cleanup1" defer></script><link rel="stylesheet" href="/danilo.css?v=chat4"><script src="/danilo.js?v=chat4" defer></script><link rel="stylesheet" href="/privacy.css?v=footer3"><script src="/privacy.js?v=footer2" defer></script><link rel="stylesheet" href="/i18n.css?v=after-menu3"><script src="/i18n.js?v=products1" defer></script>';
-  return ordered.replace(/src="\/?clients\.js(?:\?[^"<>]*)?"/g,'src="/clients.js?v=flow1"').replace(/src="(\/?)assets\/logo\.jpg"/g,'src="$1assets/dcas-simbolo-transparente.png"').replace(/src="\/?app\.js(?:\?[^"<>]*)?"/g,'src="/app.js?v=flow1"').replace(/href="\/?home\.css(?:\?[^"<>]*)?"/g,'href="/home.css?v=flow1"').replace('</body>',pageAssets+'</body>');
+  return ordered.replace(/src="\/?clients\.js(?:\?[^"<>]*)?"/g,'src="/clients.js?v=flow1"').replace(/src="(\/?)assets\/logo\.jpg"/g,'src="$1assets/dcas-simbolo-transparente.png"').replace(/src="\/?app\.js(?:\?[^"<>]*)?"/g,'src="/app.js?v=segment-preview1"').replace(/href="\/?home\.css(?:\?[^"<>]*)?"/g,'href="/home.css?v=segment-preview1"').replace('</body>',pageAssets+'</body>');
 }
 
 const DANILO_KNOWLEDGE=[
