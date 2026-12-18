@@ -147,3 +147,4 @@ assert.equal(heroTags.filter(tag=>tag.includes(' src="')).length,1);
 assert.equal(heroTags.filter(tag=>tag.includes('is-active')).length,1);
 assert.ok(heroTags.slice(1).every(tag=>tag.includes('data-slide-src=')&&!tag.includes('fetchpriority')));
 console.log('Home pública prioriza somente a primeira foto: OK.');
+const mapStyles=fs.readFileSync(new URL('../public/coverage-map-static.css',import.meta.url),'utf8');assert.match(mapStyles,/dcas-coverage::before/);assert.match(mapStyles,/width:100vw/);console.log('Mapa: mesclagem ocupa toda a largura, sem faixas laterais: OK.');
