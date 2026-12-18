@@ -1,6 +1,6 @@
 const ADMIN_EMAILS=new Set(['marco.oliveira@dcasgroup.com','vitor.oliveira020191@gmail.com','andre.manfredini@dcasgroup.com']);
 const legacyPortalRoutes={'assinatura-digital.html':'assinatura','sistemas-dcas.html':'nossos-sistemas','registro-ponto.html':'ponto'};
-const builtinPages=[{name:'index.html',title:'Home',published:true},{name:'trabalhe-conosco.html',title:'Trabalhe conosco',published:true},{name:'segmentos.html',title:'Segmentos',published:true,showInMenu:true},{name:'portal-colaborador.html',title:'Portal do colaborador',published:true,showInMenu:true},{name:'produtos.html',title:'Produtos',published:true,showInMenu:true}];
+const builtinPages=[{name:'index.html',title:'Home',published:true},{name:'trabalhe-conosco.html',title:'Trabalhe conosco',published:true},{name:'segmentos.html',title:'Segmentos',published:true,showInMenu:true},{name:'portal-colaborador.html',title:'Portal do colaborador',published:true,showInMenu:true},{name:'produtos.html',title:'Produtos',published:true,showInMenu:true},{name:'ouvidoria.html',title:'Ouvidoria',published:true}];
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
 
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -45,7 +45,7 @@ function upgradeActionPlan(html){
 }
 
 function upgradeSignature(html){return html.replace('Ilustração de um documento e das etapas de assinatura','Documento digital com selo ZapSign de compromisso com o planeta').replace(/(<div class="signature-seal">)<span aria-hidden="true">✓<\/span>/g,'$1<img src="/assets/zapsign-selo.jpg" alt="ZapSign by Truora — certificado de compromisso com o planeta" width="210" height="210">').replace(/href="\/?systems\.css(?:\?[^"<>]*)?"/g,'href="/systems.css?v=seal2"')}
-const sharedStyles=new Set(['privacy.css','i18n.css','mop-menu.css','coverage-map.css','coverage-map-static.css','danilo.css','holiday.css','layout-polish.css']);
+const sharedStyles=new Set(['privacy.css','i18n.css','mop-menu.css','coverage-map.css','coverage-map-static.css','danilo.css','holiday.css','layout-polish.css','site-flow.css']);
 const sharedScripts=new Set(['privacy.js','i18n.js','mop-menu.js','coverage-map.js','coverage-map-static.js','danilo.js','danilo-neon.js','portal-menu.js','holiday.js']);
 function localAssetName(tag,attribute){
  const match=tag.match(new RegExp('(?:^|\\s)'+attribute+'\\s*=\\s*["\']([^"\']+)["\']','i'));
@@ -62,6 +62,10 @@ function stripMenu(html){
   .replace(/<style\b[^>]*\bid=["']dcas-menu-icon-style["'][^>]*>[\s\S]*?<\/style>/gi,'')
   .replace(/<details data-cms-portal="1"[\s\S]*?<\/details>/g,'')
   .replace(/<a data-cms-page="[^"]*"[^>]*>[\s\S]*?<\/a>/g,'');
+}
+function addOuvidoriaFooterLink(html){
+ if(/data-dcas-ouvidoria/.test(html)||!/<footer\b/i.test(html))return html;
+ return html.replace(/<\/footer>/i,'<a class="dcas-ouvidoria-link" data-dcas-ouvidoria="1" href="/ouvidoria.html">Ouvidoria</a></footer>');
 }
 // Never defer image sources in the editable document.
 function publicPage(html,records){
@@ -90,9 +94,9 @@ function withMenu(html,records){
  const links=visible.filter(p=>p.name!=='portal-colaborador.html'&&p.name!=='produtos.html').map(link).join('');
  const content=upgradeHomePresentation(upgradeClients(upgradeActionPlan(upgradeSignature(upgradeCoverage(stripMenu(html))))));const mapAssets=/data-dcas-map="[12]"/.test(content)?'<link rel="stylesheet" href="/coverage-map-static.css?v=interactive3"><script src="/coverage-map-static.js?v=interactive3" defer></script>':'';
   const brandContent=content.replace(/href="\/?clients\.css(?:\?[^"<>]*)?"/g,'href="/clients.css?v=flow1"');
-  const portalContent=brandContent.replace(/Portal do cliente/gi,'Portal do colaborador').replace(/https:\/\/dcasgroup\.com\/Publicacao\.aspx\?id=641041/g,'/portal-colaborador.html');
+  const portalContent=addOuvidoriaFooterLink(brandContent.replace(/Portal do cliente/gi,'Portal do colaborador').replace(/https:\/\/dcasgroup\.com\/Publicacao\.aspx\?id=641041/g,'/portal-colaborador.html'));
   const ordered=portalContent.replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/i,n=>{const contact=/<a\b(?=[^>]*href="[^"]*#contato")[^>]*>/;const services=/<a\b(?=[^>]*href="[^"]*#servicos")[^>]*>[\s\S]*?<\/a>/i;const withExtras=contact.test(n)?n.replace(contact,match=>products+portal+match):n.replace('</nav>',products+portal+'</nav>');return withExtras.replace(services,match=>match+links).replace(/<a\b(?=[^>]*\bhref=["'][^"']*#(?:sobre|servicos)["'])[^>]*>[\s\S]*?<\/a>/gi,'').replace(/(<a\b(?=[^>]*\bhref=["'][^"']*trabalhe-conosco\.html(?:[?#][^"']*)?["'])[^>]*>)[\s\S]*?(<\/a>)/gi,'$1Faça parte do time$2').replace(/(<a\b(?=[^>]*\bhref=["'][^"']*#contato(?:[?#][^"']*)?["'])[^>]*>)[\s\S]*?(<\/a>)/gi,'$1Novos clientes$2')});
-  const pageAssets=mapAssets+'<link rel="stylesheet" href="/holiday.css?v=christmas2"><script src="/holiday.js?v=christmas2" defer></script><link rel="stylesheet" href="/mop-menu.css?v=hamburger3"><script src="/mop-menu.js?v=cleanup1" defer></script><link rel="stylesheet" href="/danilo.css?v=chat4"><script src="/danilo.js?v=chat4" defer></script><link rel="stylesheet" href="/privacy.css?v=footer3"><script src="/privacy.js?v=footer2" defer></script><link rel="stylesheet" href="/i18n.css?v=after-menu3"><script src="/i18n.js?v=products1" defer></script>';
+  const pageAssets=mapAssets+'<link rel="stylesheet" href="/site-flow.css?v=all-pages1"><link rel="stylesheet" href="/holiday.css?v=christmas2"><script src="/holiday.js?v=christmas2" defer></script><link rel="stylesheet" href="/mop-menu.css?v=hamburger3"><script src="/mop-menu.js?v=cleanup1" defer></script><link rel="stylesheet" href="/danilo.css?v=chat4"><script src="/danilo.js?v=chat4" defer></script><link rel="stylesheet" href="/privacy.css?v=footer3"><script src="/privacy.js?v=footer2" defer></script><link rel="stylesheet" href="/i18n.css?v=after-menu3"><script src="/i18n.js?v=products1" defer></script>';
   return ordered.replace(/src="\/?clients\.js(?:\?[^"<>]*)?"/g,'src="/clients.js?v=flow1"').replace(/src="(\/?)assets\/logo\.jpg"/g,'src="$1assets/dcas-simbolo-transparente.png"').replace(/src="\/?app\.js(?:\?[^"<>]*)?"/g,'src="/app.js?v=segment-preview1"').replace(/href="\/?home\.css(?:\?[^"<>]*)?"/g,'href="/home.css?v=segment-preview1"').replace('</body>',pageAssets+'</body>');
 }
 

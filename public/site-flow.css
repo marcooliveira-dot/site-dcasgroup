@@ -1,0 +1,18 @@
+/* Mesclagem compartilhada: mantém a identidade visual nas páginas internas. */
+:root{--dcas-flow-image:url("assets/dcas-prismatic-flow.png");--dcas-flow-overlay:linear-gradient(105deg,#fffffff2 0%,#ffffffdc 48%,#ffffffb8 100%)}
+
+body.digital-page,body.products-page,body.segments-page,body.talent-page,body.ouvidoria-page,body:has(.talent-hero){background-color:#fbfcff;background-image:var(--dcas-flow-overlay),var(--dcas-flow-image);background-position:center,center top;background-size:cover,cover;background-repeat:no-repeat;background-attachment:fixed;color:#102e49}
+body.digital-page main,body.products-page main,body.segments-page main,body.talent-page main,body.ouvidoria-page main,body:has(.talent-hero) main{background:transparent!important}
+
+/* Produtos: o fundo aparece entre os blocos e os cartões continuam legíveis. */
+.products-page .products-guide,.products-page .products-tool{background:transparent!important}.products-page .products-hero{background:linear-gradient(120deg,#102e49ed,#185982d9),var(--dcas-flow-image) center/cover no-repeat}.products-page .products-steps article{background:#ffffffcf}.products-page .products-context{background:#edf7ffcf}.products-page .products-support{background:#e7f3fbcc}.products-page .products-footer{background:#ffffffb8}
+
+/* Portal e páginas de tecnologia: superfícies leves sobre a mesma mesclagem. */
+.digital-page .digital-summary,.digital-page .access-section,.digital-page .digital-cta{background:#f5fbf6c9}.digital-page .guide-grid article,.digital-page .system-grid>a{background:#ffffffd9}.digital-page .digital-footer{background:#14272eed}.collaborator-page .portal-access-section,.collaborator-page .portal-section-nav{background:#ffffff5e}.collaborator-page .collaborator-cards>a{background:#ffffffd4}
+
+/* Segmentos e talentos preservam cartões e fotos, mas deixam de criar uma tela branca. */
+.segments-page .segments-list,.segments-page .segments-footer{background:transparent!important}.segments-page .segment-card{background:#ffffffdf}.segments-page .segments-environments{background:linear-gradient(105deg,#effbfff0,#fbf7fff0),var(--dcas-flow-image) center 64%/cover no-repeat}body:has(.talent-hero) .talent-areas{background:#ffffff70}body:has(.talent-hero) .area-grid>a{background:#ffffffd6}body:has(.talent-hero) .talent-hero,body:has(.talent-hero) .talent-apply{background:linear-gradient(120deg,#14272ef4,#14272edb),var(--dcas-flow-image) center/cover no-repeat}
+
+.dcas-ouvidoria-link{font:700 12px/1.3 'DM Sans',sans-serif;letter-spacing:.02em;text-decoration:underline;text-underline-offset:5px;white-space:nowrap}.digital-footer .dcas-ouvidoria-link{color:#fff}.segments-footer .dcas-ouvidoria-link{color:#17384d}
+
+@media(max-width:760px){body.digital-page,body.products-page,body.segments-page,body.talent-page,body.ouvidoria-page,body:has(.talent-hero){background-attachment:scroll;background-size:auto 100%,auto 100%}.dcas-ouvidoria-link{margin-top:6px}}

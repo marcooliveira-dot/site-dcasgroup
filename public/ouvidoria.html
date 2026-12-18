@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Canal de Ouvidoria da DCAS Group para sugestões, elogios, reclamações e relatos.">
+  <title>Ouvidoria | DCAS Group</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="ouvidoria.css">
+  <link rel="stylesheet" href="site-flow.css">
+</head>
+<body class="ouvidoria-page">
+  <header class="new-header">
+    <a class="brand" href="index.html#inicio" aria-label="DCAS Group início"><img src="assets/dcas-simbolo-transparente.png" alt="Símbolo DCAS Group"><span>DCAS<span class="brand-light">GROUP</span><small>SERVIÇOS TERCEIRIZADOS</small></span></a>
+    <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">☰</button>
+    <nav id="nav"><a href="index.html#inicio">Início</a><a href="segmentos.html">Segmentos</a><a href="trabalhe-conosco.html">Faça parte do time</a><a href="produtos.html">Produtos</a><a href="portal-colaborador.html">Portal do colaborador</a><a class="button small" href="index.html#contato">Novos clientes</a></nav>
+  </header>
+  <main>
+    <section class="ouvidoria-hero" aria-labelledby="ouvidoria-title">
+      <div>
+        <p class="eyebrow">OUVIDORIA DCAS GROUP</p>
+        <h1 id="ouvidoria-title">A sua voz<br>merece ser <em>ouvida.</em></h1>
+        <p>Este é um espaço para registrar elogios, sugestões, reclamações ou relatos sobre a sua experiência com a DCAS.</p>
+        <a class="button" href="#relato">Registrar uma manifestação</a>
+      </div>
+      <aside class="ouvidoria-hero-card">
+        <span>ESCUTA COM RESPONSABILIDADE</span>
+        <strong>Relatos claros ajudam a cuidar melhor de cada relação.</strong>
+        <p>Você escolhe quais dados deseja informar. O envio só acontece quando você confirmar no seu aplicativo de e-mail.</p>
+      </aside>
+    </section>
+
+    <section class="ouvidoria-guides" aria-label="Como funciona a Ouvidoria">
+      <article><span>01</span><h2>Conte o que aconteceu</h2><p>Descreva a situação, o local e a data aproximada para tornar a análise mais clara.</p></article>
+      <article><span>02</span><h2>Escolha sua identificação</h2><p>Os campos de nome e contato são opcionais. Informe-os somente se desejar retorno.</p></article>
+      <article><span>03</span><h2>Confirme o envio</h2><p>O formulário prepara a mensagem no seu e-mail. Você revisa e decide se quer enviar.</p></article>
+    </section>
+
+    <section class="ouvidoria-form-section" id="relato" aria-labelledby="relato-title">
+      <div class="ouvidoria-form-copy">
+        <p class="eyebrow">REGISTRAR MANIFESTAÇÃO</p>
+        <h2 id="relato-title">Vamos ouvir o seu relato.</h2>
+        <p>Escreva com tranquilidade. Não inclua senhas, documentos ou dados sensíveis que não sejam necessários para explicar a situação.</p>
+        <div class="ouvidoria-note"><strong>Sobre privacidade</strong><p>Este formulário não guarda seus dados no site. Ao final, ele apenas prepara um e-mail para você revisar.</p></div>
+      </div>
+      <form id="ouvidoria-form" class="ouvidoria-form">
+        <label>Tipo de manifestação<select name="tipo" required><option value="">Selecione uma opção</option><option>Elogio</option><option>Sugestão</option><option>Reclamação</option><option>Relato</option><option>Outro assunto</option></select></label>
+        <div class="ouvidoria-two-columns"><label>Data aproximada<input name="data" type="date"></label><label>Local ou unidade<input name="local" maxlength="120" placeholder="Ex.: São Paulo, SP"></label></div>
+        <label>Seu relato<textarea name="relato" rows="7" minlength="20" maxlength="4000" required placeholder="Conte o que aconteceu e, se possível, indique o contexto para entendermos melhor."></textarea></label>
+        <div class="ouvidoria-two-columns"><label>Seu nome (opcional)<input name="nome" autocomplete="name" maxlength="120" placeholder="Como podemos chamar você?"></label><label>E-mail para retorno (opcional)<input name="email" type="email" autocomplete="email" maxlength="160" placeholder="voce@email.com"></label></div>
+        <button class="button" type="submit">Preparar relato por e-mail</button>
+        <p id="ouvidoria-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="ouvidoria-cta">
+      <div><p class="eyebrow">PRECISA FALAR COM A EQUIPE?</p><h2>Para uma necessidade comercial, fale diretamente com a DCAS.</h2></div>
+      <a class="text-link" href="index.html#contato">Novos clientes</a>
+    </section>
+  </main>
+  <footer class="ouvidoria-footer"><a class="footer-brand" href="index.html">DCAS<span>GROUP</span><small>SERVIÇOS TERCEIRIZADOS</small></a><p>Relações melhores começam com uma escuta atenta.</p><a href="index.html#contato">Fale com a DCAS</a></footer>
+  <script src="ouvidoria.js" defer></script>
+</body>
+</html>
