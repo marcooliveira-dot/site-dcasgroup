@@ -32,6 +32,8 @@ function upgradeHomePresentation(html){
   const old=url.match(/^\/?assets\/clientes\/([^/?]+)\.(?:png|jpe?g|webp)(?:\?[^#]*)?$/i);
   return old&&replacements.has(old[1])?prefix+quote+replacements.get(old[1])+quote:all;
  }));
+ // The saved Studio Home may still reference the older Plaza Sul asset.
+ html=html.replace(/(<img\b[^>]*\bsrc\s*=\s*["'])(\/?assets\/clientes\/plaza-sul-shopping-(?:transparent\.png|shopping\.jpg))(?:\?[^"']*)?(["'][^>]*>)/gi,(all,before,old,after)=>before+'/assets/clientes/plaza-sul-shopping-cutout.png'+after);
  // Remove only runtime-generated carousel clones, never manually created cards.
  html=html.replace(/<article\b(?=[^>]*\bdata-duplicate=["']true["'])[^>]*>[\s\S]*?<\/article>/gi,'');
  html=html.replace(/<link\b[^>]*>/gi,tag=>localAssetName(tag,'href')==='layout-polish.css'?'':tag);
