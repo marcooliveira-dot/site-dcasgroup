@@ -1,6 +1,7 @@
 const menu=document.querySelector('#menu'),nav=document.querySelector('#nav');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');menu.textContent=open?'×':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰';menu.setAttribute('aria-label','Abrir menu')}));const details=[['LIMPEZA PREDIAL','Um ambiente bem cuidado faz toda a diferença.','Limpeza predial e serviços gerais com profissionais selecionados de acordo com as necessidades do seu espaço.'],['PORTARIA, CONTROLE DE ACESSO E RECEPÇÃO','Uma boa experiência começa na chegada.','Profissionais para recepção, portaria e controle de acesso, com atenção à comunicação e à rotina do seu ambiente.'],['MANUTENÇÃO E JARDINAGEM','Cuidado com o que faz parte do seu dia a dia.','Serviços de manutenção e jardinagem planejados de acordo com as necessidades do seu espaço.'],['LOGÍSTICA E APOIO ADMINISTRATIVO','O apoio certo para a operação seguir em frente.','Suporte em logística, digitação e atividades de auxiliar administrativo, conforme a necessidade da sua empresa.']];document.querySelectorAll('[data-service]').forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===0));b.addEventListener('click',()=>{document.querySelectorAll('[data-service]').forEach(c=>{c.classList.remove('active');c.setAttribute('aria-pressed','false')});b.classList.add('active');b.setAttribute('aria-pressed','true');['#detail-label','#detail-title','#detail-copy'].forEach((s,j)=>document.querySelector(s).textContent=details[i][j]);document.querySelector('#service-select').selectedIndex=i+1})});document.querySelector('#year').textContent=new Date().getFullYear();document.querySelector('#proposal').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const body=`Nome: ${f.get('nome')}\nE-mail: ${f.get('email')}\nServiço: ${f.get('servico')}\n\n${f.get('mensagem')}`;window.location.href='mailto:comercial@dcasgroup.com?subject='+encodeURIComponent('Solicitação de proposta — '+f.get('servico'))+'&body='+encodeURIComponent(body);document.querySelector('#form-status').textContent='Solicitação preparada. Se o aplicativo não abrir, escreva para comercial@dcasgroup.com ou ligue (11) 5200-1878.'});
 
 const motionQuery=matchMedia('(prefers-reduced-motion: reduce)');
+const shouldReduceMotion=()=>motionQuery.matches||!!window.dcasAccessibility?.reduceMotion;
 function watchSection(element, update, rootMargin='0px'){
   if(!element)return;
   let visible=false;
@@ -13,7 +14,13 @@ function watchSection(element, update, rootMargin='0px'){
 // Keep the current photo on screen until the next one has decoded.
 const slides=[...document.querySelectorAll('.hero-slide')];
 document.querySelectorAll('.slide-bottom,.slide-progress').forEach(el=>el.remove());
-let slideIndex=0,slideTimer,slideGeneration=0;
+let slideIndex=0,slideTimer,slideGeneration=0,heroVisible=false,heroUserPaused=shouldReduceMotion();
+const heroContent=document.querySelector('.hero-content');
+const heroMotionControl=document.createElement('button');
+heroMotionControl.type='button';heroMotionControl.className='hero-motion-control';heroMotionControl.setAttribute('aria-pressed',String(heroUserPaused));
+heroContent?.append(heroMotionControl);
+function syncHeroMotionControl(){if(!heroMotionControl)return;heroMotionControl.textContent=heroUserPaused?'Retomar imagens':'Pausar imagens';heroMotionControl.setAttribute('aria-label',heroUserPaused?'Retomar troca automática de imagens':'Pausar troca automática de imagens');heroMotionControl.setAttribute('aria-pressed',String(heroUserPaused))}
+function canAdvanceHero(){return heroVisible&&!heroUserPaused&&!shouldReduceMotion()&&slides.length>1}
 function displaySlide(index){
   slideIndex=index;
   slides.forEach((slide,i)=>{
@@ -21,12 +28,13 @@ function displaySlide(index){
     slide.setAttribute('aria-hidden',String(i!==index));
   });
 }
-displaySlide(0);
-watchSection(document.querySelector('.hero-slides'),visible=>{
+displaySlide(0);syncHeroMotionControl();
+function scheduleHero(){
   clearTimeout(slideTimer);
   const generation=++slideGeneration;
-  if(!visible||motionQuery.matches||slides.length<2)return;
+  if(!canAdvanceHero())return;
   async function advance(){
+    if(!canAdvanceHero()||generation!==slideGeneration)return;
     for(let step=1;step<slides.length;step++){
       const index=(slideIndex+step)%slides.length;
       const image=slides[index];
@@ -38,10 +46,13 @@ watchSection(document.querySelector('.hero-slides'),visible=>{
       if(generation!==slideGeneration)return;
       if(image.naturalWidth){displaySlide(index);break}
     }
-    slideTimer=setTimeout(advance,6000);
+    if(canAdvanceHero())slideTimer=setTimeout(advance,6000);
   }
   slideTimer=setTimeout(advance,6000);
-});
+}
+heroMotionControl.addEventListener('click',()=>{heroUserPaused=!heroUserPaused;syncHeroMotionControl();scheduleHero()});
+watchSection(document.querySelector('.hero-slides'),visible=>{heroVisible=visible;scheduleHero()});
+window.addEventListener('dcas:motionchange',event=>{if(event.detail?.reduced)heroUserPaused=true;syncHeroMotionControl();scheduleHero()});
 
 const kilnCards=[...document.querySelectorAll('.kiln-card')];kilnCards.forEach(card=>card.querySelector('.kiln-toggle').addEventListener('click',()=>{kilnCards.forEach(c=>{const active=c===card;c.classList.toggle('expanded',active);c.querySelector('.kiln-toggle').setAttribute('aria-expanded',String(active));c.querySelector('.kiln-toggle b').textContent=active?'−':'+';c.querySelector('.kiln-description').inert=!active})}));
 
@@ -49,7 +60,7 @@ const kilnCards=[...document.querySelectorAll('.kiln-card')];kilnCards.forEach(c
 // The original cards already wrap in arcRender. Keeping only that sequence
 // prevents the same photo from appearing several times in a row.
 const arcStage=document.querySelector('.arc-stage'),arcCards=[...document.querySelectorAll('.arc-card')],arcPause=document.querySelector('#arc-pause');
-let arcOffset=0,arcUserPaused=motionQuery.matches,arcHovered=false,arcDragging=false,arcPointer=null,arcLast=0,arcVisible=false,arcFrameId=0;
+let arcOffset=0,arcUserPaused=shouldReduceMotion(),arcHovered=false,arcDragging=false,arcPointer=null,arcLast=0,arcVisible=false,arcFrameId=0;
 function arcRender(){const gap=window.innerWidth<761?250:300;arcCards.forEach((card,i)=>{let d=((i-arcOffset+arcCards.length/2)%arcCards.length+arcCards.length)%arcCards.length-arcCards.length/2;const hidden=Math.abs(d)>3;
 if(card.getAttribute('aria-hidden')!==String(hidden)){
   card.style.visibility=hidden?'hidden':'visible';
@@ -75,7 +86,7 @@ if(arcStage&&arcCards.length){
 arcStage.addEventListener('pointerdown',event=>{if(event.button!==0)return;arcPointer={id:event.pointerId,startX:event.clientX,lastX:event.clientX,card:event.target.closest?.('.arc-card')||null,moved:false}});
 arcStage.addEventListener('pointermove',event=>{const pointer=arcPointer;if(!pointer||pointer.id!==event.pointerId)return;if(!pointer.moved&&Math.abs(event.clientX-pointer.startX)<12)return;if(!pointer.moved){pointer.moved=true;arcDragging=true;arcStage.setPointerCapture(event.pointerId)}arcOffset-=(event.clientX-pointer.lastX)/(window.innerWidth<761?250:300);pointer.lastX=event.clientX;arcRender()});
 function arcEndPointer(event){const pointer=arcPointer;if(!pointer||pointer.id!==event.pointerId)return;arcPointer=null;arcDragging=false;resumeArc();if(pointer.moved||event.type!=='pointerup')return;const card=event.target.closest?.('.arc-card')||pointer.card;if(card?.dataset.segmentLink)openSegment(card.dataset.segmentLink)}
-['pointerup','pointercancel','lostpointercapture'].forEach(name=>arcStage.addEventListener(name,arcEndPointer));arcStage.addEventListener('mouseenter',()=>arcHovered=true);arcStage.addEventListener('mouseleave',()=>{arcHovered=false;resumeArc()});arcStage.addEventListener('focusin',()=>arcHovered=true);arcStage.addEventListener('focusout',()=>{arcHovered=false;resumeArc()});function arcMove(n){arcOffset=Math.round(arcOffset)+n;arcRender()}document.querySelector('#arc-prev')?.addEventListener('click',()=>arcMove(-1));document.querySelector('#arc-next')?.addEventListener('click',()=>arcMove(1));arcPause?.addEventListener('click',()=>{arcUserPaused=!arcUserPaused;arcSetPaused();resumeArc()});arcStage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();arcMove(e.key==='ArrowRight'?1:-1)}});motionQuery.addEventListener('change',e=>{arcUserPaused=e.matches;arcSetPaused()});watchSection(arcStage,visible=>{arcVisible=visible;resumeArc()});
+['pointerup','pointercancel','lostpointercapture'].forEach(name=>arcStage.addEventListener(name,arcEndPointer));arcStage.addEventListener('mouseenter',()=>arcHovered=true);arcStage.addEventListener('mouseleave',()=>{arcHovered=false;resumeArc()});arcStage.addEventListener('focusin',()=>arcHovered=true);arcStage.addEventListener('focusout',()=>{arcHovered=false;resumeArc()});function arcMove(n){arcOffset=Math.round(arcOffset)+n;arcRender()}document.querySelector('#arc-prev')?.addEventListener('click',()=>arcMove(-1));document.querySelector('#arc-next')?.addEventListener('click',()=>arcMove(1));arcPause?.addEventListener('click',()=>{arcUserPaused=!arcUserPaused;arcSetPaused();resumeArc()});arcStage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();arcMove(e.key==='ArrowRight'?1:-1)}});motionQuery.addEventListener('change',()=>{arcUserPaused=shouldReduceMotion();arcSetPaused()});window.addEventListener('dcas:motionchange',event=>{if(event.detail?.reduced){arcUserPaused=true;arcSetPaused();cancelAnimationFrame(arcFrameId);arcFrameId=0}});watchSection(arcStage,visible=>{arcVisible=visible;resumeArc()});
 matchMedia('(max-width:760px)').addEventListener('change',arcRender);
 arcSetPaused();arcRender();
 }
@@ -140,12 +151,13 @@ if(actionPlan){
   let actionPlanIndex=0,actionPlanTimer;
   const setActionPlanStep=index=>actionPlanSteps.forEach((step,i)=>step.classList.toggle('is-active',i===index));
   const stopActionPlan=()=>{if(actionPlanTimer){clearInterval(actionPlanTimer);actionPlanTimer=undefined}};
-  const startActionPlan=()=>{if(actionPlanMotion.matches||actionPlanTimer)return;actionPlanTimer=setInterval(()=>{actionPlanIndex=(actionPlanIndex+1)%actionPlanSteps.length;setActionPlanStep(actionPlanIndex)},2200)};
+  const startActionPlan=()=>{if(shouldReduceMotion()||actionPlanTimer)return;actionPlanTimer=setInterval(()=>{actionPlanIndex=(actionPlanIndex+1)%actionPlanSteps.length;setActionPlanStep(actionPlanIndex)},2200)};
   setActionPlanStep(0);
   watchSection(actionPlan,visible=>{
-    if(visible||motionQuery.matches)actionPlan.classList.add('is-visible');
-    if(visible&&!motionQuery.matches)startActionPlan();else stopActionPlan();
+    if(visible||shouldReduceMotion())actionPlan.classList.add('is-visible');
+    if(visible&&!shouldReduceMotion())startActionPlan();else stopActionPlan();
   });
+  window.addEventListener('dcas:motionchange',event=>{if(event.detail?.reduced){actionPlan.classList.add('is-visible');stopActionPlan()}});
 }
 
 /* Diferenciais DCAS Group — navegação visual */
@@ -170,7 +182,7 @@ if(dcasDifferentials){
         if(!/^[\w-]+\.part$/.test(prefix))return;
         video.src='assets/'+prefix.slice(0,-5)+'.mp4';
       }
-      if(active&&inView&&video.src&&!motionQuery.matches)video.play().catch(()=>{});
+      if(active&&inView&&video.src&&!shouldReduceMotion())video.play().catch(()=>{});
       else video.pause();
     });
   }
@@ -185,7 +197,7 @@ if(dcasDifferentials){
   const stopDifferentials=()=>{if(differentialTimer){clearInterval(differentialTimer);differentialTimer=undefined}};
   function schedule(){
     stopDifferentials();
-    if(inView&&!hovered&&!focused&&!differentialMotion.matches)
+    if(inView&&!hovered&&!focused&&!shouldReduceMotion())
       differentialTimer=setInterval(()=>selectDifferential(differentialIndex+1),4800);
   }
   differentialOptions.forEach((option,index)=>option.addEventListener('click',()=>{selectDifferential(index);schedule()}));
@@ -196,4 +208,5 @@ if(dcasDifferentials){
   selectDifferential(0);
   watchSection(dcasDifferentials,visible=>{nearby=visible;syncVideos()},'400px 0px');
   watchSection(dcasDifferentials,visible=>{inView=visible;syncVideos();schedule()});
+  window.addEventListener('dcas:motionchange',event=>{if(event.detail?.reduced){stopDifferentials();syncVideos()}else schedule()});
 }

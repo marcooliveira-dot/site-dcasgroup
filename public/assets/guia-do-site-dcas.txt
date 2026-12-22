@@ -1,0 +1,39 @@
+Guia narrado do site DCAS Group.
+
+Olá. Este áudio apresenta as páginas e as funções disponíveis no site da DCAS Group.
+
+Em qualquer página, você encontra o menu principal. Ele reúne Início, Segmentos, Faça parte do time, Produtos, Portal do colaborador, Ouvidoria e Novos clientes. Em telas menores, o menu abre pelo botão com três linhas. Para fechar o menu pelo teclado, use a tecla Esc.
+
+No cabeçalho também há opções de idioma. BR mantém o conteúdo em português. US traduz os textos disponíveis para inglês. ES traduz os textos disponíveis para espanhol.
+
+No canto inferior direito está a Danilô, a assistente virtual. Ela pode explicar os serviços da DCAS, os segmentos atendidos, as áreas de atuação, o mapa de presença, propostas comerciais, o Portal do colaborador, assinatura digital e registro de ponto. Quando uma informação não está confirmada na base do site, a Danilô encaminha para o atendimento humano configurado pela DCAS.
+
+No canto inferior esquerdo está o botão Acessibilidade. Ele permite aumentar o tamanho do texto, ativar alto contraste e reduzir movimento. Ao reduzir movimento, vídeos e animações são pausados ou simplificados. Para quem usa teclado, a primeira tecla Tab mostra o atalho Pular para o conteúdo principal. O site também mostra um foco destacado nos links, botões e campos ativos.
+
+Agora, vamos à página inicial. A Home apresenta a marca DCAS Group, fotos da operação e o botão Vamos construir uma parceria. As imagens principais se alternam automaticamente, mas há um botão Pausar imagens logo abaixo do texto principal. O botão permite interromper e retomar a troca automática.
+
+Mais abaixo, a seção Segmentos atendidos traz cartões de Limpeza, Jardinagem, Serviços de suporte, Indústria e Administrativo. Eles podem ser explorados com o mouse, toque, setas do teclado e botões de anterior e próximo. O botão central pausa ou retoma o carrossel. Quando uma pessoa seleciona um cartão, um resumo da área é aberto. O link Conhecer este serviço leva à página completa de Segmentos.
+
+O mapa de presença mostra os estados, cidades e bases informadas pela DCAS. É possível selecionar um estado, trocar para a lista de cidades, escolher uma localidade, ampliar ou reduzir o mapa e usar o botão para pausar sua animação. O mapa é uma referência de presença e não representa endereços exatos de bases. Para confirmar atendimento em uma cidade, o site orienta a falar com a equipe comercial.
+
+Em seguida aparece o Plano em ação. Ele explica como a DCAS entra em uma operação: primeiro entende o escopo, depois recruta os profissionais, organiza a admissão, realiza a integração e oferece apoio operacional contínuo. Essa área tem uma animação suave, que respeita a preferência de reduzir movimento.
+
+A Home também possui a seção Diferenciais DCAS Group. Ela tem três opções. Supervisão na base fala da presença de supervisores para apoiar equipes e acompanhar a rotina. Sistemas tecnológicos mostra como a tecnologia organiza informações e facilita a operação. Estoque e entregas explica a gestão de EPIs e produtos químicos. Os vídeos aparecem junto de textos equivalentes, e podem ser pausados pela opção Reduzir movimento.
+
+Na parte de clientes, há uma faixa com logos de empresas atendidas. Ela representa relacionamentos comerciais e não altera a navegação do site. Na parte final da Home estão os canais de novos clientes, o formulário comercial, o aviso de privacidade e os links do rodapé.
+
+A página Segmentos aprofunda as cinco frentes de atendimento. Limpeza e conservação trata de equipes e procedimentos para áreas comuns, administrativas e operacionais. Jardinagem e áreas verdes apresenta conservação, limpeza e cuidados de áreas externas. Serviços de suporte reúne portaria, recepção, controle de acesso, copeiragem e zeladoria. Indústria e logística aborda organização de áreas operacionais, limpeza e apoio à movimentação. Administrativo e recepção apresenta profissionais para atendimento, orientação de visitantes e rotinas administrativas. Cada área possui um caminho para conversar com a equipe comercial.
+
+Na página Produtos e diluição, a DCAS apresenta orientações de preparo e oferece o Plano de Higiene em PDF. Nessa página existe o Copo Medidor Interativo. Primeiro, escolha um produto. Há produtos para diluir e produtos prontos para uso. Depois, escolha a finalidade e informe o volume desejado. Você pode usar os atalhos de 500, 1.000, 2.000 ou 4.000 mililitros, ou digitar outro valor. A ferramenta calcula a quantidade de produto e água. O resultado aparece em um copo medidor de 500 mililitros e em um balde de até 4 litros. A ferramenta também mostra os EPIs indicados e alerta caso a mistura ultrapasse a capacidade permitida. O link Baixar plano de higiene abre o PDF com as referências completas.
+
+O Portal do colaborador reúne os acessos da rotina interna. Em Assinatura digital há instruções para usar o ZapSign e assinar documentos recebidos. Em Sistemas DCAS há links para Gestão de Estoque e Facilities com QR Code. Em Registro de ponto há um acesso para o sistema de ponto e instruções próprias para Android, iPhone, iPad e computador. Esses acessos dependem das credenciais fornecidas pela empresa. O portal não instala aplicativos, não cria senhas e não altera registros de ponto; ele orienta e direciona a pessoa para os sistemas corretos.
+
+Na página Faça parte do time, o visitante conhece áreas de atuação e pode preencher uma candidatura. Ao concluir, o site prepara um e-mail. A pessoa revisa a mensagem, anexa o currículo e escolhe enviar no próprio aplicativo de e-mail. O site não envia candidaturas automaticamente e não confirma vagas abertas.
+
+Na página Ouvidoria, é possível registrar elogios, sugestões, reclamações e relatos. A pessoa escolhe o tipo de manifestação, descreve a situação e pode incluir nome ou e-mail, se quiser receber retorno. Ao final, o site cria um número de protocolo e prepara uma mensagem para o e-mail da Ouvidoria. O visitante revisa e decide se quer enviar. O formulário não transmite dados automaticamente.
+
+Por fim, existe o DCAS Studio, uma área interna para pessoas autorizadas. O Studio permite editar textos, imagens, posições e tamanhos; criar páginas; visualizar versões para computador, tablet e celular; publicar alterações e restaurar versões anteriores. Também permite configurar a Danilô, acompanhar métricas agregadas e gerir dispositivos DCAS Quiosque. Essa área exige uma conta autorizada.
+
+Para uma navegação mais confortável, use Tab e Shift Tab para avançar ou voltar entre os elementos, Enter ou espaço para acionar botões e Esc para fechar menus ou janelas. Caso alguma barreira de acessibilidade seja encontrada, use o link Acessibilidade no rodapé ou entre em contato com a equipe da DCAS.
+
+Fim do guia narrado do site DCAS Group.

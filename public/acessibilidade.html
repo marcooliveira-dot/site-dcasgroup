@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Recursos e compromisso de acessibilidade do site DCAS Group.">
+  <title>Acessibilidade | DCAS Group</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="accessibility-page.css">
+</head>
+<body class="accessibility-page">
+  <header class="new-header">
+    <a class="brand" href="index.html#inicio" aria-label="DCAS Group início"><img src="assets/dcas-simbolo-transparente.png" alt="Símbolo DCAS Group"><span>DCAS<span class="brand-light">GROUP</span><small>SERVIÇOS TERCEIRIZADOS</small></span></a>
+    <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">☰</button>
+    <nav id="nav"><a href="index.html#inicio">Início</a><a href="#servicos">Serviços</a><a href="trabalhe-conosco.html">Faça parte do time</a><a class="button small" href="index.html#contato">Novos clientes</a></nav>
+  </header>
+  <main>
+    <section class="accessibility-hero" aria-labelledby="accessibility-title">
+      <p class="eyebrow">ACESSIBILIDADE</p>
+      <h1 id="accessibility-title">Um site melhor<br>para <em>todas as pessoas.</em></h1>
+      <p>Estamos trabalhando para que o conteúdo, a navegação e os canais da DCAS possam ser usados com autonomia por pessoas com diferentes necessidades.</p>
+      <button class="button" type="button" data-open-accessibility>Usar recursos de acessibilidade</button>
+    </section>
+    <section class="accessibility-section" aria-labelledby="accessibility-tools-title">
+      <p class="eyebrow">RECURSOS DISPONÍVEIS</p>
+      <h2 id="accessibility-tools-title">Ajuste a experiência para você.</h2>
+      <div class="accessibility-grid">
+        <article><span aria-hidden="true">A</span><h3>Texto maior</h3><p>Aumenta a leitura em todas as páginas sem exigir que a pessoa navegue em um novo modo.</p></article>
+        <article><span aria-hidden="true">◐</span><h3>Alto contraste</h3><p>Fortalece cores, fundos e separações visuais para tornar o conteúdo mais legível.</p></article>
+        <article><span aria-hidden="true">Ⅱ</span><h3>Reduzir movimento</h3><p>Pausa vídeos e reduz animações que podem causar desconforto, distração ou sensibilidade visual.</p></article>
+        <article><span aria-hidden="true">↹</span><h3>Navegação por teclado</h3><p>O foco é visível. Use Tab e Shift Tab para navegar, Enter ou espaço para acionar itens e Esc para fechar menu ou janela.</p></article>
+      </div>
+    </section>
+    <section class="accessibility-section accessibility-section--dark" aria-labelledby="accessibility-principles-title">
+      <p class="eyebrow">COMPROMISSO CONTÍNUO</p>
+      <h2 id="accessibility-principles-title">Como cuidamos da experiência.</h2>
+      <ul>
+        <li>Estrutura com títulos, regiões principais e rótulos para leitores de tela.</li>
+        <li>Atalho para pular diretamente ao conteúdo principal.</li>
+        <li>Botões, links e formulários com foco perceptível e rótulos claros.</li>
+        <li>Controles para pausar movimentos automáticos e adequar o contraste.</li>
+        <li>Textos alternativos em imagens informativas e textos equivalentes para conteúdos visuais.</li>
+        <li>Formulários que preparam e-mails para revisão, sem transmissão automática de dados.</li>
+      </ul>
+    </section>
+    <section class="accessibility-contact" aria-labelledby="accessibility-contact-title">
+      <div><p class="eyebrow">ENCONTROU UMA BARREIRA?</p><h2 id="accessibility-contact-title">Conte para a gente.</h2><p>Descreva a página, o que você tentou fazer e, se quiser, o dispositivo ou recurso de apoio utilizado. Isso ajuda a equipe a melhorar o site.</p></div>
+      <a class="button" href="mailto:comercial@dcasgroup.com?subject=Barreira%20de%20acessibilidade%20no%20site%20DCAS">Relatar barreira por e-mail</a>
+    </section>
+  </main>
+  <footer class="accessibility-footer"><a class="footer-brand" href="index.html">DCAS<span>GROUP</span><small>SERVIÇOS TERCEIRIZADOS</small></a><p>Acessibilidade é um trabalho contínuo.</p><a href="guia-do-site-dcas.html">Guia do site</a></footer>
+  <script>document.querySelector('[data-open-accessibility]')?.addEventListener('click',()=>window.dcasAccessibility?.open())</script>
+</body>
+</html>
