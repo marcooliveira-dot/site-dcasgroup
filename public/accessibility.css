@@ -10,3 +10,17 @@ html.dcas-a11y-high-contrast{background:#fff;color:#061b2b}html.dcas-a11y-high-c
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important;transition-delay:0ms!important}}
 @media(max-width:600px){.dcas-accessibility{left:12px;bottom:12px}.dcas-accessibility__trigger{min-height:48px;padding:8px 14px;font-size:13px}.dcas-accessibility__trigger small{display:none}.dcas-accessibility__panel{bottom:58px;width:min(330px,calc(100vw - 24px));padding:15px}.dcas-accessibility__heading h2{font-size:18px}}
 .dcas-accessibility__actions{display:flex;align-items:center;gap:8px}.dcas-accessibility__audio-trigger{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:10px 14px;border:2px solid #fff;border-radius:999px;background:#075f94;color:#fff;font:700 14px/1.2 'DM Sans',Arial,sans-serif;box-shadow:0 10px 28px #001e3a70;cursor:pointer;touch-action:manipulation;white-space:nowrap}.dcas-accessibility__audio-trigger:hover,.dcas-accessibility__audio-trigger:focus-visible{background:#06446f}.dcas-accessibility__audio-trigger span{font-size:12px}.dcas-accessibility__panel{box-sizing:border-box;max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain}.dcas-accessibility__audio{margin-top:14px;padding:14px;border:1px solid #bddce9;border-radius:12px;background:#f0f8fc}.dcas-accessibility__audio h3{margin:0;color:#082a43;font:700 15px/1.3 'DM Sans',Arial,sans-serif}.dcas-accessibility__audio p{margin:5px 0 10px;color:#496170;font:400 13px/1.45 'DM Sans',Arial,sans-serif}.dcas-accessibility__audio audio{display:block;width:100%;height:42px;max-width:100%}.dcas-accessibility__audio a{display:inline-block;margin-top:10px;color:#064d78;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}@media(max-width:400px){.dcas-accessibility__actions{gap:6px}.dcas-accessibility__trigger{padding:8px 10px}.dcas-accessibility__audio-trigger{padding:8px 10px;font-size:13px}}
+
+/* No celular, mantenha áudio e acessibilidade identificados e com alvos de toque confortáveis. */
+@media(max-width:600px){
+  .dcas-accessibility{left:8px;bottom:max(8px,env(safe-area-inset-bottom))}
+  .dcas-accessibility__actions{gap:6px}
+  .dcas-accessibility__trigger{gap:6px;min-height:44px;padding:7px 9px;font:700 12px/1.2 'DM Sans',Arial,sans-serif}
+  .dcas-accessibility__icon{width:24px;height:24px;flex:none;font-size:14px}
+  .dcas-accessibility__audio-trigger{gap:5px;min-height:44px;padding:7px 9px;font-size:12px}
+  .dcas-accessibility__panel{bottom:54px;width:min(330px,calc(100vw - 16px));max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px)}
+  /* Com o chat aberto, os controles permanecem disponíveis acima da conversa. */
+  body:has(#danilo-widget.chat-open) .dcas-accessibility{top:max(8px,env(safe-area-inset-top));bottom:auto}
+  body:has(#danilo-widget.chat-open) .dcas-accessibility__panel{top:54px;bottom:auto}
+}
+@media(max-width:360px){.dcas-accessibility__audio-trigger{padding-left:6px;padding-right:6px}}

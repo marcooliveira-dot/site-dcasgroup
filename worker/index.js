@@ -101,13 +101,29 @@ function withMenu(html,records){
  const products=productsPage?link(productsPage):'';
  const ouvidoriaPage=visible.find(p=>p.name==='ouvidoria.html');
  const ouvidoria=ouvidoriaPage?link(ouvidoriaPage):'';
- const links=visible.filter(p=>p.name!=='portal-colaborador.html'&&p.name!=='produtos.html'&&p.name!=='ouvidoria.html').map(link).join('');
+ const segmentPage=visible.find(p=>p.name==='segmentos.html');
+ const segments=segmentPage?link(segmentPage):'';
+ const links=visible.filter(p=>!['segmentos.html','portal-colaborador.html','produtos.html','ouvidoria.html'].includes(p.name)).map(link).join('');
  const content=upgradeHomePresentation(upgradeClients(upgradeActionPlan(upgradeSignature(upgradeCoverage(stripMenu(html))))));const mapAssets=/data-dcas-map="[12]"/.test(content)?'<link rel="stylesheet" href="/coverage-map-static.css?v=interactive3"><script src="/coverage-map-static.js?v=interactive3" defer></script>':'';
   const brandContent=content.replace(/href="\/?clients\.css(?:\?[^"<>]*)?"/g,'href="/clients.css?v=flow1"');
   const portalContent=addAccessibilityFooterLinks(addOuvidoriaFooterLink(brandContent.replace(/Portal do cliente/gi,'Portal do colaborador').replace(/https:\/\/dcasgroup\.com\/Publicacao\.aspx\?id=641041/g,'/portal-colaborador.html')));
-  const ordered=portalContent.replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/i,n=>{const contact=/<a\b(?=[^>]*href="[^"]*#contato")[^>]*>/;const services=/<a\b(?=[^>]*href="[^"]*#servicos")[^>]*>[\s\S]*?<\/a>/i;const withExtras=contact.test(n)?n.replace(contact,match=>products+portal+ouvidoria+match):n.replace('</nav>',products+portal+ouvidoria+'</nav>');return withExtras.replace(services,match=>match+links).replace(/<a\b(?=[^>]*\bhref=["'][^"']*#(?:sobre|servicos)["'])[^>]*>[\s\S]*?<\/a>/gi,'').replace(/(<a\b(?=[^>]*\bhref=["'][^"']*trabalhe-conosco\.html(?:[?#][^"']*)?["'])[^>]*>)[\s\S]*?(<\/a>)/gi,'$1Faça parte do time$2').replace(/(<a\b(?=[^>]*\bhref=["'][^"']*#contato(?:[?#][^"']*)?["'])[^>]*>)[\s\S]*?(<\/a>)/gi,'$1Novos clientes$2')});
-  const pageAssets=mapAssets+'<link rel="stylesheet" href="/site-flow.css?v=all-pages2"><link rel="stylesheet" href="/holiday.css?v=christmas2"><script src="/holiday.js?v=christmas2" defer></script><link rel="stylesheet" href="/mop-menu.css?v=hamburger3"><script src="/mop-menu.js?v=cleanup1" defer></script><link rel="stylesheet" href="/danilo.css?v=chat4"><script src="/danilo.js?v=chat4" defer></script><link rel="stylesheet" href="/privacy.css?v=footer3"><script src="/privacy.js?v=footer2" defer></script><link rel="stylesheet" href="/i18n.css?v=after-menu3"><script src="/i18n.js?v=products1" defer></script><link rel="stylesheet" href="/accessibility.css?v=wcag4"><script src="/accessibility.js?v=wcag4" defer></script>';
-  return ordered.replace(/src="\/?clients\.js(?:\?[^"<>]*)?"/g,'src="/clients.js?v=flow1"').replace(/src="(\/?)assets\/logo\.jpg"/g,'src="$1assets/dcas-simbolo-transparente.png"').replace(/src="\/?app\.js(?:\?[^"<>]*)?"/g,'src="/app.js?v=segment-preview1"').replace(/href="\/?home\.css(?:\?[^"<>]*)?"/g,'href="/home.css?v=segment-preview1"').replace('</body>',pageAssets+'</body>');
+  const ordered=portalContent.replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/i,n=>{
+    // Páginas antigas do Studio podem conter links fixos além dos gerados pelo CMS.
+    // Remova apenas os destinos gerenciados e recrie cada um uma única vez.
+    let normalized=n.replace(/<a\b([^>]*)>[\s\S]*?<\/a>/gi,(tag,attributes)=>{
+      const href=attributes.match(/\bhref\s*=\s*["']([^"']+)["']/i)?.[1]||'';
+      const path=href.split(/[?#]/,1)[0].split('/').pop();
+      return visible.some(page=>page.name===path)?'':tag;
+    }).replace(/<a\b(?=[^>]*\bhref=["'][^"']*#(?:sobre|servicos)["'])[^>]*>[\s\S]*?<\/a>/gi,'');
+    const home=/<a\b(?=[^>]*\bhref=["'][^"']*#inicio(?:[?#][^"']*)?["'])[^>]*>[\s\S]*?<\/a>/i;
+    normalized=home.test(normalized)?normalized.replace(home,match=>match+segments):normalized.replace(/(<nav\b[^>]*>)/i,'$1'+segments);
+    const contact=/<a\b(?=[^>]*\bhref=["'][^"']*#contato(?:[?#][^"']*)?["'])[^>]*>/i;
+    const extras=links+products+portal+ouvidoria;
+    normalized=contact.test(normalized)?normalized.replace(contact,match=>extras+match):normalized.replace(/<\/nav>/i,extras+'</nav>');
+    return normalized.replace(/(<a\b(?=[^>]*\bhref=["'][^"']*trabalhe-conosco\.html(?:[?#][^"']*)?["'])[^>]*>)[\s\S]*?(<\/a>)/gi,'$1Faça parte do time$2').replace(/(<a\b(?=[^>]*\bhref=["'][^"']*#contato(?:[?#][^"']*)?["'])[^>]*>)[\s\S]*?(<\/a>)/gi,'$1Novos clientes$2');
+  });
+  const pageAssets=mapAssets+'<link rel="stylesheet" href="/site-flow.css?v=all-pages2"><link rel="stylesheet" href="/mop-menu.css?v=mobile5"><script src="/mop-menu.js?v=cleanup1" defer></script><link rel="stylesheet" href="/danilo.css?v=mobile7"><script src="/danilo.js?v=regular6" defer></script><link rel="stylesheet" href="/privacy.css?v=footer3"><script src="/privacy.js?v=footer2" defer></script><link rel="stylesheet" href="/i18n.css?v=after-menu3"><script src="/i18n.js?v=products1" defer></script><link rel="stylesheet" href="/accessibility.css?v=mobile7"><script src="/accessibility.js?v=wcag4" defer></script>';
+  return ordered.replace(/src="\/?clients\.js(?:\?[^"<>]*)?"/g,'src="/clients.js?v=flow1"').replace(/src="(\/?)assets\/logo\.jpg"/g,'src="$1assets/dcas-simbolo-transparente.png"').replace(/src="\/?app\.js(?:\?[^"<>]*)?"/g,'src="/app.js?v=segment-preview1"').replace(/href="\/?home\.css(?:\?[^"<>]*)?"/g,'href="/home.css?v=segment-preview1"').replace(/src="\/?ouvidoria\.js(?:\?[^"<>]*)?"/g,'src="/ouvidoria.js?v=clareza2"').replace(/href="\/?ouvidoria\.css(?:\?[^"<>]*)?"/g,'href="/ouvidoria.css?v=clareza2"').replace('</body>',pageAssets+'</body>');
 }
 
 const DANILO_KNOWLEDGE=[

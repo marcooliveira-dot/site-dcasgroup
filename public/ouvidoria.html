@@ -35,8 +35,8 @@
 
     <section class="ouvidoria-guides" aria-label="Como funciona a Ouvidoria">
       <article><span>01</span><h2>Conte o que aconteceu</h2><p>Descreva a situação, o local e a data aproximada para tornar a análise mais clara.</p></article>
-      <article><span>02</span><h2>Escolha sua identificação</h2><p>Os campos de nome e contato são opcionais. Informe-os somente se desejar retorno.</p></article>
-      <article><span>03</span><h2>Confirme o envio</h2><p>O formulário prepara a mensagem no seu e-mail. Você revisa e decide se quer enviar.</p></article>
+      <article><span>02</span><h2>Escolha sua identificação</h2><p>Os campos de nome e contato são opcionais. O endereço do e-mail usado no envio pode identificar você.</p></article>
+      <article><span>03</span><h2>Confirme o envio</h2><p>O formulário prepara a mensagem no seu aplicativo de e-mail. Revise e envie para concluir.</p></article>
     </section>
 
     <section class="ouvidoria-form-section" id="relato" aria-labelledby="relato-title">
@@ -51,6 +51,7 @@
         <div class="ouvidoria-two-columns"><label>Data aproximada<input name="data" type="date"></label><label>Local ou unidade<input name="local" maxlength="120" placeholder="Ex.: São Paulo, SP"></label></div>
         <label>Seu relato<textarea name="relato" rows="7" minlength="20" maxlength="4000" required placeholder="Conte o que aconteceu e, se possível, indique o contexto para entendermos melhor."></textarea></label>
         <div class="ouvidoria-two-columns"><label>Seu nome (opcional)<input name="nome" autocomplete="name" maxlength="120" placeholder="Como podemos chamar você?"></label><label>E-mail para retorno (opcional)<input name="email" type="email" autocomplete="email" maxlength="160" placeholder="voce@email.com"></label></div>
+        <div class="ouvidoria-send-notice" data-ouvidoria-send-notice><strong>Antes de enviar</strong><p>É necessário ter um aplicativo de e-mail configurado. Revise a mensagem e envie pelo aplicativo para concluir. Mesmo sem informar nome ou contato, o endereço remetente pode identificar você.</p><p>O código gerado serve apenas como referência e não confirma o envio nem o recebimento. Se o aplicativo não abrir, escreva pelo serviço de e-mail que você utiliza para dcas@dcasgroup.com.</p></div>
         <button class="button" type="submit">Preparar relato por e-mail</button>
         <p id="ouvidoria-status" role="status" aria-live="polite"></p>
       </form>

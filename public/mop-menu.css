@@ -38,3 +38,14 @@ header.new-header #menu[data-mop-menu]{width:42px!important;height:38px!importan
 header.new-header #menu[data-mop-menu]::before{content:none!important;display:none!important}
 header.new-header #menu[data-mop-menu]::after{content:""!important;display:block!important;width:26px!important;height:2px!important;border-radius:999px!important;background:#fff!important;box-shadow:0 -8px #fff,0 8px #fff!important}
 header.new-header #menu[data-mop-menu] .mop-menu-label{display:none!important}
+
+/* No celular, um painel vertical com fundo escuro mantém todos os destinos legíveis. */
+@media(max-width:760px){
+  header.new-header.new-header #nav[data-mop-nav]{position:fixed!important;top:76px!important;bottom:auto!important;left:12px!important;right:12px!important;width:auto!important;max-width:none!important;min-height:0!important;max-height:calc(100vh - 100px)!important;max-height:calc(100dvh - 100px)!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:3px!important;padding:12px!important;overflow-x:hidden!important;overflow-y:auto!important;border:1px solid #b6ddf0!important;border-radius:18px!important;background:#0c2d42!important;box-shadow:0 18px 45px #00192788!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;clip-path:none!important;transform:translateY(-8px)!important;white-space:normal!important;scrollbar-width:thin!important;z-index:100!important}
+  header.new-header.new-header #nav[data-mop-nav].open{transform:translateY(0)!important}
+  header.new-header.new-header #nav[data-mop-nav]>a,header.new-header.new-header #nav[data-mop-nav]>.button{box-sizing:border-box!important;display:flex!important;align-items:center!important;min-height:48px!important;width:100%!important;margin:0!important;padding:12px 15px!important;border-radius:10px!important;background:transparent!important;color:#fff!important;font-size:16px!important;line-height:1.4!important;text-shadow:none!important;white-space:normal!important}
+  header.new-header.new-header #nav[data-mop-nav]>a:hover,header.new-header.new-header #nav[data-mop-nav]>a:focus-visible{background:#ffffff20!important;color:#fff!important}
+  header.new-header.new-header.mop-menu-open .brand{opacity:1!important;pointer-events:auto!important}
+  header.new-header.new-header.mop-menu-closing #nav[data-mop-nav]{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+  header.new-header.new-header .mop-menu-wipe{display:none!important}
+}

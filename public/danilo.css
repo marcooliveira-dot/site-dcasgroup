@@ -105,3 +105,29 @@
   #danilo-form{padding:6px 12px 0}
   #danilo-panel>footer{padding-bottom:0}
 }
+
+/* A Danilô continua disponível no celular sem cobrir o conteúdo com a saudação. */
+@media(max-width:600px){
+  #danilo-widget{right:8px;bottom:max(8px,env(safe-area-inset-bottom))}
+  #danilo-widget:not(.page-scrolled) .danilo-launcher,
+  #danilo-widget:not(.page-scrolled).mascot-minimized .danilo-launcher{
+    display:flex;align-items:center;justify-content:center;
+    width:64px;height:44px;min-height:44px;padding:0 10px;
+    border:1px solid #fff;border-radius:999px;background:linear-gradient(145deg,#409bdf,#164a93);
+    color:#fff;box-shadow:0 4px 12px #173a4338;touch-action:manipulation;
+  }
+  #danilo-widget:not(.page-scrolled) .danilo-launcher::after{content:'Chat';font-size:13px;font-weight:700;line-height:1}
+  #danilo-widget:not(.page-scrolled) .danilo-launcher>.danilo-greeting,
+  #danilo-widget:not(.page-scrolled) .danilo-launcher>.danilo-mascot,
+  #danilo-widget:not(.page-scrolled) .danilo-dismiss{display:none}
+  #danilo-widget.page-scrolled .danilo-rocket-wrap{width:64px;margin:0}
+  #danilo-widget.page-scrolled .danilo-return{width:64px;height:44px}
+  #danilo-widget.page-scrolled .danilo-return img{width:40px;height:44px}
+  #danilo-widget.page-scrolled .danilo-rocket-chat{min-width:64px;min-height:44px;margin:3px 0 0;padding:8px;font-size:12px!important}
+}
+@media(max-width:360px){
+  #danilo-widget:not(.page-scrolled) .danilo-launcher,
+  #danilo-widget:not(.page-scrolled).mascot-minimized .danilo-launcher{width:48px;padding:0 4px}
+  #danilo-widget.page-scrolled .danilo-rocket-wrap,#danilo-widget.page-scrolled .danilo-return{width:48px}
+  #danilo-widget.page-scrolled .danilo-rocket-chat{min-width:48px;padding:8px 4px}
+}

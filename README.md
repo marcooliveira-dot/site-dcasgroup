@@ -78,7 +78,7 @@ A Danilô ainda não consulta dados individuais do ERP nem entrega holerites. Es
 
 ## Decoração sazonal
 
-`public/holiday.js` e `public/holiday.css` exibem luzes e uma placa HOHOHO no cabeçalho, além de neve leve durante dezembro e até 6 de janeiro. A Danilô usa `public/assets/danilo-natal.png` no mesmo período, retornando à roupa habitual depois. Não usam armazenamento nem chamadas externas; a neve é ocultada com preferência por menos movimento e pausada quando a página fica em segundo plano. Fora desse período não inserem a decoração.
+As decorações de Natal estão desativadas no site público. Os arquivos sazonais permanecem no projeto para eventual uso futuro, mas não são carregados automaticamente. A Danilô usa sua imagem habitual durante todo o ano.
 
 ## Produtos e copo medidor
 

@@ -104,7 +104,7 @@ console.log('Recursos compartilhados: caminhos relativos, atributos variados e r
 r=await call('/api/editor/page?name=index.html');const rocketTag=(await r.json()).etag;
 const rocketPage='<html><head><style id="dcas-brand-tail">.brand{color:blue}.danilo-rocket-wrap .danilo-return img{opacity:0!important}.danilo-rocket-wrap .danilo-return::after{background:pink!important}.contact{color:navy}</style><style id="dcas-map-light-and-rocket">.map-state{fill:blue}.danilo-rocket-wrap .danilo-return::before,.danilo-rocket-wrap .danilo-return::after{content:"";mask:url("/assets/danilo-foguete.png")}</style></head><body><main>Conteúdo do Studio</main></body></html>';
 r=await call('/api/editor/page?name=index.html','PUT',JSON.stringify({html:rocketPage}),{'If-Match':rocketTag});assert.equal(r.status,200);
-r=await call('/');const cleanRocket=await r.text();assert.doesNotMatch(cleanRocket,/background:pink|opacity:0|mask:url/);assert.match(cleanRocket,/\.brand\{color:blue\}/);assert.match(cleanRocket,/\.map-state\{fill:blue\}/);assert.match(cleanRocket,/Conteúdo do Studio/);assert.match(cleanRocket,/danilo.css\?v=chat4/);
+r=await call('/');const cleanRocket=await r.text();assert.doesNotMatch(cleanRocket,/background:pink|opacity:0|mask:url/);assert.match(cleanRocket,/\.brand\{color:blue\}/);assert.match(cleanRocket,/\.map-state\{fill:blue\}/);assert.match(cleanRocket,/Conteúdo do Studio/);assert.match(cleanRocket,/danilo.css\?v=mobile7/);assert.doesNotMatch(cleanRocket,/<(?:link|script)\b[^>]*(?:href|src)=["'][^"']*holiday\.(?:css|js)/i);
 console.log('Foguete: pintura antiga removida; estilos do mapa e conteúdo do Studio preservados: OK.');
 
 // Products are editable, linked once in saved menus, and retain the old address.
@@ -133,6 +133,14 @@ const segmentMenuFixture='<html><body><nav><a href="#inicio">Início</a><a href=
 r=await call('/api/editor/page?name=index.html');const segmentMenuTag=(await r.json()).etag;
 r=await call('/api/editor/page?name=index.html','PUT',JSON.stringify({html:segmentMenuFixture}),{'If-Match':segmentMenuTag});assert.equal(r.status,200);
 r=await call('/');const normalizedMenu=await r.text();assert.match(normalizedMenu,/data-cms-page="segmentos\.html"[^>]*>Segmentos<\/a>/);assert.match(normalizedMenu,/data-cms-page="ouvidoria\.html"[^>]*>Ouvidoria<\/a>/);assert.doesNotMatch(normalizedMenu,/>A DCAS<\/a>|>Serviços<\/a>|>Fale com a gente<\/a>/);assert.match(normalizedMenu,/>Faça parte do time<\/a>/);assert.match(normalizedMenu,/>Novos clientes<\/a>/);
+for(const route of ['/produtos.html','/ouvidoria.html']){
+ const page=await (await call(route)).text();const nav=page.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/i)?.[0];assert.ok(nav,route+' precisa de navegação');
+ for(const destination of ['segmentos','produtos','portal-colaborador','ouvidoria']){
+  const links=[...nav.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["'][^>]*>/gi)].filter(match=>match[1].split(/[?#]/,1)[0].split('/').pop()===destination+'.html');
+  assert.equal(links.length,1,route+' precisa de um único link para '+destination);
+ }
+}
+console.log('Menu: segmentos presente e destinos únicos em Produtos e Ouvidoria: OK.');
 r=await call('/api/editor/page?name=segmentos.html');const segmentsEdit=await r.json();r=await call('/api/editor/page?name=segmentos.html','PUT',JSON.stringify({html:segmentsEdit.html.replace('Cuidado que acompanha','Cuidado sob medida')}),{'If-Match':segmentsEdit.etag});assert.equal(r.status,200);r=await call('/segmentos.html');assert.match(await r.text(),/Cuidado sob medida/);
 console.log('Segmentos: página editável, âncoras e conteúdo inicial disponíveis: OK.');
 const homeScript=fs.readFileSync(new URL('../public/app.js',import.meta.url),'utf8');assert.match(homeScript,/dataset\.segmentHref=destination/);assert.match(homeScript,/pointer\.moved/);assert.match(homeScript,/event\.type!=='pointerup'/);assert.doesNotMatch(homeScript,/arcLinkBlockedUntil/);console.log('Segmentos: toque abre o card e arraste horizontal permanece disponível: OK.');
