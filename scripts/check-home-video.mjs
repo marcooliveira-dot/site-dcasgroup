@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFile,readdir} from 'node:fs/promises';
+import {readFile,readdir,stat} from 'node:fs/promises';
 import http from 'node:http';
 import {homeVideos,streamVideo} from '../server/home-video.mjs';
 import {fileURLToPath} from 'node:url';
@@ -7,7 +7,10 @@ import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../public/',import.meta.url));
 const assets=Object.fromEntries((await readdir(root+'assets')).map(name=>['assets/'+name,true]));
 const videos=await homeVideos(root,assets);
-const server=http.createServer((req,res)=>streamVideo(req,res,videos.get(req.url)));
+const audioFile=root+'assets/guia-do-site-dcas.m4a';
+const audioSize=(await stat(audioFile)).size;
+const audio={parts:[{file:audioFile,offset:0,length:audioSize}],size:audioSize,contentType:'audio/mp4'};
+const server=http.createServer((req,res)=>streamVideo(req,res,req.url==='/guia.m4a'?audio:videos.get(req.url)));
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 try{
   assert.ok(videos.size>=3);
@@ -25,5 +28,8 @@ try{
     }
     assert.equal((await fetch(url,{headers:{Range:'bytes='+size+'-'}})).status,416);
   }
+  const audioResponse=await fetch('http://127.0.0.1:'+server.address().port+'/guia.m4a',{headers:{Range:'bytes=0-31'}});
+  assert.equal(audioResponse.status,206);assert.equal(audioResponse.headers.get('content-type'),'audio/mp4');
+  assert.deepEqual(Buffer.from(await audioResponse.arrayBuffer()),(await readFile(audioFile)).subarray(0,32));
   console.log('Vídeos e intervalos de bytes verificados:',videos.size);
 }finally{server.close()}

@@ -42,6 +42,8 @@ const MIME_TYPES = {
   '.txt': 'text/plain; charset=utf-8',
   '.xml': 'application/xml; charset=utf-8',
   '.pdf': 'application/pdf',
+  '.wav': 'audio/wav',
+  '.m4a': 'audio/mp4',
   '.mp4': 'video/mp4',
   '.webm': 'video/webm'
 };
@@ -674,6 +676,9 @@ async function start() {
         if (Object.prototype.hasOwnProperty.call(assets, assetKey)) {
           const fullPath = path.join(PUBLIC_DIR, assetKey);
           const stat = await fsp.stat(fullPath);
+          if (/\.(?:m4a|wav)$/i.test(assetKey)) {
+            return await streamVideo(req, res, {parts:[{file:fullPath,offset:0,length:stat.size}],size:stat.size,contentType:assets[assetKey].type});
+          }
           res.writeHead(200, {
             'Content-Type': assets[assetKey].type,
             'Content-Length': stat.size,

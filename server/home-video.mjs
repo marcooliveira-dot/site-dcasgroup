@@ -26,7 +26,7 @@ export async function homeVideos(root, assets) {
 }
 
 // Safari and Chromium can seek to MP4 metadata at the end before playing.
-export async function streamVideo(req, res, {parts, size}) {
+export async function streamVideo(req, res, {parts, size, contentType='video/mp4'}) {
   let start = 0, end = size - 1;
   const range = req.headers.range;
   if (range) {
@@ -44,7 +44,7 @@ export async function streamVideo(req, res, {parts, size}) {
     res.setHeader('Content-Range', `bytes ${start}-${end}/${size}`);
   }
   res.writeHead(range ? 206 : 200, {
-    'Accept-Ranges':'bytes', 'Content-Type':'video/mp4',
+    'Accept-Ranges':'bytes', 'Content-Type':contentType, 'X-Content-Type-Options':'nosniff',
     'Content-Length':end-start+1, 'Cache-Control':'public, max-age=3600'
   });
   if (req.method === 'HEAD') return res.end();

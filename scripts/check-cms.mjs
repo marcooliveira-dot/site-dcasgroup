@@ -120,11 +120,24 @@ r=await call('/api/editor/page?name=index.html');const homeSyncTag=(await r.json
 r=await call('/api/editor/page?name=index.html','PUT',JSON.stringify({html:savedHome}),{'If-Match':homeSyncTag});assert.equal(r.status,200);
 for(let round=0;round<2;round++){
  r=await call('/');const synced=await r.text();
- assert.match(synced,/Título personalizado mantido/);assert.match(synced,/data-dcas-layout-desktop/);assert.match(synced,/width:65%;border-radius:30px/);assert.match(synced,/src="\/media\/foto-personalizada.jpg"/);assert.match(synced,/src="\/assets\/clientes\/supergasbras-transparent.png" alt="Meu texto" style="width:180px"/);assert.match(synced,/\/media\/logo-personalizado.png/);assert.match(synced,/Clientes personalizados/);assert.match(synced,/Card criado pela equipe/);assert.doesNotMatch(synced,/Cópia gerada/);assert.equal((synced.match(/href="\/layout-polish.css/g)||[]).length,1);assert.match(synced,/app.js\?v=segment-preview1/);
+ assert.match(synced,/Título personalizado mantido/);assert.match(synced,/data-dcas-layout-desktop/);assert.match(synced,/width:65%;border-radius:30px/);assert.match(synced,/src="\/media\/foto-personalizada.jpg"/);assert.match(synced,/src="\/assets\/clientes\/supergasbras-transparent.png" alt="Meu texto" style="width:180px"/);assert.match(synced,/\/media\/logo-personalizado.png/);assert.match(synced,/Clientes personalizados/);assert.match(synced,/Card criado pela equipe/);assert.doesNotMatch(synced,/Cópia gerada/);assert.equal((synced.match(/href="\/layout-polish.css/g)||[]).length,1);assert.match(synced,/app.js\?v=contato2/);
  r=await call('/api/editor/page?name=index.html');const editor=await r.json();assert.match(editor.html,/supergasbras-transparent.png/);
  if(round===0){assert.equal(store.get('pages/index.html').value.includes('supergasbras.webp'),true);r=await call('/api/editor/page?name=index.html','PUT',JSON.stringify({html:editor.html}),{'If-Match':editor.etag});assert.equal(r.status,200);}
 }
 console.log('Home salva: fundo e logos do GitHub atualizados, conteúdo/layout preservados, clones removidos e republicação sem duplicação: OK.');
+
+// Explain the services in the default introduction without overwriting Studio edits.
+const oldIntro='Gente que faz. Cuidado que se vê.<br>Serviços terceirizados para a sua empresa<br>seguir em frente.';
+const newIntro='Gente que faz. Cuidado que se vê.<br>Limpeza, jardinagem e apoio operacional<br>para a sua empresa seguir em frente.';
+const homeIntroFixture=intro=>'<html><body><main><section id="inicio"><div class="hero-intro"><p>'+intro+'</p></div></section></main></body></html>';
+r=await call('/api/editor/page?name=index.html');let introTag=(await r.json()).etag;
+r=await call('/api/editor/page?name=index.html','PUT',JSON.stringify({html:homeIntroFixture(oldIntro)}),{'If-Match':introTag});assert.equal(r.status,200);
+r=await call('/');let introPublic=await r.text();assert.ok(introPublic.includes(newIntro));assert.ok(store.get('pages/index.html').value.includes(oldIntro));
+r=await call('/api/editor/page?name=index.html');introTag=(await r.json()).etag;
+r=await call('/api/editor/page?name=index.html','PUT',JSON.stringify({html:homeIntroFixture('Mensagem personalizada da equipe.')}),{'If-Match':introTag});assert.equal(r.status,200);
+r=await call('/');introPublic=await r.text();assert.match(introPublic,/Mensagem personalizada da equipe\./);assert.ok(!introPublic.includes(newIntro));
+const translations=JSON.parse(fs.readFileSync(new URL('../public/translations.json',import.meta.url),'utf8'));assert.deepEqual(translations['Limpeza, jardinagem e apoio operacional'],['Cleaning, landscaping and operational support','Limpieza, jardinería y apoyo operativo']);assert.equal(translations['para a sua empresa seguir em frente.'].length,2);
+console.log('Home: serviços claros na introdução padrão, edições do Studio preservadas e textos em inglês/espanhol disponíveis: OK.');
 
 // Segments are an editable built-in page, reached from the Home carousel.
 r=await call('/api/editor/pages');const segmentPages=(await r.json()).pages;assert.ok(segmentPages.some(p=>p.name==='segmentos.html'&&p.published&&p.showInMenu));

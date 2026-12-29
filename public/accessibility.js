@@ -30,7 +30,9 @@
   const audioSection=document.createElement('section');audioSection.className='dcas-accessibility__audio';audioSection.setAttribute('aria-labelledby','dcas-audio-title');
   const audioTitle=document.createElement('h3');audioTitle.id='dcas-audio-title';audioTitle.textContent='Guia do site em áudio';
   const audioDescription=document.createElement('p');audioDescription.textContent='Ouça uma explicação das páginas e funções do site.';
-  const audio=document.createElement('audio');audio.controls=true;audio.preload='none';audio.setAttribute('aria-label','Guia narrado do site DCAS');audio.src=new URL('assets/guia-do-site-dcas.wav?v=voz2',assetBase).href;
+  const audio=document.createElement('audio');audio.controls=true;audio.preload='none';audio.setAttribute('aria-label','Guia narrado do site DCAS');
+  const compactAudio=document.createElement('source');compactAudio.type='audio/mp4';compactAudio.src=new URL('assets/guia-do-site-dcas.m4a',assetBase).href;
+  const fallbackAudio=document.createElement('source');fallbackAudio.type='audio/wav';fallbackAudio.src=new URL('assets/guia-do-site-dcas.wav?v=voz2',assetBase).href;audio.append(compactAudio,fallbackAudio);
   const guideLink=document.createElement('a');guideLink.href=new URL('guia-do-site-dcas.html',assetBase).href;guideLink.textContent='Ler o guia completo';
   audioSection.append(audioTitle,audioDescription,audio,guideLink);toolbar.querySelector('.dcas-accessibility__options').after(audioSection);
   document.body.append(toolbar);
