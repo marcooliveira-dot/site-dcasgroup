@@ -80,7 +80,7 @@ function addAccessibilityFooterLinks(html){
 // Never defer image sources in the editable document.
 function publicPage(html,records){
  const page=withMenu(html,records);
- if(!page.includes('hero-slide')||!page.includes('/app.js?v=contato2'))return page;
+ if(!page.includes('hero-slide')||!page.includes('/app.js?v=movimento2'))return page;
  let first=true;
  return page.replace(/<link\b[^>]*href="\/?assets\/slide-limpeza\.jpg"[^>]*>/gi,'')
    .replace(/<img\b[^>]*>/gi,tag=>{
@@ -125,7 +125,7 @@ function withMenu(html,records){
     return normalized.replace(/(<a\b(?=[^>]*\bhref=["'][^"']*trabalhe-conosco\.html(?:[?#][^"']*)?["'])[^>]*>)[\s\S]*?(<\/a>)/gi,'$1Faça parte do time$2').replace(/(<a\b(?=[^>]*\bhref=["'][^"']*#contato(?:[?#][^"']*)?["'])[^>]*>)[\s\S]*?(<\/a>)/gi,'$1Novos clientes$2');
   });
   const pageAssets=mapAssets+'<link rel="stylesheet" href="/site-flow.css?v=all-pages2"><link rel="stylesheet" href="/mop-menu.css?v=mobile5"><script src="/mop-menu.js?v=cleanup1" defer></script><link rel="stylesheet" href="/danilo.css?v=mobile7"><script src="/danilo.js?v=regular6" defer></script><link rel="stylesheet" href="/privacy.css?v=footer3"><script src="/privacy.js?v=footer2" defer></script><link rel="stylesheet" href="/i18n.css?v=after-menu3"><script src="/i18n.js?v=home-services1" defer></script><link rel="stylesheet" href="/accessibility.css?v=audio-panel1"><script src="/accessibility.js?v=audio-panel1" defer></script>';
-  return ordered.replace(/comercial@dcasgroup\.com/gi,'dcas@dcasgroup.com').replace(/src="\/?clients\.js(?:\?[^"<>]*)?"/g,'src="/clients.js?v=flow1"').replace(/src="(\/?)assets\/logo\.jpg"/g,'src="$1assets/dcas-simbolo-transparente.png"').replace(/src="\/?app\.js(?:\?[^"<>]*)?"/g,'src="/app.js?v=contato2"').replace(/src="\/?careers\.js(?:\?[^"<>]*)?"/g,'src="/careers.js?v=contato2"').replace(/href="\/?home\.css(?:\?[^"<>]*)?"/g,'href="/home.css?v=segment-preview1"').replace(/src="\/?segmentos\.js(?:\?[^"<>]*)?"/g,'src="/segmentos.js?v=grupos2"').replace(/href="\/?segmentos\.css(?:\?[^"<>]*)?"/g,'href="/segmentos.css?v=grupos2"').replace(/src="\/?ouvidoria\.js(?:\?[^"<>]*)?"/g,'src="/ouvidoria.js?v=clareza2"').replace(/href="\/?ouvidoria\.css(?:\?[^"<>]*)?"/g,'href="/ouvidoria.css?v=clareza2"').replace('</body>',pageAssets+'</body>');
+  return ordered.replace(/comercial@dcasgroup\.com/gi,'dcas@dcasgroup.com').replace(/src="\/?clients\.js(?:\?[^"<>]*)?"/g,'src="/clients.js?v=flow1"').replace(/src="(\/?)assets\/logo\.jpg"/g,'src="$1assets/dcas-simbolo-transparente.png"').replace(/src="\/?app\.js(?:\?[^"<>]*)?"/g,'src="/app.js?v=movimento2"').replace(/src="\/?careers\.js(?:\?[^"<>]*)?"/g,'src="/careers.js?v=contato2"').replace(/href="\/?home\.css(?:\?[^"<>]*)?"/g,'href="/home.css?v=segment-preview1"').replace(/src="\/?segmentos\.js(?:\?[^"<>]*)?"/g,'src="/segmentos.js?v=grupos2"').replace(/href="\/?segmentos\.css(?:\?[^"<>]*)?"/g,'href="/segmentos.css?v=grupos2"').replace(/src="\/?ouvidoria\.js(?:\?[^"<>]*)?"/g,'src="/ouvidoria.js?v=clareza2"').replace(/href="\/?ouvidoria\.css(?:\?[^"<>]*)?"/g,'href="/ouvidoria.css?v=clareza2"').replace('</body>',pageAssets+'</body>');
 }
 
 const DANILO_KNOWLEDGE=[

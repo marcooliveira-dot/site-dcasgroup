@@ -14,12 +14,12 @@ function watchSection(element, update, rootMargin='0px'){
 // Keep the current photo on screen until the next one has decoded.
 const slides=[...document.querySelectorAll('.hero-slide')];
 document.querySelectorAll('.slide-bottom,.slide-progress').forEach(el=>el.remove());
-let slideIndex=0,slideTimer,slideGeneration=0,heroVisible=false,heroUserPaused=shouldReduceMotion();
+let slideIndex=0,slideTimer,slideGeneration=0,heroVisible=false,heroUserPaused=false;
 const heroContent=document.querySelector('.hero-content');
 const heroMotionControl=document.createElement('button');
 heroMotionControl.type='button';heroMotionControl.className='hero-motion-control';heroMotionControl.setAttribute('aria-pressed',String(heroUserPaused));
 heroContent?.append(heroMotionControl);
-function syncHeroMotionControl(){if(!heroMotionControl)return;heroMotionControl.textContent=heroUserPaused?'Retomar imagens':'Pausar imagens';heroMotionControl.setAttribute('aria-label',heroUserPaused?'Retomar troca automática de imagens':'Pausar troca automática de imagens');heroMotionControl.setAttribute('aria-pressed',String(heroUserPaused))}
+function syncHeroMotionControl(){if(!heroMotionControl)return;const reduced=shouldReduceMotion(),paused=heroUserPaused||reduced;heroMotionControl.textContent=paused?'Retomar imagens':'Pausar imagens';heroMotionControl.disabled=reduced;heroMotionControl.setAttribute('aria-label',reduced?'Troca de imagens pausada pela preferência de movimento':paused?'Retomar troca automática de imagens':'Pausar troca automática de imagens');heroMotionControl.setAttribute('aria-pressed',String(paused))}
 function canAdvanceHero(){return heroVisible&&!heroUserPaused&&!shouldReduceMotion()&&slides.length>1}
 function displaySlide(index){
   slideIndex=index;
@@ -52,7 +52,8 @@ function scheduleHero(){
 }
 heroMotionControl.addEventListener('click',()=>{heroUserPaused=!heroUserPaused;syncHeroMotionControl();scheduleHero()});
 watchSection(document.querySelector('.hero-slides'),visible=>{heroVisible=visible;scheduleHero()});
-window.addEventListener('dcas:motionchange',event=>{if(event.detail?.reduced)heroUserPaused=true;syncHeroMotionControl();scheduleHero()});
+window.addEventListener('dcas:motionchange',()=>{syncHeroMotionControl();scheduleHero()});
+motionQuery.addEventListener('change',()=>{syncHeroMotionControl();scheduleHero()});
 
 const kilnCards=[...document.querySelectorAll('.kiln-card')];kilnCards.forEach(card=>card.querySelector('.kiln-toggle').addEventListener('click',()=>{kilnCards.forEach(c=>{const active=c===card;c.classList.toggle('expanded',active);c.querySelector('.kiln-toggle').setAttribute('aria-expanded',String(active));c.querySelector('.kiln-toggle b').textContent=active?'−':'+';c.querySelector('.kiln-description').inert=!active})}));
 
@@ -60,7 +61,7 @@ const kilnCards=[...document.querySelectorAll('.kiln-card')];kilnCards.forEach(c
 // The original cards already wrap in arcRender. Keeping only that sequence
 // prevents the same photo from appearing several times in a row.
 const arcStage=document.querySelector('.arc-stage'),arcCards=[...document.querySelectorAll('.arc-card')],arcPause=document.querySelector('#arc-pause');
-let arcOffset=0,arcUserPaused=shouldReduceMotion(),arcHovered=false,arcDragging=false,arcPointer=null,arcLast=0,arcVisible=false,arcFrameId=0;
+let arcOffset=0,arcUserPaused=false,arcHovered=false,arcDragging=false,arcPointer=null,arcLast=0,arcVisible=false,arcFrameId=0;
 function arcRender(){const gap=window.innerWidth<761?250:300;arcCards.forEach((card,i)=>{let d=((i-arcOffset+arcCards.length/2)%arcCards.length+arcCards.length)%arcCards.length-arcCards.length/2;const hidden=Math.abs(d)>3;
 if(card.getAttribute('aria-hidden')!==String(hidden)){
   card.style.visibility=hidden?'hidden':'visible';
@@ -68,10 +69,10 @@ if(card.getAttribute('aria-hidden')!==String(hidden)){
 }
 if(hidden)return;
 const x=d*gap,angle=Math.max(-48,Math.min(48,d*12)),z=Math.min(200,d*d*23);card.style.transform=`translateX(calc(-50% + ${x}px)) translateZ(${z}px) rotateY(${-angle}deg)`;card.style.zIndex=String(100-Math.round(Math.abs(d)*10));})}
-function arcSetPaused(){if(!arcPause)return;arcPause.textContent=arcUserPaused?'▶':'Ⅱ';arcPause.setAttribute('aria-pressed',String(arcUserPaused));arcPause.setAttribute('aria-label',arcUserPaused?'Retomar segmentos':'Pausar segmentos')}
+function arcSetPaused(){if(!arcPause)return;const reduced=shouldReduceMotion(),paused=arcUserPaused||reduced;arcPause.textContent=paused?'▶':'Ⅱ';arcPause.disabled=reduced;arcPause.setAttribute('aria-pressed',String(paused));arcPause.setAttribute('aria-label',reduced?'Segmentos pausados pela preferência de movimento':paused?'Retomar segmentos':'Pausar segmentos')}
 function arcFrame(now){
   arcFrameId=0;
-  if(!arcVisible||arcUserPaused||arcHovered||arcDragging||document.hidden){arcLast=0;return}
+  if(!arcVisible||arcUserPaused||shouldReduceMotion()||arcHovered||arcDragging||document.hidden){arcLast=0;return}
   const dt=arcLast?Math.min(now-arcLast,60):0;
   arcLast=now;
   arcOffset=(arcOffset+dt*.00012)%arcCards.length;
@@ -79,14 +80,14 @@ function arcFrame(now){
   resumeArc();
 }
 function resumeArc(){
-  if(!arcFrameId&&arcVisible&&!arcUserPaused&&!arcHovered&&!arcDragging)
+  if(!arcFrameId&&arcVisible&&!arcUserPaused&&!shouldReduceMotion()&&!arcHovered&&!arcDragging)
     arcFrameId=requestAnimationFrame(arcFrame);
 }
 if(arcStage&&arcCards.length){
 arcStage.addEventListener('pointerdown',event=>{if(event.button!==0)return;arcPointer={id:event.pointerId,startX:event.clientX,lastX:event.clientX,card:event.target.closest?.('.arc-card')||null,moved:false}});
 arcStage.addEventListener('pointermove',event=>{const pointer=arcPointer;if(!pointer||pointer.id!==event.pointerId)return;if(!pointer.moved&&Math.abs(event.clientX-pointer.startX)<12)return;if(!pointer.moved){pointer.moved=true;arcDragging=true;arcStage.setPointerCapture(event.pointerId)}arcOffset-=(event.clientX-pointer.lastX)/(window.innerWidth<761?250:300);pointer.lastX=event.clientX;arcRender()});
 function arcEndPointer(event){const pointer=arcPointer;if(!pointer||pointer.id!==event.pointerId)return;arcPointer=null;arcDragging=false;resumeArc();if(pointer.moved||event.type!=='pointerup')return;const card=event.target.closest?.('.arc-card')||pointer.card;if(card?.dataset.segmentLink)openSegment(card.dataset.segmentLink)}
-['pointerup','pointercancel','lostpointercapture'].forEach(name=>arcStage.addEventListener(name,arcEndPointer));arcStage.addEventListener('mouseenter',()=>arcHovered=true);arcStage.addEventListener('mouseleave',()=>{arcHovered=false;resumeArc()});arcStage.addEventListener('focusin',()=>arcHovered=true);arcStage.addEventListener('focusout',()=>{arcHovered=false;resumeArc()});function arcMove(n){arcOffset=Math.round(arcOffset)+n;arcRender()}document.querySelector('#arc-prev')?.addEventListener('click',()=>arcMove(-1));document.querySelector('#arc-next')?.addEventListener('click',()=>arcMove(1));arcPause?.addEventListener('click',()=>{arcUserPaused=!arcUserPaused;arcSetPaused();resumeArc()});arcStage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();arcMove(e.key==='ArrowRight'?1:-1)}});motionQuery.addEventListener('change',()=>{arcUserPaused=shouldReduceMotion();arcSetPaused()});window.addEventListener('dcas:motionchange',event=>{if(event.detail?.reduced){arcUserPaused=true;arcSetPaused();cancelAnimationFrame(arcFrameId);arcFrameId=0}});watchSection(arcStage,visible=>{arcVisible=visible;resumeArc()});
+['pointerup','pointercancel','lostpointercapture'].forEach(name=>arcStage.addEventListener(name,arcEndPointer));arcStage.addEventListener('mouseenter',()=>arcHovered=true);arcStage.addEventListener('mouseleave',()=>{arcHovered=false;resumeArc()});arcStage.addEventListener('focusin',()=>arcHovered=true);arcStage.addEventListener('focusout',()=>{arcHovered=false;resumeArc()});function arcMove(n){arcOffset=Math.round(arcOffset)+n;arcRender()}document.querySelector('#arc-prev')?.addEventListener('click',()=>arcMove(-1));document.querySelector('#arc-next')?.addEventListener('click',()=>arcMove(1));arcPause?.addEventListener('click',()=>{arcUserPaused=!arcUserPaused;arcSetPaused();resumeArc()});arcStage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();arcMove(e.key==='ArrowRight'?1:-1)}});const syncArcMotion=()=>{arcSetPaused();if(shouldReduceMotion()){cancelAnimationFrame(arcFrameId);arcFrameId=0;arcLast=0}else resumeArc()};motionQuery.addEventListener('change',syncArcMotion);window.addEventListener('dcas:motionchange',syncArcMotion);watchSection(arcStage,visible=>{arcVisible=visible;resumeArc()});
 matchMedia('(max-width:760px)').addEventListener('change',arcRender);
 arcSetPaused();arcRender();
 }
@@ -148,16 +149,17 @@ const actionPlan=document.querySelector('[data-action-plan]');
 if(actionPlan){
   const actionPlanSteps=[...actionPlan.querySelectorAll('.action-plan-step')];
   const actionPlanMotion=matchMedia('(prefers-reduced-motion: reduce)');
-  let actionPlanIndex=0,actionPlanTimer;
+  let actionPlanIndex=0,actionPlanTimer,actionPlanVisible=false;
   const setActionPlanStep=index=>actionPlanSteps.forEach((step,i)=>step.classList.toggle('is-active',i===index));
   const stopActionPlan=()=>{if(actionPlanTimer){clearInterval(actionPlanTimer);actionPlanTimer=undefined}};
   const startActionPlan=()=>{if(shouldReduceMotion()||actionPlanTimer)return;actionPlanTimer=setInterval(()=>{actionPlanIndex=(actionPlanIndex+1)%actionPlanSteps.length;setActionPlanStep(actionPlanIndex)},2200)};
   setActionPlanStep(0);
   watchSection(actionPlan,visible=>{
+    actionPlanVisible=visible;
     if(visible||shouldReduceMotion())actionPlan.classList.add('is-visible');
     if(visible&&!shouldReduceMotion())startActionPlan();else stopActionPlan();
   });
-  window.addEventListener('dcas:motionchange',event=>{if(event.detail?.reduced){actionPlan.classList.add('is-visible');stopActionPlan()}});
+  window.addEventListener('dcas:motionchange',()=>{if(shouldReduceMotion()){actionPlan.classList.add('is-visible');stopActionPlan()}else if(actionPlanVisible)startActionPlan()});
 }
 
 /* Diferenciais DCAS Group — navegação visual */
@@ -208,5 +210,5 @@ if(dcasDifferentials){
   selectDifferential(0);
   watchSection(dcasDifferentials,visible=>{nearby=visible;syncVideos()},'400px 0px');
   watchSection(dcasDifferentials,visible=>{inView=visible;syncVideos();schedule()});
-  window.addEventListener('dcas:motionchange',event=>{if(event.detail?.reduced){stopDifferentials();syncVideos()}else schedule()});
+  window.addEventListener('dcas:motionchange',()=>{syncVideos();schedule()});
 }
