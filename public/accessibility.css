@@ -24,3 +24,8 @@ html.dcas-a11y-high-contrast{background:#fff;color:#061b2b}html.dcas-a11y-high-c
   body:has(#danilo-widget.chat-open) .dcas-accessibility__panel{top:54px;bottom:auto}
 }
 @media(max-width:360px){.dcas-accessibility__audio-trigger{padding-left:6px;padding-right:6px}}
+
+/* O guia fica dentro do painel e pode ser acionado por mouse, toque ou teclado. */
+.dcas-accessibility__audio{margin:0 0 12px}
+.dcas-accessibility__audio-trigger{width:100%;min-height:44px;margin:0 0 10px;border:0;border-radius:10px;box-shadow:none}
+.dcas-accessibility__audio-trigger:focus-visible{outline:3px solid #f09a54;outline-offset:3px}
